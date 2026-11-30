@@ -1,0 +1,21 @@
+{
+  "name": "@aether/tokens",
+  "version": "0.1.0",
+  "description": "Tokens do design system AETHER. Fonte da verdade em JSON, consumo em CSS custom properties.",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "tokens"
+  ],
+  "exports": {
+    ".": "./tokens/aether.css",
+    "./css": "./tokens/aether.css",
+    "./json": "./tokens/aether.tokens.json"
+  },
+  "scripts": {},
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "css-variables"
+  ]
+}

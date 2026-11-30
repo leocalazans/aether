@@ -1,0 +1,77 @@
+/*
+ * AETHER — tokens (Fase 1)
+ * Derivado de aether.tokens.json. Se divergir, o JSON ganha.
+ */
+:root {
+  /* color */
+  --aether-color-bg: #0b0d12;
+  --aether-color-surface: #141821;
+  --aether-color-surface-raised: #1b2130;
+  --aether-color-border: #232936;
+  --aether-color-border-strong: #333c4d;
+  --aether-color-text: #e7ecf3;
+  --aether-color-text-muted: #93a0b5;
+  --aether-color-accent: #6ee7b7;
+  --aether-color-accent-contrast: #06231a;
+  --aether-color-danger: #f87171;
+  --aether-color-warning: #fbbf24;
+  --aether-color-success: #34d399;
+
+  /* typography */
+  --aether-font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --aether-font-mono: ui-monospace, 'Cascadia Code', Menlo, monospace;
+  --aether-size-xs: 0.75rem;
+  --aether-size-sm: 0.875rem;
+  --aether-size-md: 1rem;
+  --aether-size-lg: 1.25rem;
+  --aether-size-xl: 1.75rem;
+  --aether-size-display: clamp(2rem, 5vw, 2.8rem);
+  --aether-leading-tight: 1.25;
+  --aether-leading-normal: 1.55;
+  --aether-tracking-wide: 0.16em;
+
+  /* space */
+  --aether-space-1: 0.25rem;
+  --aether-space-2: 0.5rem;
+  --aether-space-3: 0.75rem;
+  --aether-space-4: 1rem;
+  --aether-space-6: 1.5rem;
+  --aether-space-8: 2rem;
+  --aether-space-12: 3rem;
+  --aether-space-16: 4rem;
+
+  /* radius */
+  --aether-radius-sm: 8px;
+  --aether-radius-md: 12px;
+  --aether-radius-lg: 14px;
+  --aether-radius-pill: 999px;
+
+  /* shadow / blur */
+  --aether-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --aether-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --aether-blur-glass: 12px;
+
+  /* opacity */
+  --aether-opacity-glass-surface: 0.88;
+  --aether-opacity-disabled: 0.5;
+
+  /* motion */
+  --aether-duration-fast: 120ms;
+  --aether-duration-normal: 200ms;
+  --aether-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Superfície de vidro: o único "efeito" sancionado pelo AETHER. */
+.aether-glass {
+  background: color-mix(in oklab, var(--aether-color-surface) calc(var(--aether-opacity-glass-surface) * 100%), transparent);
+  border: 1px solid var(--aether-color-border);
+  border-radius: var(--aether-radius-lg);
+  backdrop-filter: blur(var(--aether-blur-glass));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --aether-duration-fast: 0ms;
+    --aether-duration-normal: 0ms;
+  }
+}

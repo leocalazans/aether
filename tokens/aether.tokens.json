@@ -1,0 +1,64 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "aether",
+  "version": "0.1.0",
+  "color": {
+    "bg": { "value": "#0b0d12", "role": "fundo da aplicação" },
+    "surface": { "value": "#141821", "role": "superfície de card/painel" },
+    "surface-raised": { "value": "#1b2130", "role": "superfície sobre superfície" },
+    "border": { "value": "#232936", "role": "borda padrão" },
+    "border-strong": { "value": "#333c4d", "role": "borda em foco/hover" },
+    "text": { "value": "#e7ecf3", "role": "texto primário" },
+    "text-muted": { "value": "#93a0b5", "role": "texto secundário" },
+    "accent": { "value": "#6ee7b7", "role": "ação primária e destaque" },
+    "accent-contrast": { "value": "#06231a", "role": "texto sobre accent" },
+    "danger": { "value": "#f87171", "role": "erro" },
+    "warning": { "value": "#fbbf24", "role": "atenção" },
+    "success": { "value": "#34d399", "role": "sucesso" }
+  },
+  "typography": {
+    "font-sans": { "value": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" },
+    "font-mono": { "value": "ui-monospace, 'Cascadia Code', Menlo, monospace" },
+    "size-xs": { "value": "0.75rem" },
+    "size-sm": { "value": "0.875rem" },
+    "size-md": { "value": "1rem" },
+    "size-lg": { "value": "1.25rem" },
+    "size-xl": { "value": "1.75rem" },
+    "size-display": { "value": "clamp(2rem, 5vw, 2.8rem)" },
+    "leading-tight": { "value": "1.25" },
+    "leading-normal": { "value": "1.55" },
+    "tracking-wide": { "value": "0.16em" }
+  },
+  "space": {
+    "1": { "value": "0.25rem" },
+    "2": { "value": "0.5rem" },
+    "3": { "value": "0.75rem" },
+    "4": { "value": "1rem" },
+    "6": { "value": "1.5rem" },
+    "8": { "value": "2rem" },
+    "12": { "value": "3rem" },
+    "16": { "value": "4rem" }
+  },
+  "radius": {
+    "sm": { "value": "8px" },
+    "md": { "value": "12px" },
+    "lg": { "value": "14px" },
+    "pill": { "value": "999px" }
+  },
+  "shadow": {
+    "sm": { "value": "0 1px 2px rgba(0,0,0,.35)" },
+    "md": { "value": "0 8px 24px rgba(0,0,0,.35)" }
+  },
+  "blur": {
+    "glass": { "value": "12px" }
+  },
+  "opacity": {
+    "glass-surface": { "value": "0.88" },
+    "disabled": { "value": "0.5" }
+  },
+  "motion": {
+    "duration-fast": { "value": "120ms" },
+    "duration-normal": { "value": "200ms" },
+    "ease-out": { "value": "cubic-bezier(.2,.8,.2,1)" }
+  }
+}
