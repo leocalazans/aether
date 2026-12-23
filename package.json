@@ -78,6 +78,8 @@
     "@storybook/addon-a11y": "^11.1.0",
     "@storybook/addon-docs": "^11.1.0",
     "@storybook/html-vite": "^11.1.0",
+    "acorn": "^8.19.2",
+    "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
     "storybook": "^11.1.0",
     "turbo": "^2.11.17",

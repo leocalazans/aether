@@ -6,6 +6,15 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
 ### Fixed
 
+- **Storybook Introduction**: `LANGUAGES`, `MODES` e `GLASS_MODES` eram
+  usados sem declarar em `stories/docs/intro/Intro.jsx` —
+  ReferenceError derrubava a página e os chips de modo do Glass/Fun
+  nunca funcionavam. Constantes declaradas e teste novo
+  (`tests/storybook-undeclared.test.mjs`) faz análise estática de
+  escopo em `stories/**` + `.storybook/**`: identificador livre não
+  declarado reprova a suíte (mesma classe dos bugs `isGlass` e
+  `LANGUAGES`, que o build não pega).
+
 - **Storybook toolbar**: páginas de docs liam os globals da URL do iframe
   do preview (congelada nos valores iniciais) em vez da URL do manager —
   seletor de modo parecia travado em Cartoon e o tema não saía do dark

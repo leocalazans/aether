@@ -2,6 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import './intro.css';
 import { readGlobals } from '../globals.js';
 
+const LANGUAGES = ['glass', 'fun', 'mdl', 'minimal'];
+const MODES = ['cartoon', 'editorial', 'geometric', 'pop'];
+const GLASS_MODES = ['liquid', 'aero'];
+
 /**
  * AETHER — Introduction.
  *
