@@ -1,52 +1,83 @@
 # AETHER
 
-**Um Core, quatro linguagens de design.** Criar interface à mão ou com IA e o resultado
-sair **bonito, consistente, padronizado e fácil**.
+**One Core. Four design languages.** Build interfaces by hand or with AI and get
+results that are **beautiful, consistent, standardized and easy** — every time.
 
-Não são quatro bibliotecas nem quatro temas: são quatro filosofias visuais sobre o
-mesmo Core — mesmos contratos de componente, mesma acessibilidade (WCAG 2.2 AA), mesma
-semântica, tokens compartilhados. O mesmo `<aet-button>` muda de forma, superfície,
-feedback e identidade conforme a linguagem, sem mudar a API.
+AETHER is not four libraries, and not four themes. It is four visual philosophies
+on a single Core: the same component contracts, the same accessibility
+(WCAG 2.2 AA), the same semantics, shared design tokens. The same
+`<aet-button>` changes shape, surface, feedback and identity with the language —
+without changing its API. Pick the philosophy that fits your product; keep the
+code you already wrote.
 
-| Linguagem | Filosofia | Conquista por |
+| Language | Philosophy | Wins by |
 |---|---|---|
-| **Glass** | Material, transparência, profundidade | Impacto |
-| **Fun** | Personalidade e expressão (modos Cartoon, Editorial, Geometric, Pop) | Emoção |
-| **MDL** | Familiaridade e produtividade — inspirado no Material vigente, sem copiar | Costume |
-| **Minimal** | Essencialidade, precisão, atemporalidade monocromática | Maturidade |
+| **Glass** | Liquid Glass material, transparency, depth | Impact |
+| **Fun** | Personality and expression — square, blocky shapes (Cartoon, Editorial, Geometric, Pop modes) | Emotion |
+| **MDL** | Familiarity and productivity — inspired by current Material, never copied | Habit |
+| **Minimal** | Essentiality, precision, monochrome timelessness | Maturity |
 
-Tema (`dark`/`light`) e densidade (`comfortable`/`compact`) são eixos ortogonais:
-combinam com qualquer linguagem. Trocar de linguagem não é trocar de tema.
+Theme (`dark`/`light`) and density (`comfortable`/`compact`) are orthogonal axes:
+they combine with any language. Switching language is not switching theme.
 
-📖 **Storybook:** https://aether-ten-hazel.vercel.app/ — inclui o experimento
-"Mesma tela, 4 linguagens": o mesmo dashboard nas quatro linguagens (+ Fun cartoon),
-provando o Core único.
+📖 **Live Storybook:** https://aether-ten-hazel.vercel.app/ — every component,
+variant and state, in English (default) and pt-BR, plus the experiment
+"Same screen, four languages": one dashboard rendered in all four languages
+(+ Fun in cartoon mode), proving the single Core.
 
-## Instalação
+## Why AETHER
+
+- **One contract, four identities** — 23 framework-agnostic Web Components
+  (`aet-*`) that work in plain HTML, React, Vue, Svelte or anything that renders
+  custom elements.
+- **Tokens with roles, not values** — DTCG design tokens (`$value`/`$type`/
+  `$description`) in three levels (Global, Language, Semantic). Components only
+  consume semantic tokens; no literal hex where a token exists.
+- **Accessibility is a requirement, not a preference** — WCAG 2.2 AA contrast
+  proven by automated tests across every language × theme combination, state
+  never communicated by color alone, visible focus, `prefers-reduced-motion`
+  respected.
+- **AI-ready by design** — semantic tokens, a documented contract for agents
+  ([`AGENTS.md`](./AGENTS.md)) and predictable APIs make generated UI land on
+  the system instead of next to it.
+- **Zero runtime dependencies** — plain CSS custom properties and vanilla
+  Web Components. No build step required.
+
+## Installation
+
+### npm
 
 ```bash
 npm install @aether/design-system
 ```
 
-## Uso
+### CDN (no build step)
 
-### Com npm / bundler
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@aether/design-system@1.1.0/tokens/aether.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@aether/design-system@1.1.0/src/components.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@aether/design-system@1.1.0/src/index.js"></script>
+```
+
+## Usage
+
+### With npm / a bundler
 
 ```js
-import '@aether/design-system/css';            // tokens (--aet-* + aliases --aether-*)
-import '@aether/design-system/components.css'; // estilos dos componentes
-import '@aether/design-system';                // registra os elementos aet-*
+import '@aether/design-system/css';            // tokens (--aet-* + --aether-* aliases)
+import '@aether/design-system/components.css'; // component styles
+import '@aether/design-system';                // registers the aet-* elements
 ```
 
 ```html
 <html data-aether-language="glass" data-aether-theme="dark" data-aether-density="comfortable">
   <body>
-    <aet-button variant="primary">Salvar</aet-button>
+    <aet-button variant="primary">Save</aet-button>
   </body>
 </html>
 ```
 
-### Sem build (link + script)
+### Plain HTML (local files, no build)
 
 ```html
 <html data-aether-language="fun" data-aether-mode="cartoon" data-aether-theme="light">
@@ -56,30 +87,30 @@ import '@aether/design-system';                // registra os elementos aet-*
     <script type="module" src="src/index.js"></script>
   </head>
   <body>
-    <aet-alert variant="success">Orçamento aprovado pelo cliente.</aet-alert>
-    <aet-button variant="primary">Nova ordem de serviço</aet-button>
+    <aet-alert variant="success">Estimate approved by the customer.</aet-alert>
+    <aet-button variant="primary">New work order</aet-button>
   </body>
 </html>
 ```
 
-### Atributos de eixo
+### Axis attributes
 
-| Atributo | Valores | Observação |
+| Attribute | Values | Notes |
 |---|---|---|
-| `data-aether-language` | `glass` · `fun` · `mdl` · `minimal` | a filosofia visual |
-| `data-aether-mode` | `cartoon` · `editorial` · `geometric` · `pop` | só afeta o Fun |
-| `data-aether-theme` | `dark` · `light` | eixo ortogonal |
-| `data-aether-density` | `comfortable` · `compact` | eixo ortogonal |
+| `data-aether-language` | `glass` · `fun` · `mdl` · `minimal` | the visual philosophy |
+| `data-aether-mode` | `cartoon` · `editorial` · `geometric` · `pop` | only affects Fun |
+| `data-aether-theme` | `dark` · `light` | orthogonal axis |
+| `data-aether-density` | `comfortable` · `compact` | orthogonal axis |
 
-Podem ir no `<html>` ou em qualquer subárvore — é assim que o experimento renderiza a
-mesma tela em quatro linguagens na mesma página.
+They can live on `<html>` or on any subtree — that is how the experiment renders
+the same screen in four languages on a single page.
 
-### Tokens em CSS próprio
+### Tokens in your own CSS
 
-A fonte da verdade é `tokens/aether.tokens.json` (DTCG: `$value`/`$type`/
-`$description`); `tokens/aether.css` é gerado — nunca edite à mão. Variáveis
-primárias `--aet-*`, com aliases `--aether-*` para compatibilidade com a 0.1.0.
-Nome é papel, não valor:
+The source of truth is `tokens/aether.tokens.json` (DTCG); `tokens/aether.css`
+is generated — never edit it by hand. Primary variables are `--aet-*`, with
+`--aether-*` aliases kept for 0.1.0 compatibility. Names describe roles, not
+values:
 
 ```css
 .card {
@@ -90,54 +121,82 @@ Nome é papel, não valor:
   color: var(--aet-color-text);
 }
 
-.texto-secundario {
-  color: var(--aether-color-text-muted); /* alias compatível */
+.secondary-text {
+  color: var(--aether-color-text-muted); /* compatibility alias */
 }
 ```
 
-Regra de ouro: **nenhum hex literal onde existe token.**
+Golden rule: **no literal hex where a token exists.**
 
-## Componentes
+## Components
 
-23 Web Components `aet-*`, contrato único nas quatro linguagens:
+23 `aet-*` Web Components, one contract across all four languages:
 
-| Categoria | Componentes |
+| Category | Components |
 |---|---|
 | Actions | `aet-button` (variant primary/secondary/ghost/danger, size sm/md/lg, disabled, loading) |
 | Forms | `aet-input`, `aet-textarea`, `aet-select`, `aet-checkbox`, `aet-switch`, `aet-radio` (label/name/value/disabled) |
-| Feedback | `aet-alert` (info/success/warning/danger), `aet-badge`, `aet-toast` (+ função `toast()`), `aet-progress` (value/max), `aet-skeleton`, `aet-empty-state`, `aet-tooltip` |
-| Navigation | `aet-nav`, `aet-breadcrumb`, `aet-pagination` (total/current, emite `aet-page-change`), `aet-tabs` + `aet-tab` |
+| Feedback | `aet-alert` (info/success/warning/danger), `aet-badge`, `aet-toast` (+ `toast()` function), `aet-progress` (value/max), `aet-skeleton`, `aet-empty-state`, `aet-tooltip` |
+| Navigation | `aet-nav`, `aet-breadcrumb`, `aet-pagination` (total/current, emits `aet-page-change`), `aet-tabs` + `aet-tab` |
 | Data | `aet-table`, `aet-avatar` (initials/src) |
 | Layout | `aet-card`, `aet-dialog` (`show()`/`close()`), `aet-divider` |
 
-Exemplos vivos de todos, com variantes e estados, no
+Live examples of all of them, with variants and states, in the
 [Storybook](https://aether-ten-hazel.vercel.app/).
 
-## Documentação
+## Documentation
 
-- [`docs/ORIGEM-E-VISAO.md`](./docs/ORIGEM-E-VISAO.md) — a origem completa (26/11/2026),
-  as 4 linguagens, os modos do Fun, o que se perdeu na tradução e foi recuperado.
-- [`docs/PRINCIPLES.md`](./docs/PRINCIPLES.md) — princípios do Core + recusas por linguagem.
-- [`docs/linguagens/`](./docs/linguagens/) — Glass, Fun, MDL e Minimal em detalhe.
-- [`AGENTS.md`](./AGENTS.md) — contrato para agentes de IA consumirem e contribuírem.
+- [`docs/ORIGEM-E-VISAO.md`](./docs/ORIGEM-E-VISAO.md) — the full origin
+  (2026-11-26): the four languages, the Fun modes, what was lost in translation
+  and recovered. *(pt-BR)*
+- [`docs/PRINCIPLES.md`](./docs/PRINCIPLES.md) — Core principles and the refusals
+  of each language. *(pt-BR)*
+- [`docs/linguagens/`](./docs/linguagens/) — Glass, Fun, MDL and Minimal in
+  detail. *(pt-BR)*
+- [`AGENTS.md`](./AGENTS.md) — the contract for AI agents consuming and
+  contributing to AETHER. *(pt-BR)*
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md) · [`CHANGELOG.md`](./CHANGELOG.md)
 
-## Desenvolvimento
+## Development
 
-Requer Node ≥ 20 (CI usa Node 24).
+Requires Node ≥ 20 (CI uses Node 24).
 
 ```bash
-npm ci                    # instala exatamente o lockfile
-npm run build:tokens      # regenera tokens/aether.css a partir do JSON DTCG
-npm test                  # contratos dos componentes + contraste AA
+npm ci                    # install exactly the lockfile
+npm run build:tokens      # regenerate tokens/aether.css from the DTCG JSON
+npm test                  # component contracts + AA contrast
 npm run storybook         # http://localhost:6006
-npm run build-storybook   # build estático (publicado na Vercel)
+npm run build-storybook   # static build (published on Vercel)
 ```
 
-CI (`.github/workflows/ci.yml`) roda em push/PR: paridade de tokens
-(`git diff --exit-code tokens/aether.css`), testes e build do Storybook. Push na
-Deploy do Storybook na Vercel a cada push na `main` (`vercel.json`; o build roda os testes antes, então teste vermelho não publica). Os workflows do GitHub Actions ficam manuais enquanto a conta estiver bloqueada por billing.
+The Storybook is deployed to **Vercel** on every push to `main`
+(`vercel.json`): the build runs the test suite first, so a red test never
+publishes. Vercel CI (beta, via Turborepo) runs `test` and `build-storybook`
+as CI tasks; the GitHub Actions workflows stay manual while the account is
+billing-blocked.
 
-## Licença
+## License
 
-MIT © 2026 Leonardo Calazans. Ver [`LICENSE`](./LICENSE).
+MIT © 2026 Leonardo Calazans. See [`LICENSE`](./LICENSE).
+
+---
+
+## Resumo em português (pt-BR)
+
+**Um Core, quatro linguagens de design.** O AETHER não são quatro bibliotecas
+nem quatro temas: são quatro filosofias visuais — **Glass** (material Liquid
+Glass, transparência e profundidade), **Fun** (personalidade e expressão, com
+formas quadradas/de bloco e modos Cartoon, Editorial, Geometric e Pop),
+**MDL** (familiaridade e produtividade, inspirado no Material vigente sem
+copiar) e **Minimal** (essencialidade monocromática) — sobre o mesmo Core:
+mesmos contratos de componente, mesma acessibilidade (WCAG 2.2 AA), tokens
+DTCG compartilhados. Tema (dark/light) e densidade (comfortable/compact) são
+eixos ortogonais, combináveis com qualquer linguagem via atributos
+`data-aether-*` no `<html>` ou em qualquer subárvore.
+
+São 23 Web Components `aet-*` sem dependências de runtime, utilizáveis com npm
+(`npm install @aether/design-system`), via CDN ou em HTML puro, sem build.
+Exemplos vivos de todos os componentes — em inglês (padrão) e pt-BR — estão no
+[Storybook](https://aether-ten-hazel.vercel.app/), publicado na Vercel a cada
+push na `main`, com os testes rodando no build. A documentação detalhada
+(origem, princípios e linguagens) está em `docs/`, em português. Licença MIT.
