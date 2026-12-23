@@ -6,6 +6,14 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
 ### Fixed
 
+- **Margens brancas das Docs (segunda tentativa)**: o branco vivia no
+  `DocsWrapper` do addon-docs — styled-component Emotion com
+  `background: theme.background.content` e padding generoso; a folha
+  do Emotion injeta depois do nosso CSS e, com especificidade igual
+  (classe única), ganhava pela ordem. Os seletores do
+  `.storybook/preview.css` agora têm especificidade maior
+  (`html[data-aether-theme] .sbdocs.sbdocs-wrapper` etc.), vencendo o
+  Emotion sem `!important`, com teste de regressão do mecanismo.
 - **Menu ★ não abria em página Docs + margens brancas nas Docs de
   componente**: em Docs (AI Usage), o clique no botão fazia o manager
   rolar para focar e o listener de scroll em captura fechava o menu no

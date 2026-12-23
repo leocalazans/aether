@@ -396,6 +396,14 @@ test('margens das Docs geradas pintam com os tokens vigentes (regressão margens
   for (const sel of ['.sbdocs-wrapper', '.sbdocs-content', '#storybook-docs']) {
     assert.ok(css.includes(sel), `preview.css deveria pintar ${sel}`);
   }
+  // Regressão 2: o DocsWrapper do addon-docs pinta
+  // `background: theme.background.content` via Emotion (classe única,
+  // folha injetada depois da nossa) — seletor de classe única perde
+  // pela ordem. Os seletores precisam de especificidade maior.
+  assert.match(css, /html\[data-aether-theme\] \.sbdocs\.sbdocs-wrapper/,
+    'wrapper precisa de especificidade > Emotion para vencer o branco');
+  assert.doesNotMatch(css, /^\.sbdocs-wrapper \{/m,
+    'seletor de classe única perde para o Emotion injetado depois');
   assert.match(css, /background-color:\s*var\(--aet-color-bg\)/,
     'margens deveriam usar --aet-color-bg da linguagem/tema atuais');
   const preview = await readFile(new URL('../.storybook/preview.js', import.meta.url), 'utf8');
