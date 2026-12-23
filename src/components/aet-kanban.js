@@ -356,6 +356,13 @@ export class AetKanban extends AetElement {
   }
 
   columns() { return [...this.querySelectorAll(':scope > aet-kanban-column')]; }
+  _cardsOf(column) {
+    // O pai pode conectar antes de a coluna upgrade-ar (innerHTML em
+    // container já conectado); nesse instante column.cards ainda não existe.
+    return typeof column.cards === 'function'
+      ? column.cards()
+      : [...column.querySelectorAll(':scope > aet-kanban-card')];
+  }
   _template(attr, fallback) { return this.getAttribute(attr) || fallback; }
   _cardOf(event) {
     const card = event.target?.closest?.('aet-kanban-card');
@@ -363,7 +370,7 @@ export class AetKanban extends AetElement {
   }
   _position(card) {
     const column = card.closest('aet-kanban-column');
-    return { column, index: column ? column.cards().indexOf(card) : -1 };
+    return { column, index: column ? this._cardsOf(column).indexOf(card) : -1 };
   }
   _movable(card) { return !this.disabled && !card.disabled; }
 
@@ -417,8 +424,8 @@ export class AetKanban extends AetElement {
   /** Contadores, tabindex/draggable e posição acessível de cada card. */
   _refresh() {
     for (const column of this.columns()) {
-      column.sync?.();
-      const cards = column.cards();
+      if (typeof column.cards === 'function') column.sync?.();
+      const cards = this._cardsOf(column);
       cards.forEach((card, i) => {
         const movable = this._movable(card);
         card.tabIndex = movable ? 0 : -1;
@@ -537,7 +544,7 @@ export class AetKanban extends AetElement {
       if (announce) this._announcePosition(this._template('moved-label', DEFAULTS.moved), card);
       return true;
     }
-    const siblings = targetColumn.cards().filter((c) => c !== card);
+    const siblings = this._cardsOf(targetColumn).filter((c) => c !== card);
     const ref = siblings[targetIndex] || null;
     if (ref) targetColumn.insertBefore(card, ref);
     else targetColumn.append(card);
@@ -622,7 +629,7 @@ export class AetKanban extends AetElement {
     event.preventDefault();
     try { event.dataTransfer.dropEffect = 'move'; } catch { /* idem */ }
     // Índice de inserção pela metade vertical de cada card (sem o arrastado).
-    const siblings = column.cards().filter((c) => c !== card);
+    const siblings = this._cardsOf(column).filter((c) => c !== card);
     let index = siblings.length;
     for (let i = 0; i < siblings.length; i += 1) {
       const rect = siblings[i].getBoundingClientRect();

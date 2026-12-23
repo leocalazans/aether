@@ -3,6 +3,7 @@
  * AETHER — build the published site into dist/.
  *
  *   dist/index.html            landing (site/)
+ *   dist/components/           public component catalog (site/components/)
  *   dist/styles.css, main.js   landing assets
  *   dist/assets/aether/…       the design system the landing consumes
  *                              (tokens/aether.css + src/**)
@@ -41,6 +42,9 @@ if (!existsSync(join(storybookStatic, 'index.html'))) {
 requirePath(join(root, 'site', 'index.html'), 'The landing source lives in site/.');
 requirePath(join(root, 'site', 'styles.css'), 'The landing source lives in site/.');
 requirePath(join(root, 'site', 'main.js'), 'The landing source lives in site/.');
+requirePath(join(root, 'site', 'components', 'index.html'), 'The component catalog lives in site/components/.');
+requirePath(join(root, 'site', 'components', 'components.js'), 'The component catalog lives in site/components/.');
+requirePath(join(root, 'site', 'components', 'catalog-core.js'), 'The component catalog lives in site/components/.');
 requirePath(
   join(root, 'tokens', 'aether.css'),
   'Generate it with: npm run build:tokens',
@@ -108,6 +112,7 @@ const mb = (bytes) => `${(bytes / 1024 / 1024).toFixed(2)} MB`;
 
 console.log('✓ build-site: dist/ assembled');
 console.log('  /                 landing (site/ → dist/)');
+console.log('  /components/      public component catalog (manifest-driven)');
 console.log(`  /assets/aether/   tokens + src (${landing.files} files, ${mb(landing.bytes)})`);
 console.log(`  /storybook/       Storybook (${storybook.files} files, ${mb(storybook.bytes)})`);
 for (const name of copied) console.log(`  /${name}  copied from repo root`);

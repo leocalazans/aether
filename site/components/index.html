@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-aether-language="glass" data-aether-theme="dark" data-aether-density="comfortable">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components — AETHER design system</title>
+  <meta name="description" content="Browse all 83 AETHER Web Components with live previews in Glass, Fun, MDL and Minimal, copyable examples, API references and links to Storybook." />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Components — AETHER design system" />
+  <meta property="og:description" content="83 aet-* components, one contract, four design languages. Live preview, code and API for every component." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='6' fill='%236ee7b7'/%3E%3Crect x='17' y='2' width='13' height='13' fill='%23c4b5fd'/%3E%3Crect x='2' y='17' width='13' height='13' rx='4' fill='%23a8c7fa'/%3E%3Crect x='17' y='17' width='13' height='13' rx='1' fill='%23fafafa'/%3E%3C/svg%3E" />
+  <!--
+    Public component catalog. It is generated in the browser from the same
+    src/manifest.json that feeds llms.txt, the MCP server and the skill, so
+    the catalog cannot drift from the published component contract.
+    Storybook remains the playground for controls, states and a11y checks.
+  -->
+  <link rel="stylesheet" href="../assets/aether/tokens/aether.css" />
+  <link rel="stylesheet" href="../assets/aether/src/components.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="components.css" />
+  <script type="module" src="../assets/aether/src/index.js"></script>
+  <script type="module" src="components.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog" data-i18n="skip">Skip to components</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="AETHER — home" data-i18n-aria="brandAria">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="13" height="13" rx="6" class="mark-glass"></rect>
+          <rect x="17" y="2" width="13" height="13" class="mark-fun"></rect>
+          <rect x="2" y="17" width="13" height="13" rx="4" class="mark-mdl"></rect>
+          <rect x="17" y="17" width="13" height="13" rx="1" class="mark-minimal"></rect>
+        </svg>
+        <span class="brand-word">AETHER</span>
+        <span class="brand-sub" data-i18n="brandSub">design system</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary" data-i18n-aria="navAria">
+        <a href="../#languages" data-i18n="navLanguages">Languages</a>
+        <a href="../#install" data-i18n="navInstall">Install</a>
+        <a href="./" aria-current="page" data-i18n="navComponents">Components</a>
+        <a href="../#native" data-i18n="navNative">Native</a>
+        <a href="../#agents" data-i18n="navAgents">For AI agents</a>
+        <a href="../storybook/">Storybook</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="locale-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" data-locale="en" aria-pressed="true">EN</button>
+          <button type="button" data-locale="pt-BR" aria-pressed="false">PT</button>
+        </div>
+        <a class="header-github" href="https://github.com/leocalazans/aether">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="catalog">
+    <section class="catalog-hero">
+      <div class="wrap">
+        <p class="hero-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span data-i18n="kicker">83 Web Components · one contract · four design languages</span>
+        </p>
+        <h1 class="catalog-title" data-i18n="title">Components</h1>
+        <p class="catalog-lede" data-i18n="lede">
+          Find a component, see it live in Glass, Fun, MDL or Minimal, copy the
+          example and check the API. This catalog is the public map; Storybook
+          is the playground for every variant, state and accessibility check.
+        </p>
+
+        <div class="catalog-roles" aria-label="Catalog and Storybook" data-i18n-aria="rolesAria">
+          <article class="role-card is-current">
+            <p class="role-label" data-i18n="roleCatalogLabel">You are here</p>
+            <h2 data-i18n="roleCatalogTitle">Component catalog</h2>
+            <p data-i18n="roleCatalogBody">Search, compare, preview in the four languages, copy code and read the contract.</p>
+          </article>
+          <a class="role-card" href="../storybook/">
+            <p class="role-label">Storybook</p>
+            <h2 data-i18n="roleStorybookTitle">Playground</h2>
+            <p data-i18n="roleStorybookBody">Controls, variants, states, docs pages and the accessibility panel for each story.</p>
+            <span class="role-link" data-i18n="openStorybook">Open Storybook →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap catalog-shell" aria-label="Component catalog" data-i18n-aria="shellAria">
+      <aside class="catalog-sidebar">
+        <div class="search-box">
+          <label for="component-search" data-i18n="searchLabel">Search components</label>
+          <div class="search-field">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+              <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <input id="component-search" type="search" autocomplete="off" spellcheck="false"
+                   placeholder="Button, aet-input, dialog…" data-i18n-placeholder="searchPlaceholder" />
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+          <p class="result-count" id="result-count" role="status"></p>
+        </div>
+
+        <nav class="category-nav" id="category-nav" aria-label="Categories" data-i18n-aria="categoriesAria"></nav>
+        <nav class="component-nav" id="component-nav" aria-label="Components" data-i18n-aria="componentsAria"></nav>
+      </aside>
+
+      <div class="catalog-main">
+        <div class="preview-toolbar" aria-label="Preview axes" data-i18n-aria="previewAxesAria">
+          <div class="toolbar-group toolbar-language">
+            <span class="axis-label" data-i18n="axisLanguage">Language</span>
+            <div class="segmented" role="group" aria-label="Design language" data-i18n-aria="axisLanguage">
+              <button type="button" data-axis-language="glass" aria-pressed="true">Glass</button>
+              <button type="button" data-axis-language="fun" aria-pressed="false">Fun</button>
+              <button type="button" data-axis-language="mdl" aria-pressed="false">MDL</button>
+              <button type="button" data-axis-language="minimal" aria-pressed="false">Minimal</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group" id="glass-mode-group">
+            <span class="axis-label" data-i18n="axisGlassMode">Glass mode</span>
+            <div class="segmented" role="group" aria-label="Glass mode" data-i18n-aria="axisGlassMode">
+              <button type="button" data-axis-glass-mode="liquid" aria-pressed="true">Liquid</button>
+              <button type="button" data-axis-glass-mode="aero" aria-pressed="false">Aero</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group" id="fun-mode-group" hidden>
+            <span class="axis-label" data-i18n="axisFunMode">Fun mode</span>
+            <div class="segmented" role="group" aria-label="Fun mode" data-i18n-aria="axisFunMode">
+              <button type="button" data-axis-fun-mode="cartoon" aria-pressed="true">Cartoon</button>
+              <button type="button" data-axis-fun-mode="editorial" aria-pressed="false">Editorial</button>
+              <button type="button" data-axis-fun-mode="geometric" aria-pressed="false">Geometric</button>
+              <button type="button" data-axis-fun-mode="pop" aria-pressed="false">Pop</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <span class="axis-label" data-i18n="axisTheme">Theme</span>
+            <div class="segmented" role="group" aria-label="Theme" data-i18n-aria="axisTheme">
+              <button type="button" data-axis-theme="dark" aria-pressed="true" data-i18n="themeDark">Dark</button>
+              <button type="button" data-axis-theme="light" aria-pressed="false" data-i18n="themeLight">Light</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <span class="axis-label" data-i18n="axisDensity">Density</span>
+            <div class="segmented" role="group" aria-label="Density" data-i18n-aria="axisDensity">
+              <button type="button" data-axis-density="comfortable" aria-pressed="true" data-i18n="densityComfortable">Comfortable</button>
+              <button type="button" data-axis-density="compact" aria-pressed="false" data-i18n="densityCompact">Compact</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="catalog-content">
+          <div class="catalog-loading" role="status">
+            <span class="loading-dot" aria-hidden="true"></span>
+            <span data-i18n="loading">Loading the component manifest…</span>
+          </div>
+        </div>
+
+        <noscript>
+          <div class="catalog-error">
+            <h2>JavaScript is required for the live catalog.</h2>
+            <p>The same components are documented in <a href="../storybook/">Storybook</a> and in <a href="../llms-full.txt">llms-full.txt</a>.</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="13" height="13" rx="6" class="mark-glass"></rect>
+          <rect x="17" y="2" width="13" height="13" class="mark-fun"></rect>
+          <rect x="2" y="17" width="13" height="13" rx="4" class="mark-mdl"></rect>
+          <rect x="17" y="17" width="13" height="13" rx="1" class="mark-minimal"></rect>
+        </svg>
+        <span><strong>AETHER</strong> — <span data-i18n="footerTagline">one core, four design languages.</span></span>
+      </p>
+      <nav class="footer-nav" aria-label="Footer" data-i18n-aria="footerNavAria">
+        <a href="../" data-i18n="navHome">Home</a>
+        <a href="./" data-i18n="navComponents">Components</a>
+        <a href="../storybook/">Storybook</a>
+        <a href="https://github.com/leocalazans/aether">GitHub</a>
+        <a href="https://www.npmjs.com/package/aether-ds">npm</a>
+        <a href="../llms.txt">llms.txt</a>
+      </nav>
+      <p class="footer-legal" data-i18n="footerLegal">MIT © 2026 Leonardo Calazans. This catalog reads the same manifest as the MCP server, llms.txt and the AETHER skill.</p>
+    </div>
+  </footer>
+
+  <p class="sr-only" role="status" id="catalog-status"></p>
+</body>
+</html>

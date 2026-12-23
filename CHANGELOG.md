@@ -4,7 +4,26 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
 ## [Unreleased]
 
+### Added
+
+- **Catálogo público de componentes em `/components/`**: página estilo
+  Bootstrap para os 83 `aet-*`, com busca, filtro por categoria, preview vivo
+  trocando linguagem/modo/tema/densidade, exemplo copiável, API
+  (atributos/propriedades/métodos/eventos/slots), variantes, do/don't,
+  relacionados e link para a Docs de cada componente no Storybook. O catálogo
+  lê `src/manifest.json` em runtime — a mesma fonte de `llms.txt`, MCP e
+  skill — então não vira uma segunda lista para manter. Storybook continua
+  sendo o playground de controles, variantes, estados e acessibilidade.
+  Landing, README e build do site apontam para o catálogo.
+
 ### Fixed
+
+- **Kanban/Tree com filhos ainda não upgrade-ados**: o smoke dos 83 previews
+  do catálogo expôs `column.cards is not a function` e
+  `item._children is not a function` quando o pai conecta antes de os filhos
+  upgrade-arem (innerHTML em container já conectado). Board/tree agora leem
+  os filhos pelo DOM nesse instante e só chamam `sync()` de filho upgrade-ado,
+  com testes de regressão.
 
 - **Margens brancas das Docs (segunda tentativa)**: o branco vivia no
   `DocsWrapper` do addon-docs — styled-component Emotion com

@@ -125,13 +125,20 @@ export class AetTree extends AetElement {
   constructor() { super(styles); this._typeahead = ''; this._typeaheadTimer = null; }
 
   _roots() { return [...this.querySelectorAll(':scope > aet-tree-item')]; }
+  _childrenOf(item) {
+    // O pai pode conectar antes de o item upgrade-ar (innerHTML em
+    // container já conectado); nesse instante item._children ainda não existe.
+    return typeof item._children === 'function'
+      ? item._children()
+      : [...item.querySelectorAll(':scope > aet-tree-item')];
+  }
 
   _visible() {
     const out = [];
     const walk = (items) => {
       for (const item of items) {
         out.push(item);
-        if (item.expanded) walk(item._children());
+        if (item.expanded) walk(this._childrenOf(item));
       }
     };
     walk(this._roots());
@@ -153,8 +160,8 @@ export class AetTree extends AetElement {
         item.setAttribute('aria-setsize', String(items.length));
         item.setAttribute('aria-posinset', String(i + 1));
         item.style.setProperty('--aet-tree-level', String(level));
-        item.sync?.();
-        paintLevel(item._children(), level + 1);
+        if (typeof item._children === 'function') item.sync?.();
+        paintLevel(this._childrenOf(item), level + 1);
       });
     };
     paintLevel(this._roots(), 1);
@@ -211,7 +218,7 @@ export class AetTree extends AetElement {
       case 'ArrowRight':
         if (item.hasChildren && !item.expanded) this._toggleItem(item, { focus: true });
         else if (item.hasChildren) {
-          this._focusItem(item._children().find((c) => !c.disabled));
+          this._focusItem(this._childrenOf(item).find((c) => !c.disabled));
         }
         break;
       case 'ArrowLeft':

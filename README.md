@@ -1,6 +1,6 @@
 # AETHER
 
-[![npm](https://img.shields.io/npm/v/aether-ds.svg)](https://www.npmjs.com/package/aether-ds) [![license](https://img.shields.io/npm/l/aether-ds.svg)](LICENSE) [![components](https://img.shields.io/badge/components-83-blue.svg)](https://aether-ten-hazel.vercel.app/storybook/) [![WCAG](https://img.shields.io/badge/WCAG-2.2%20AA-green.svg)](https://aether-ten-hazel.vercel.app/storybook/)
+[![npm](https://img.shields.io/npm/v/aether-ds.svg)](https://www.npmjs.com/package/aether-ds) [![license](https://img.shields.io/npm/l/aether-ds.svg)](LICENSE) [![components](https://img.shields.io/badge/components-83-blue.svg)](https://aether-ten-hazel.vercel.app/components/) [![WCAG](https://img.shields.io/badge/WCAG-2.2%20AA-green.svg)](https://aether-ten-hazel.vercel.app/storybook/)
 
 ```bash
 npm install aether-ds
@@ -26,10 +26,12 @@ code you already wrote.
 Theme (`dark`/`light`) and density (`comfortable`/`compact`) are orthogonal axes:
 they combine with any language. Switching language is not switching theme.
 
-🌐 **Landing:** https://aether-ten-hazel.vercel.app/ · 📖 **Live Storybook:** https://aether-ten-hazel.vercel.app/storybook/ — every component,
-variant and state, in English (default) and pt-BR, plus the experiment
-"Same screen, four languages": one dashboard rendered in all four languages
-(+ Fun in cartoon mode), proving the single Core.
+🌐 **Landing:** https://aether-ten-hazel.vercel.app/ · 🧩 **Component catalog:**
+https://aether-ten-hazel.vercel.app/components/ — search all 83 components,
+preview them in the four languages, copy examples and read the API. 📖 **Live
+Storybook:** https://aether-ten-hazel.vercel.app/storybook/ — the playground
+for variants, states, controls and accessibility checks, in English (default)
+and pt-BR.
 
 ## Why AETHER
 
@@ -147,8 +149,12 @@ Golden rule: **no literal hex where a token exists.**
 | Data | `aet-table`, `aet-data-grid`, `aet-list`, `aet-avatar`, `aet-avatar-group`, `aet-stat`, `aet-chart`, `aet-timeline`, `aet-kanban`, `aet-code-block`, `aet-qr-code`, `aet-kbd`, `aet-map`, `aet-video-player`, `aet-audio-player`, `aet-pdf-viewer`, `aet-gantt`, `aet-org-chart`, `aet-diff-viewer` |
 | Layout | `aet-card`, `aet-dialog`, `aet-drawer`, `aet-accordion`, `aet-carousel`, `aet-split-pane`, `aet-scroll-area`, `aet-divider`, `aet-image`, `aet-text`, `aet-heading` |
 
-Live examples of all of them, with variants and states, in the
-[Storybook](https://aether-ten-hazel.vercel.app/storybook/).
+Browse them in the public
+[component catalog](https://aether-ten-hazel.vercel.app/components/) — live
+preview in Glass/Fun/MDL/Minimal, copyable example, API and guidance, generated
+from the same manifest as `llms.txt` and the MCP server. Use the
+[Storybook](https://aether-ten-hazel.vercel.app/storybook/) for variants,
+states, controls and accessibility checks.
 
 ## Native (Rust / .NET, no webview)
 
@@ -205,7 +211,7 @@ npm run build:tokens      # regenerate tokens/aether.css from the DTCG JSON
 npm test                  # component contracts + AA contrast
 npm run storybook         # http://localhost:6006
 npm run build-storybook   # static build (published on Vercel)
-npm run build:site        # landing + Storybook + llms.txt into dist/
+npm run build:site        # landing + /components/ + Storybook + llms.txt into dist/
 npm run build:native      # regenerate native token exports (Rust/.NET)
 ```
 
@@ -264,9 +270,11 @@ eixos ortogonais, combináveis com qualquer linguagem via atributos
 
 São 83 Web Components `aet-*` sem dependências de runtime, utilizáveis com npm
 (`npm install aether-ds`), via CDN ou em HTML puro, sem build.
-Exemplos vivos de todos os componentes — em inglês (padrão) e pt-BR — estão no
-[Storybook](https://aether-ten-hazel.vercel.app/storybook/), publicado na Vercel a cada
-push na `main`, com os testes rodando no build. Os mesmos tokens são
+O [catálogo público de componentes](https://aether-ten-hazel.vercel.app/components/)
+traz busca, preview vivo nas quatro linguagens, exemplo copiável e API dos 83
+componentes; o [Storybook](https://aether-ten-hazel.vercel.app/storybook/) é o
+playground de variantes, estados, controles e acessibilidade. Ambos são
+publicados na Vercel a cada push na `main`, com os testes rodando no build. Os mesmos tokens são
 exportados para programas nativos Windows/Linux sem webview — Rust
 (egui/eframe, `native/rust/`) e .NET (Avalonia, `native/dotnet/`) — e a
 camada para agentes de IA (llms.txt, MCP, skill) é gerada da mesma fonte.

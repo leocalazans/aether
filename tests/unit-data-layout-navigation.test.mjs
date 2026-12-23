@@ -710,6 +710,16 @@ describe('aet-kanban (+ column/card)', () => {
     key(card, ' ');
     assert.equal(card.hasAttribute('data-picked'), false);
   });
+
+  test('pai conectando antes da coluna upgrade-ar não quebra o refresh', async () => {
+    const el = mount(BOARD);
+    await tick();
+    const column = el.columns()[0];
+    column.cards = undefined; // simula coluna ainda não upgrade-ada
+    assert.doesNotThrow(() => el._refresh());
+    assert.equal(column.querySelector('aet-kanban-card').tabIndex, 0);
+    delete column.cards;
+  });
 });
 
 describe('aet-code-block', () => {
@@ -1075,6 +1085,16 @@ describe('aet-tree (+ aet-tree-item)', () => {
     shadow(motor, '.toggle').click();
     assert.equal(motor.expanded, false, 'toggle colapsa sem selecionar');
     assert.equal(selects.length, 1);
+  });
+
+  test('pai conectando antes do item upgrade-ar não quebra a pintura', async () => {
+    const el = mount(TREE);
+    await tick();
+    const motor = el.children[0];
+    motor._children = undefined; // simula item ainda não upgrade-ado
+    assert.doesNotThrow(() => el._paint());
+    assert.equal(motor.children[0].getAttribute('aria-level'), '2');
+    delete motor._children;
   });
 });
 
