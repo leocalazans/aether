@@ -33,7 +33,7 @@ languages switching live. Renderer: **wgpu (DX12/Vulkan) first, glow
 still get a window. Diagnostics are written to `aether-demo.log` next to
 the exe. Requires **Windows 10/11 x64**.
 
-- SHA-256: `<preencher com o SHA-256 do aether-demo.exe publicado>`
+- SHA-256: `7118616e0f78cd699bea23336167ddd91050ef31a00146f44afb98640a9a3fd8`
 - **Code signing: pending.** Free code signing via SignPath Foundation is
   in application; this binary is not signed yet, so Windows may show an
   "unknown publisher" SmartScreen warning (More info → Run anyway). The
