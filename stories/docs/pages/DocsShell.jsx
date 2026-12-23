@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './docs.css';
-import { readGlobals } from '../globals.js';
+import { readGlobals, paintDocsBackground } from '../globals.js';
 
 export { readGlobals };
 
@@ -30,12 +30,17 @@ export function useGlobalsFromUrl() {
 export function DocsPage({ globals, children }) {
   const mode = globals.language === 'fun' ? globals.mode
     : globals.language === 'glass' ? globals.glassMode : undefined;
+  const ref = useRef(null);
+  useEffect(() => paintDocsBackground(ref.current),
+    [globals.language, mode, globals.theme]);
   return (
     <div
+      ref={ref}
       className="aet-doc"
       data-aether-language={globals.language}
       data-aether-mode={mode}
       data-aether-theme={globals.theme}
+      data-aether-density={globals.density || 'comfortable'}
       lang={globals.locale === 'pt-BR' ? 'pt-BR' : 'en'}
     >
       {children}

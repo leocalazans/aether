@@ -699,3 +699,12 @@
   .aet-intro-tab[aria-pressed="true"],
   .aet-intro-mode-chip[aria-pressed="true"] { outline: 2px solid Highlight; }
 }
+
+/* Densidade compacta perceptível na página (não só nos controles):
+   padding e ritmo encolhem junto com os tokens de controle. */
+.aet-intro[data-aether-density="compact"] {
+  padding: clamp(0.75rem, 2.5vw, 1.5rem);
+  font-size: var(--aet-size-sm);
+}
+.aet-intro[data-aether-density="compact"] .aet-intro-hero { padding-block: var(--aet-space-4); }
+.aet-intro[data-aether-density="compact"] .aet-intro-section { margin-top: var(--aet-space-6); }

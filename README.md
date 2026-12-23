@@ -241,6 +241,14 @@ MIT © 2026 Leonardo Calazans. See [`LICENSE`](./LICENSE).
 
 ---
 
+### Known limit: Storybook chrome language
+
+The `locale` toolbar axis (EN / pt-BR) translates AETHER content —
+stories and docs pages. The Storybook manager chrome itself (sidebar,
+search, Controls panel labels) stays in English: Storybook exposes no
+public manager i18n API, so translating the chrome would mean forking
+manager internals. Documented as a known limit, not a bug.
+
 ## Resumo em português (pt-BR)
 
 **Um Core, quatro linguagens de design.** O AETHER não são quatro bibliotecas

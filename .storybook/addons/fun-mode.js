@@ -5,6 +5,7 @@
  * In other languages the selector is not rendered at all.
  */
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { addons, types, useGlobals } from 'storybook/manager-api';
 
 const GLASS_MODES = [
@@ -21,20 +22,30 @@ const MODES = [
 function FunModeTool() {
   const [globals, updateGlobals] = useGlobals();
   const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState(null);
   const rootRef = useRef(null);
+  const buttonRef = useRef(null);
+  const menuRef = useRef(null);
   // Menu não pode ficar preso aberto (parecia "travado"): fecha com
   // Escape e com clique fora do seletor.
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
     const onPointer = (e) => {
-      if (rootRef.current && !rootRef.current.contains(e.target)) setOpen(false);
+      const inside = (rootRef.current && rootRef.current.contains(e.target))
+        || (menuRef.current && menuRef.current.contains(e.target));
+      if (!inside) setOpen(false);
     };
+    const onReposition = () => setOpen(false);
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onPointer);
+    window.addEventListener('resize', onReposition);
+    window.addEventListener('scroll', onReposition, true);
     return () => {
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', onPointer);
+      window.removeEventListener('resize', onReposition);
+      window.removeEventListener('scroll', onReposition, true);
     };
   }, [open]);
   const isGlass = globals.language === 'glass';
@@ -47,15 +58,27 @@ function FunModeTool() {
     borderRadius: 6, border: '1px solid rgba(148,197,183,0.25)', background: open ? 'rgba(110,231,183,0.14)' : 'transparent',
     color: '#a7f3d0', font: '600 12px Inter,system-ui,sans-serif', cursor: 'pointer',
   };
-  return React.createElement('div', { ref: rootRef, style: { position: 'relative', display: 'inline-flex', alignItems: 'center' } },
-    React.createElement('button', {
-      type: 'button', style: btn, title: isGlass ? 'Glass mode' : 'Fun mode', 'aria-haspopup': 'menu', 'aria-expanded': open,
-      onClick: () => setOpen(!open),
-    }, '★ ', current.title, ' ▾'),
-    open && React.createElement('div', {
+  // O menu NÃO pode viver dentro da toolbar: o container da toolbar do
+  // manager clipa (overflow/altura fixa), então um dropdown absolute
+  // abria no DOM (aria-expanded, focável) mas invisível na tela — o
+  // "botão morto". Como os menus nativos, ele vai em portal para
+  // document.body, position:fixed ancorado no retângulo do botão.
+  const toggle = () => {
+    if (open) { setOpen(false); return; }
+    const rect = buttonRef.current?.getBoundingClientRect?.();
+    if (rect) {
+      const width = 220;
+      const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+      setPos({ top: rect.bottom + 6, left });
+    }
+    setOpen(true);
+  };
+  const menu = open && React.createElement('div', {
+      ref: menuRef,
       role: 'menu',
+      'data-aether-mode-menu': 'true',
       style: {
-        position: 'absolute', top: 34, left: 0, zIndex: 9999, minWidth: 220, padding: 6,
+        position: 'fixed', top: pos?.top ?? 44, left: pos?.left ?? 8, zIndex: 2147483000, width: 220, padding: 6,
         background: '#0d151b', border: '1px solid rgba(148,197,183,0.25)', borderRadius: 10,
         boxShadow: '0 18px 44px rgba(0,0,0,0.55)',
       },
@@ -69,7 +92,17 @@ function FunModeTool() {
       },
     }, m.title, React.createElement('span', {
       style: { display: 'block', fontWeight: 400, fontSize: 11, color: '#8fa8a0', marginTop: 2 },
-    }, m.hint)))));
+    }, m.hint))));
+  const menuNode = menu && typeof document !== 'undefined' && document.body
+    ? createPortal(menu, document.body)
+    : menu;
+  return React.createElement('div', { ref: rootRef, style: { position: 'relative', display: 'inline-flex', alignItems: 'center' } },
+    React.createElement('button', {
+      ref: buttonRef,
+      type: 'button', style: btn, title: isGlass ? 'Glass mode' : 'Fun mode', 'aria-haspopup': 'menu', 'aria-expanded': open,
+      onClick: toggle,
+    }, '★ ', current.title, ' ▾'),
+    menuNode);
 }
 
 addons.register('aether/fun-mode', () => {

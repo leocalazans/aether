@@ -62,6 +62,11 @@ const MOCKS = {
       ready: () => Promise.resolve(S.channel),
     };
   `,
+  'react-dom': `
+    export function createPortal(children, container) {
+      return { type: 'portal', props: { container }, children: [children] };
+    }
+  `,
   'storybook/theming/create': `
     export const create = (options) => ({ __themeOptions: options });
   `,
@@ -305,4 +310,39 @@ test('hero da Introduction: acento herda tamanho/alinhamento do título', async 
   const accent = css.match(/\.aet-intro-h1-accent \{([^}]*)\}/)?.[1] ?? '';
   assert.match(accent, /font-size:\s*inherit/, 'acento não pode encolher vs. o título');
   assert.match(accent, /vertical-align:\s*baseline/, 'acento não pode desalinhar da linha do título');
+});
+
+test('menu de modo abre em portal fixed fora da toolbar (regressão menu invisível)', () => {
+  const tool = state.elements['aether/fun-mode/tool'];
+  state.globals.language = 'glass';
+  globalThis.document = { body: {}, addEventListener() {}, removeEventListener() {} };
+  const tree = tool.render();
+  delete globalThis.document;
+  const found = [];
+  const walk = (node) => {
+    if (!node || typeof node !== 'object') return;
+    found.push(node);
+    for (const child of node.children ?? []) walk(child);
+    if (Array.isArray(node)) node.forEach(walk);
+  };
+  walk(tree);
+  const portal = found.find((n) => n.type === 'portal');
+  assert.ok(portal, 'menu deveria renderizar em portal (fora do clipping da toolbar)');
+  const menu = found.find((n) => n.props?.role === 'menu');
+  assert.ok(menu, 'menu não renderizou');
+  assert.equal(menu.props.style.position, 'fixed',
+    'menu absolute dentro da toolbar clipava e ficava invisível');
+  assert.ok(menu.props.style.zIndex > 9999, 'z-index do menu deveria ficar acima do manager');
+});
+
+test('docs leem density da toolbar e pintam fundo do Docs', async () => {
+  const { readGlobals } = await import('../stories/docs/globals.js');
+  const win = { location: { search: '?globals=density:compact' } };
+  win.parent = win;
+  assert.equal(readGlobals(win).density, 'compact');
+  const { readFile } = await import('node:fs/promises');
+  const globals = await readFile(new URL('../stories/docs/globals.js', import.meta.url), 'utf8');
+  assert.match(globals, /paintDocsBackground/, 'fundo das margens do Docs sem pintura');
+  const preview = await readFile(new URL('../.storybook/preview.js', import.meta.url), 'utf8');
+  assert.match(preview, /'text-align:start'/, 'layout do preview deveria ser consistente');
 });

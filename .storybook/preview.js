@@ -88,6 +88,10 @@ const preview = {
       // dentro do valor invalidava tudo e o fundo ficava o do Storybook.
       wrapper.style.cssText = [
         'min-height:100vh', 'box-sizing:border-box', 'padding:var(--aet-space-6,1.5rem)',
+        // Layout consistente entre linguagens: sem isto o conteúdo
+        // inline herdava alinhamento do canvas e mudava de posição
+        // (Glass/Fun centralizavam, MDL/Minimal canto superior).
+        'display:block', 'text-align:start',
         'color:var(--aet-color-text)', 'font-family:var(--aet-font-sans,system-ui,sans-serif)',
         'font-size:var(--aet-size-md,1rem)', 'line-height:var(--aet-leading-normal,1.55)',
         'background:'

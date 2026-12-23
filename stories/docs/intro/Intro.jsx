@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './intro.css';
-import { readGlobals, pushGlobals } from '../globals.js';
+import { readGlobals, pushGlobals, paintDocsBackground } from '../globals.js';
 
 const LANGUAGES = ['glass', 'fun', 'mdl', 'minimal'];
 const MODES = ['cartoon', 'editorial', 'geometric', 'pop'];
@@ -375,6 +375,8 @@ export default function Intro() {
   const [glassMode, setGlassMode] = useState(initial.current.glassMode);
   const [theme, setTheme] = useState(initial.current.theme);
   const [locale, setLocale] = useState(initial.current.locale);
+  const [density, setDensity] = useState(initial.current.density || 'comfortable');
+  const rootRef = useRef(null);
   const [copied, setCopied] = useState(false);
   const lastRaw = useRef(initial.current.raw);
 
@@ -396,6 +398,7 @@ export default function Intro() {
       setGlassMode(g.glassMode);
       setTheme(g.theme);
       setLocale(g.locale);
+      setDensity(g.density || 'comfortable');
     };
     window.addEventListener('popstate', update);
     const id = setInterval(update, 500);
@@ -404,6 +407,8 @@ export default function Intro() {
       clearInterval(id);
     };
   }, []);
+
+  useEffect(() => paintDocsBackground(rootRef.current), [language, mode, glassMode, theme]);
 
   const c = COPY[locale] ?? COPY.en;
   const d = c.demo;
@@ -439,10 +444,12 @@ export default function Intro() {
 
   return (
     <div
+      ref={rootRef}
       className="aet-intro"
       data-aether-language={language}
       data-aether-mode={language === 'fun' ? mode : language === 'glass' ? glassMode : undefined}
       data-aether-theme={theme}
+      data-aether-density={density}
       lang={locale}
     >
       <header className="aet-intro-topbar">

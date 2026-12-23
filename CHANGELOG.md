@@ -6,6 +6,18 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
 ### Fixed
 
+- **Menu de modo do Storybook invisível ("botão morto")**: o dropdown ★
+  (Liquid/Aero, Cartoon/Editorial/Geometric/Pop) abria no DOM mas não
+  aparecia — menu `absolute` dentro do container da toolbar do manager,
+  que clipa. Agora abre em portal para `document.body`, `position:fixed`
+  ancorado no botão, como os menus nativos, com teste de regressão.
+  Secundários da mesma varredura: margens do Docs pintadas com o
+  `--aet-color-bg` vigente (Dark não tem mais moldura branca), layout do
+  preview consistente entre linguagens (`text-align:start`), densidade
+  aplicada e perceptível na Introduction e nas páginas de docs, e limite
+  conhecido documentado: a chrome do Storybook segue em inglês no
+  locale pt-BR (sem API pública de i18n do manager).
+
 - **Glass Aero perceptível no componente + fundo do preview + tema no
   Fun**: o botão primary era acento sólido idêntico em Liquid e Aero —
   agora o acento é material de vidro (novo token

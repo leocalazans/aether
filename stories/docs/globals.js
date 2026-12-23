@@ -34,7 +34,7 @@ export function globalsParam(win) {
 export function readGlobals(win = typeof window !== 'undefined' ? window : undefined) {
   const out = {
     language: 'glass', mode: 'cartoon', glassMode: 'liquid',
-    theme: 'dark', locale: 'en', raw: '',
+    theme: 'dark', density: 'comfortable', locale: 'en', raw: '',
   };
   const raw = globalsParam(win);
   out.raw = raw;
@@ -46,6 +46,7 @@ export function readGlobals(win = typeof window !== 'undefined' ? window : undef
     if (key === 'mode' && MODES.includes(v)) out.mode = v;
     if (key === 'glassMode' && GLASS_MODES.includes(v)) out.glassMode = v;
     if (key === 'theme' && (v === 'dark' || v === 'light')) out.theme = v;
+    if (key === 'density' && (v === 'comfortable' || v === 'compact')) out.density = v;
     if (key === 'locale') out.locale = v === 'pt-BR' ? 'pt-BR' : 'en';
   }
   return out;
@@ -73,5 +74,26 @@ export function pushGlobals(patch, win = typeof window !== 'undefined' ? window 
     return true;
   } catch {
     return false;
+  }
+}
+
+/**
+ * Fundo das margens do Docs: o .sbdocs/body ficam FORA do escopo dos
+ * tokens (que vivem no elemento da página), então em Dark as margens
+ * continuavam brancas. Pinta os ancestrais com o --aet-color-bg vigente
+ * lido do próprio elemento da página; devolve cleanup que restaura.
+ */
+export function paintDocsBackground(el) {
+  try {
+    if (!el || typeof document === 'undefined') return () => {};
+    const bg = getComputedStyle(el).getPropertyValue('--aet-color-bg').trim();
+    if (!bg) return () => {};
+    const targets = [document.body, el.closest?.('.sbdocs'), el.closest?.('.sbdocs-wrapper')]
+      .filter(Boolean);
+    const prev = targets.map((t) => t.style.backgroundColor);
+    for (const t of targets) t.style.backgroundColor = bg;
+    return () => targets.forEach((t, i) => { t.style.backgroundColor = prev[i]; });
+  } catch {
+    return () => {};
   }
 }
