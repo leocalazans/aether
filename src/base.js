@@ -38,14 +38,35 @@ export const baseStyles = /* css */ `
   }
 `;
 
-/** Superfície "vidro": opacidade + blur vêm dos tokens da linguagem. */
-export const glassSurface = /* css */ `
+/**
+ * Superfície "vidro líquido": fundo translúcido (color-mix com a opacidade
+ * do token de efeito) + backdrop blur+saturate. Só o Glass tem opacidade
+ * < 1 e blur/saturate ativos; nas demais linguagens os tokens são sólidos/
+ * neutros e isto degrada para superfície comum, sem ramo por linguagem.
+ * A borda especular (hairline clara) e os highlights inset vêm dos tokens
+ * --aet-color-border* e --aet-shadow-* do Glass — o componente só declara
+ * border/box-shadow com esses tokens, como sempre.
+ * Fallbacks: fundo sólido antes do color-mix (sem color-mix, fica sólido);
+ * sem backdrop-filter, com prefers-reduced-transparency ou forced-colors,
+ * tokens/aether.css zera o efeito e volta as opacidades a 1 (sólido).
+ * Uso: ${glassSurface()} ou ${glassSurface('--aet-color-surface-raised',
+ * '--aet-effect-surface-raised-opacity')}.
+ */
+export function glassSurface(
+  color = '--aet-color-surface',
+  opacity = '--aet-effect-surface-opacity',
+) {
+  return /* css */ `
+  background: var(${color});
   background: color-mix(in srgb,
-    var(--aet-color-surface) calc(var(--aet-effect-surface-opacity, 1) * 100%),
+    var(${color}) calc(var(${opacity}, 1) * 100%),
     transparent);
-  backdrop-filter: blur(var(--aet-effect-blur, 0px));
-  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px))
+    saturate(var(--aet-effect-saturate, 1));
+  backdrop-filter: blur(var(--aet-effect-blur, 0px))
+    saturate(var(--aet-effect-saturate, 1));
 `;
+}
 
 /** Registra um elemento uma única vez (importar src/index.js 2x é seguro). */
 export function define(name, ctor) {
