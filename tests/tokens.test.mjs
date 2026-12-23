@@ -24,6 +24,8 @@ const css = readFileSync(new URL('../tokens/aether.css', import.meta.url), 'utf8
 
 const LANGUAGES = ['glass', 'fun', 'mdl', 'minimal'];
 const MODES = ['cartoon', 'editorial', 'geometric', 'pop'];
+const GLASS_MODES = ['liquid', 'aero'];
+const ALL_MODES = [...MODES, ...GLASS_MODES];
 const THEMES = ['dark', 'light'];
 
 const SEMANTIC_TOKENS = {
@@ -82,11 +84,12 @@ const BASE_TOKENS = {
 
 /** Cor semântica resolvida (hex) de uma combinação linguagem/modo x tema. */
 function semanticColor(scope, theme, name) {
-  // Modo sobrescreve o Fun; o que o modo não define é herdado do Fun.
-  if (MODES.includes(scope) && tokens.mode[scope][theme].color?.[name]) {
+  // Modo sobrescreve a sua linguagem (Fun ou Glass); o resto é herdado.
+  if (ALL_MODES.includes(scope) && tokens.mode[scope][theme].color?.[name]) {
     return resolveTokenValue(tokens, ['mode', scope, theme, 'color', name]);
   }
-  const language = MODES.includes(scope) ? 'fun' : scope;
+  const language = MODES.includes(scope) ? 'fun'
+    : GLASS_MODES.includes(scope) ? 'glass' : scope;
   return resolveTokenValue(tokens, ['language', language, theme, 'color', name]);
 }
 
@@ -164,7 +167,7 @@ test('paridade: scripts/build-tokens.mjs --check passa', () => {
   execFileSync(process.execPath, [script, '--check'], { encoding: 'utf8' });
 });
 
-for (const scope of [...LANGUAGES, ...MODES]) {
+for (const scope of [...LANGUAGES, ...ALL_MODES]) {
   for (const theme of THEMES) {
     test(`contraste AA >= 4.5:1 — ${scope} ${theme}`, () => {
       for (const [foreground, background] of CONTRAST_PAIRS) {
@@ -218,6 +221,12 @@ test('seletores de linguagem, modo, tema e densidade presentes no CSS', () => {
     selectors.push(`[data-aether-language="fun"][data-aether-mode="${mode}"] {`);
     selectors.push(
       `[data-aether-language="fun"][data-aether-mode="${mode}"][data-aether-theme="light"] {`,
+    );
+  }
+  for (const mode of GLASS_MODES) {
+    selectors.push(`[data-aether-language="glass"][data-aether-mode="${mode}"] {`);
+    selectors.push(
+      `[data-aether-language="glass"][data-aether-mode="${mode}"][data-aether-theme="light"] {`,
     );
   }
   for (const selector of selectors) {
@@ -380,7 +389,7 @@ test('vidro líquido só no Glass: blur+saturate e superfícies translúcidas; d
 test('Fun quadrado: raios sm/md/lg pequenos em fun e modos; pill 999 só p/ badge/switch/avatar', () => {
   const radius = (scope, theme, name) => parseFloat(resolveTokenValue(
     tokens,
-    MODES.includes(scope)
+    ALL_MODES.includes(scope)
       ? ['mode', scope, theme, 'radius', name]
       : ['language', scope, theme, 'radius', name],
   ));
@@ -425,14 +434,14 @@ test('Fun quadrado: raios sm/md/lg pequenos em fun e modos; pill 999 só p/ badg
     'components.css não deveria usar radius-pill');
 });
 
-test('modos do Fun sobrescrevem as mesmas chaves em dark e light', () => {
+test('modos (Fun e Glass) sobrescrevem as mesmas chaves em dark e light', () => {
   const keys = (block) => Object.entries(block)
     .filter(([group]) => !group.startsWith('$'))
     .flatMap(([group, groupTokens]) => Object.keys(groupTokens)
       .filter((name) => !name.startsWith('$'))
       .map((name) => `${group}.${name}`))
     .sort();
-  for (const mode of MODES) {
+  for (const mode of ALL_MODES) {
     assert.deepEqual(keys(tokens.mode[mode].light), keys(tokens.mode[mode].dark),
       `mode.${mode}: overrides dark/light divergem (vazaria tema no cascade)`);
     assert.ok(keys(tokens.mode[mode].dark).length > 0, `mode.${mode} sem overrides`);
@@ -485,18 +494,20 @@ test('DTCG: todo token folha tem $value e $type; toda referência resolve', () =
 
 /** Token bruto de um escopo (linguagem ou modo, com herança do Fun). */
 function scopedToken(scope, theme, group, name) {
-  if (MODES.includes(scope) && tokens.mode[scope][theme][group]?.[name]) {
+  if (ALL_MODES.includes(scope) && tokens.mode[scope][theme][group]?.[name]) {
     return tokens.mode[scope][theme][group][name];
   }
-  const language = MODES.includes(scope) ? 'fun' : scope;
+  const language = MODES.includes(scope) ? 'fun'
+    : GLASS_MODES.includes(scope) ? 'glass' : scope;
   return tokens.language[language][theme][group][name];
 }
 
 function scopedCss(scope, theme, group, name) {
-  if (MODES.includes(scope) && tokens.mode[scope][theme][group]?.[name]) {
+  if (ALL_MODES.includes(scope) && tokens.mode[scope][theme][group]?.[name]) {
     return resolveTokenValue(tokens, ['mode', scope, theme, group, name]);
   }
-  const language = MODES.includes(scope) ? 'fun' : scope;
+  const language = MODES.includes(scope) ? 'fun'
+    : GLASS_MODES.includes(scope) ? 'glass' : scope;
   return resolveTokenValue(tokens, ['language', language, theme, group, name]);
 }
 
@@ -612,7 +623,7 @@ test('assinaturas: Fun sombra dura que colapsa, Minimal zero sombra, MDL state l
 });
 
 test('orçamento de movimento e tipografia por linguagem/modo', () => {
-  for (const scope of [...LANGUAGES, ...MODES]) {
+  for (const scope of [...LANGUAGES, ...ALL_MODES]) {
     for (const theme of THEMES) {
       const fast = parseFloat(scopedCss(scope, theme, 'motion', 'duration-fast'));
       const normal = parseFloat(scopedCss(scope, theme, 'motion', 'duration-normal'));
@@ -635,4 +646,22 @@ test('orçamento de movimento e tipografia por linguagem/modo', () => {
   assert.ok(parseFloat(scopedCss('editorial', 'dark', 'type', 'label-tracking')) >= 0.14);
   assert.ok(parseFloat(scopedCss('geometric', 'dark', 'type', 'button-tracking')) >= 0.1);
   assert.equal(scopedCss('cartoon', 'dark', 'type', 'button-transform'), 'none');
+});
+
+test('Glass aero é mais agressivo que liquid (transparência, blur, saturação, reflexo)', () => {
+  for (const theme of THEMES) {
+    const eff = (scope, name) => parseFloat(scopedCss(scope, theme, 'effect', name));
+    assert.ok(eff('aero', 'surface-opacity') < eff('liquid', 'surface-opacity'),
+      `${theme}: aero deveria ser mais transparente que liquid`);
+    assert.ok(eff('aero', 'blur') > eff('liquid', 'blur'), `${theme}: aero blur maior`);
+    assert.ok(eff('aero', 'saturate') > eff('liquid', 'saturate'),
+      `${theme}: aero saturação maior`);
+    assert.ok(eff('aero', 'highlight-opacity') > eff('liquid', 'highlight-opacity'),
+      `${theme}: aero reflexo especular mais intenso`);
+    assert.ok(eff('aero', 'highlight-hover-opacity') > eff('liquid', 'highlight-hover-opacity'));
+    // Liquid é o Glass padrão aprovado: mesmos efeitos da linguagem base.
+    assert.equal(eff('liquid', 'blur'), parseFloat(scopedCss('glass', theme, 'effect', 'blur')));
+    assert.equal(eff('liquid', 'surface-opacity'),
+      parseFloat(scopedCss('glass', theme, 'effect', 'surface-opacity')));
+  }
 });

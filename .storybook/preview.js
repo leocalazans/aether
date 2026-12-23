@@ -4,8 +4,8 @@ import '../src/index.js';
 
 /**
  * AETHER — Storybook preview.
- * Axes: language (glass|fun|mdl|minimal), mode (Fun only, contextual
- * toolbar addon), theme (dark|light), density, locale (en|pt-BR).
+ * Axes: language (glass|fun|mdl|minimal), mode (Fun) / glassMode (Glass),
+ * contextual toolbar addon, theme, density, locale (en|pt-BR).
  * The canvas carries a depth backdrop so Glass has something to refract.
  */
 const preview = {
@@ -38,6 +38,7 @@ const preview = {
       },
     },
     mode: { description: 'Fun expressive mode (contextual toolbar, language=fun only)' },
+    glassMode: { description: 'Glass mode: liquid (contained) or aero (maximum glassmorphism), language=glass only' },
     theme: {
       description: 'Theme (orthogonal axis)',
       toolbar: {
@@ -66,13 +67,14 @@ const preview = {
       },
     },
   },
-  initialGlobals: { language: 'glass', mode: 'cartoon', theme: 'dark', density: 'comfortable', locale: 'en' },
+  initialGlobals: { language: 'glass', mode: 'cartoon', glassMode: 'liquid', theme: 'dark', density: 'comfortable', locale: 'en' },
   decorators: [
     (story, context) => {
-      const { language, mode, theme, density, locale } = context.globals;
+      const { language, mode, glassMode, theme, density, locale } = context.globals;
       const wrapper = document.createElement('div');
       wrapper.setAttribute('data-aether-language', language);
       if (language === 'fun') wrapper.setAttribute('data-aether-mode', mode);
+      else if (language === 'glass') wrapper.setAttribute('data-aether-mode', glassMode || 'liquid');
       wrapper.setAttribute('data-aether-theme', theme);
       wrapper.setAttribute('data-aether-density', density);
       wrapper.lang = locale === 'pt-BR' ? 'pt-BR' : 'en';

@@ -1,0 +1,171 @@
+<!--
+  AETHER — tokens da variante glass-aero-light (Avalonia ResourceDictionary).
+  ARQUIVO GERADO por scripts/build-native.mjs a partir de tokens/aether.tokens.json. Não edite à mão: altere o JSON e rode `npm run build:native`. Se divergir, o JSON ganha.
+  Chaves: AetColor* (Color), AetColor*Brush (SolidColorBrush),
+  AetRadius*/AetSpace*/AetSize*/AetControl* (Double, px lógicos),
+  AetShadow* (BoxShadows), AetFont* (FontFamily).
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- cor semântica: glass-aero-light -->
+  <Color x:Key="AetColorBg">#FFEEF1F6</Color>
+  <SolidColorBrush x:Key="AetColorBgBrush" Color="{StaticResource AetColorBg}" />
+  <Color x:Key="AetColorSurface">#FFEAF3F8</Color>
+  <SolidColorBrush x:Key="AetColorSurfaceBrush" Color="{StaticResource AetColorSurface}" />
+  <Color x:Key="AetColorSurfaceRaised">#FFFFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorSurfaceRaisedBrush" Color="{StaticResource AetColorSurfaceRaised}" />
+  <Color x:Key="AetColorInputBg">#FFFFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorInputBgBrush" Color="{StaticResource AetColorInputBg}" />
+  <Color x:Key="AetColorBorder">#B3FFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorBorderBrush" Color="{StaticResource AetColorBorder}" />
+  <Color x:Key="AetColorBorderStrong">#D9FFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorBorderStrongBrush" Color="{StaticResource AetColorBorderStrong}" />
+  <Color x:Key="AetColorText">#FF131926</Color>
+  <SolidColorBrush x:Key="AetColorTextBrush" Color="{StaticResource AetColorText}" />
+  <Color x:Key="AetColorTextMuted">#FF47536A</Color>
+  <SolidColorBrush x:Key="AetColorTextMutedBrush" Color="{StaticResource AetColorTextMuted}" />
+  <Color x:Key="AetColorAccent">#FF047857</Color>
+  <SolidColorBrush x:Key="AetColorAccentBrush" Color="{StaticResource AetColorAccent}" />
+  <Color x:Key="AetColorAccentHover">#FF065F46</Color>
+  <SolidColorBrush x:Key="AetColorAccentHoverBrush" Color="{StaticResource AetColorAccentHover}" />
+  <Color x:Key="AetColorAccentActive">#FF064E3B</Color>
+  <SolidColorBrush x:Key="AetColorAccentActiveBrush" Color="{StaticResource AetColorAccentActive}" />
+  <Color x:Key="AetColorOnAccent">#FFFFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorOnAccentBrush" Color="{StaticResource AetColorOnAccent}" />
+  <Color x:Key="AetColorAccentSoft">#FFD1FAE5</Color>
+  <SolidColorBrush x:Key="AetColorAccentSoftBrush" Color="{StaticResource AetColorAccentSoft}" />
+  <Color x:Key="AetColorDanger">#FFB91C1C</Color>
+  <SolidColorBrush x:Key="AetColorDangerBrush" Color="{StaticResource AetColorDanger}" />
+  <Color x:Key="AetColorDangerSoft">#FFFEE2E2</Color>
+  <SolidColorBrush x:Key="AetColorDangerSoftBrush" Color="{StaticResource AetColorDangerSoft}" />
+  <Color x:Key="AetColorOnDanger">#FFFFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorOnDangerBrush" Color="{StaticResource AetColorOnDanger}" />
+  <Color x:Key="AetColorWarning">#FF92400E</Color>
+  <SolidColorBrush x:Key="AetColorWarningBrush" Color="{StaticResource AetColorWarning}" />
+  <Color x:Key="AetColorWarningSoft">#FFFEF3C7</Color>
+  <SolidColorBrush x:Key="AetColorWarningSoftBrush" Color="{StaticResource AetColorWarningSoft}" />
+  <Color x:Key="AetColorOnWarning">#FFFFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorOnWarningBrush" Color="{StaticResource AetColorOnWarning}" />
+  <Color x:Key="AetColorSuccess">#FF3F6212</Color>
+  <SolidColorBrush x:Key="AetColorSuccessBrush" Color="{StaticResource AetColorSuccess}" />
+  <Color x:Key="AetColorSuccessSoft">#FFECFCCB</Color>
+  <SolidColorBrush x:Key="AetColorSuccessSoftBrush" Color="{StaticResource AetColorSuccessSoft}" />
+  <Color x:Key="AetColorOnSuccess">#FFFFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorOnSuccessBrush" Color="{StaticResource AetColorOnSuccess}" />
+  <Color x:Key="AetColorInfo">#FF0369A1</Color>
+  <SolidColorBrush x:Key="AetColorInfoBrush" Color="{StaticResource AetColorInfo}" />
+  <Color x:Key="AetColorInfoSoft">#FFE0F2FE</Color>
+  <SolidColorBrush x:Key="AetColorInfoSoftBrush" Color="{StaticResource AetColorInfoSoft}" />
+  <Color x:Key="AetColorOnInfo">#FFFFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorOnInfoBrush" Color="{StaticResource AetColorOnInfo}" />
+  <Color x:Key="AetColorLink">#FF1D4ED8</Color>
+  <SolidColorBrush x:Key="AetColorLinkBrush" Color="{StaticResource AetColorLink}" />
+  <Color x:Key="AetColorFocus">#FF047857</Color>
+  <SolidColorBrush x:Key="AetColorFocusBrush" Color="{StaticResource AetColorFocus}" />
+  <Color x:Key="AetColorOverlay">#730F172A</Color>
+  <SolidColorBrush x:Key="AetColorOverlayBrush" Color="{StaticResource AetColorOverlay}" />
+  <Color x:Key="AetColorDisabledBg">#FFE2E8F0</Color>
+  <SolidColorBrush x:Key="AetColorDisabledBgBrush" Color="{StaticResource AetColorDisabledBg}" />
+  <Color x:Key="AetColorDisabledText">#FF7C8798</Color>
+  <SolidColorBrush x:Key="AetColorDisabledTextBrush" Color="{StaticResource AetColorDisabledText}" />
+  <Color x:Key="AetColorSurfaceSunken">#FFEEF1F6</Color>
+  <SolidColorBrush x:Key="AetColorSurfaceSunkenBrush" Color="{StaticResource AetColorSurfaceSunken}" />
+  <Color x:Key="AetColorStateHover">#140F172A</Color>
+  <SolidColorBrush x:Key="AetColorStateHoverBrush" Color="{StaticResource AetColorStateHover}" />
+  <Color x:Key="AetColorStatePressed">#1F0F172A</Color>
+  <SolidColorBrush x:Key="AetColorStatePressedBrush" Color="{StaticResource AetColorStatePressed}" />
+  <Color x:Key="AetColorStateSelected">#8CFFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorStateSelectedBrush" Color="{StaticResource AetColorStateSelected}" />
+  <Color x:Key="AetColorSpecular">#FFFFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorSpecularBrush" Color="{StaticResource AetColorSpecular}" />
+  <Color x:Key="AetColorSurfaceBorder">#B3FFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorSurfaceBorderBrush" Color="{StaticResource AetColorSurfaceBorder}" />
+  <Color x:Key="AetColorButtonBorder">#D9FFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorButtonBorderBrush" Color="{StaticResource AetColorButtonBorder}" />
+  <Color x:Key="AetColorNavBg">#FFEAF3F8</Color>
+  <SolidColorBrush x:Key="AetColorNavBgBrush" Color="{StaticResource AetColorNavBg}" />
+  <Color x:Key="AetColorNavCurrentBg">#D9FFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorNavCurrentBgBrush" Color="{StaticResource AetColorNavCurrentBg}" />
+  <Color x:Key="AetColorNavCurrentText">#FF131926</Color>
+  <SolidColorBrush x:Key="AetColorNavCurrentTextBrush" Color="{StaticResource AetColorNavCurrentText}" />
+  <Color x:Key="AetColorNavHoverBg">#B3FFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorNavHoverBgBrush" Color="{StaticResource AetColorNavHoverBg}" />
+  <Color x:Key="AetColorNavIndicator">#00000000</Color>
+  <SolidColorBrush x:Key="AetColorNavIndicatorBrush" Color="{StaticResource AetColorNavIndicator}" />
+  <Color x:Key="AetColorNavItemBorderHover">#D9FFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorNavItemBorderHoverBrush" Color="{StaticResource AetColorNavItemBorderHover}" />
+  <Color x:Key="AetColorNavCurrentBorder">#D9FFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorNavCurrentBorderBrush" Color="{StaticResource AetColorNavCurrentBorder}" />
+  <Color x:Key="AetColorTabSelectedBg">#D9FFFFFF</Color>
+  <SolidColorBrush x:Key="AetColorTabSelectedBgBrush" Color="{StaticResource AetColorTabSelectedBg}" />
+  <Color x:Key="AetColorTabSelectedText">#FF131926</Color>
+  <SolidColorBrush x:Key="AetColorTabSelectedTextBrush" Color="{StaticResource AetColorTabSelectedText}" />
+  <!-- raio / borda / efeito -->
+  <Double x:Key="AetRadiusSm">12</Double>
+  <CornerRadius x:Key="AetCornerRadiusSm">12</CornerRadius>
+  <Double x:Key="AetRadiusMd">18</Double>
+  <CornerRadius x:Key="AetCornerRadiusMd">18</CornerRadius>
+  <Double x:Key="AetRadiusLg">28</Double>
+  <CornerRadius x:Key="AetCornerRadiusLg">28</CornerRadius>
+  <Double x:Key="AetRadiusPill">999</Double>
+  <CornerRadius x:Key="AetCornerRadiusPill">999</CornerRadius>
+  <Double x:Key="AetRadiusAvatar">999</Double>
+  <CornerRadius x:Key="AetCornerRadiusAvatar">999</CornerRadius>
+  <Double x:Key="AetRadiusSwitch">999</Double>
+  <CornerRadius x:Key="AetCornerRadiusSwitch">999</CornerRadius>
+  <Double x:Key="AetRadiusTab">999</Double>
+  <CornerRadius x:Key="AetCornerRadiusTab">999</CornerRadius>
+  <Double x:Key="AetBorderWidth">1</Double>
+  <Thickness x:Key="AetBorderThickness">1</Thickness>
+  <Double x:Key="AetEffectBlur">40</Double>
+  <Double x:Key="AetEffectSaturate">2.4</Double>
+  <Double x:Key="AetEffectSurfaceOpacity">0.38</Double>
+  <Double x:Key="AetEffectSurfaceRaisedOpacity">0.52</Double>
+  <Double x:Key="AetEffectInputOpacity">0.36</Double>
+  <!-- sombra -->
+  <BoxShadows x:Key="AetShadowSm">0 4 16 -4 #1F0F172A, inset 0 1 0 0 #D9FFFFFF, inset 1 0 0 0 #8CFFFFFF, inset 0 -1 0 0 #140F172A</BoxShadows>
+  <BoxShadows x:Key="AetShadowMd">0 20 48 -12 #2E0B2233, 0 6 16 -4 #1F0F172A, inset 0 1 0 0 #D9FFFFFF, inset 1 0 0 0 #8CFFFFFF, inset 0 -1 0 0 #140F172A</BoxShadows>
+  <BoxShadows x:Key="AetShadowCard">0 40 80 -16 #2E0B2233, 0 14 32 -6 #240F172A, inset 0 1 0 0 #D9FFFFFF, inset 1 0 0 0 #B3FFFFFF, inset 0 -1 0 0 #240F172A</BoxShadows>
+  <BoxShadows x:Key="AetShadowHover">0 44 88 -16 #2E0B2233, 0 16 36 -6 #240F172A, inset 0 1 0 0 #D9FFFFFF, inset 1 0 0 0 #D9FFFFFF, inset 0 -1 0 0 #240F172A</BoxShadows>
+  <BoxShadows x:Key="AetShadowPressed">0 2 8 -2 #1F0F172A, inset 0 1 0 0 #B3FFFFFF, inset 0 2 6 0 #140F172A</BoxShadows>
+  <BoxShadows x:Key="AetShadowFocus">0 0 0 3 #592F4BD7, inset 0 1 0 0 #D9FFFFFF</BoxShadows>
+  <BoxShadows x:Key="AetShadowNav">0 32 64 -12 #2E0B2233, 0 10 24 -4 #240F172A, inset 0 1 0 0 #D9FFFFFF, inset 1 0 0 0 #B3FFFFFF, inset 0 -1 0 0 #240F172A</BoxShadows>
+  <BoxShadows x:Key="AetShadowNavCurrent">0 8 20 -6 #240F172A, inset 0 1 0 0 #D9FFFFFF, inset 0 -1 0 0 #240F172A</BoxShadows>
+  <BoxShadows x:Key="AetShadowInset">inset 0 2 8 0 #1F0F172A, inset 0 -1 0 0 #B3FFFFFF</BoxShadows>
+  <!-- tipografia da linguagem -->
+  <FontFamily x:Key="AetFontDisplay">Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif</FontFamily>
+  <!-- base compartilhada -->
+  <FontFamily x:Key="AetFontSans">ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif</FontFamily>
+  <FontFamily x:Key="AetFontMono">ui-monospace, Cascadia Code, Menlo, monospace</FontFamily>
+  <Double x:Key="AetSizeXs">12</Double>
+  <Double x:Key="AetSizeSm">14</Double>
+  <Double x:Key="AetSizeMd">16</Double>
+  <Double x:Key="AetSizeLg">20</Double>
+  <Double x:Key="AetSizeXl">28</Double>
+  <Double x:Key="AetSizeDisplayMin">32</Double>
+  <Double x:Key="AetSizeDisplayMax">44.8</Double>
+  <Double x:Key="AetSpace1">4</Double>
+  <Double x:Key="AetSpace2">8</Double>
+  <Double x:Key="AetSpace3">12</Double>
+  <Double x:Key="AetSpace4">16</Double>
+  <Double x:Key="AetSpace6">24</Double>
+  <Double x:Key="AetSpace8">32</Double>
+  <Double x:Key="AetSpace12">48</Double>
+  <Double x:Key="AetSpace16">64</Double>
+  <Double x:Key="AetDurationFastMs">120</Double>
+  <Double x:Key="AetDurationNormalMs">200</Double>
+  <Double x:Key="AetDurationSlowMs">320</Double>
+  <Double x:Key="AetOpacityDisabled">0.5</Double>
+  <Double x:Key="AetControlHeightSm">32</Double>
+  <Double x:Key="AetControlHeightMd">40</Double>
+  <Double x:Key="AetControlHeightLg">48</Double>
+  <Double x:Key="AetControlPaddingX">16</Double>
+  <Double x:Key="AetControlPaddingY">8</Double>
+  <Thickness x:Key="AetControlPadding">16,8</Thickness>
+  <Double x:Key="AetControlHeightSmCompact">28</Double>
+  <Double x:Key="AetControlHeightMdCompact">32</Double>
+  <Double x:Key="AetControlHeightLgCompact">40</Double>
+  <Double x:Key="AetControlPaddingXCompact">12</Double>
+  <Double x:Key="AetControlPaddingYCompact">4</Double>
+  <Thickness x:Key="AetControlPaddingCompact">12,4</Thickness>
+</ResourceDictionary>

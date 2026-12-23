@@ -232,6 +232,8 @@ a { color: var(--shell-link); }
 .demo-caption strong { color: var(--shell-text); }
 .demo-axes { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; }
 .axis-group { display: flex; align-items: center; gap: 0.6rem; }
+/* hidden precisa vencer o display:flex acima (seletores de modo contextuais) */
+.axis-group[hidden] { display: none; }
 .axis-label { font-size: 0.82rem; font-weight: 650; color: var(--shell-muted); }
 .segmented {
   display: inline-flex; border: 1px solid var(--shell-border-strong);

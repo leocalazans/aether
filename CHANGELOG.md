@@ -2,6 +2,30 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
+## [1.5.0] — 2026-12-23
+
+### Added
+
+- **Glass ganha dois modos** (`data-aether-mode`, só no Glass, como os modos
+  do Fun): **liquid** — o vidro líquido contido atual, agora nomeado e
+  padrão — e **aero** — glassmorphism máximo estilo Aero/Windows 7:
+  transparência forte (superfície 0.34), blur 40, saturação 2.6, reflexo
+  especular intenso, bordas de luz, profundidade exagerada. Tokens próprios
+  por modo/tema, contraste AA provado por teste, seletor contextual só na
+  linguagem Glass (landing + Storybook + intro). Manifesto/llms e exportação
+  nativa atualizados (20 variantes: + glass-liquid/aero × dark/light).
+
+### Fixed
+
+- Landing: o seletor "Fun mode" aparecia também em Glass — o CSS
+  `.axis-group { display:flex }` sobrescrevia o atributo `hidden`. Agora
+  seletores de modo são contextuais de verdade: Fun mode só no Fun, Glass
+  mode só no Glass.
+- Landing: meta description dizia 23 componentes e a seção de componentes
+  listava só 23 dos 68; agora lista os 68 nas 6 categorias e ganhou seção
+  nativa (Rust/.NET sem webview).
+- README: CDN pinado em 1.1.0, seção nativa e seção para agentes ausentes.
+
 ## [1.4.0] — 2026-12-23
 
 ### Added

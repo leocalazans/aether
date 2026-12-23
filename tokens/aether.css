@@ -7,7 +7,8 @@
  *
  * 1 Core, 4 linguagens (glass, fun, mdl, minimal), tema dark/light e
  * densidade comfortable/compact como eixos ortogonais; o Fun tem 4 modos
- * (cartoon, editorial, geometric, pop). Padrão sem atributos: glass + dark.
+ * (cartoon, editorial, geometric, pop) e o Glass tem 2 (liquid = padrão
+ * contido, aero = glassmorphism máximo). Padrão: glass + dark.
  *
  *   <html data-aether-language="fun" data-aether-mode="pop"
  *         data-aether-theme="light" data-aether-density="compact">
@@ -2210,6 +2211,126 @@
   --aet-nav-item-radius: 4px;
   --aet-nav-item-border-width: 2.5px;
   --aet-nav-indicator-width: 0px;
+}
+
+[data-aether-language="glass"][data-aether-mode="liquid"] {
+  color-scheme: dark;
+  /* effect */
+  --aet-effect-blur: 28px;
+  --aet-effect-saturate: 2;
+  --aet-effect-brightness: 1.06;
+  --aet-effect-surface-opacity: 0.52;
+  --aet-effect-surface-raised-opacity: 0.64;
+  --aet-effect-input-opacity: 0.42;
+  --aet-effect-nav-opacity: 0.5;
+  --aet-effect-chrome-opacity: 0.78;
+  --aet-effect-highlight-opacity: 0.16;
+  --aet-effect-highlight-hover-opacity: 0.3;
+}
+
+[data-aether-language="glass"][data-aether-mode="aero"] {
+  color-scheme: dark;
+  /* color */
+  --aet-color-surface: #0e2f3d;
+  --aet-color-surface-raised: #0e2a3a;
+  --aet-color-input-bg: #0a2e3f;
+  --aet-color-border: rgba(255, 255, 255, 0.4);
+  --aet-color-border-strong: rgba(255, 255, 255, 0.55);
+  --aet-color-surface-border: rgba(255, 255, 255, 0.4);
+  --aet-color-button-border: rgba(255, 255, 255, 0.55);
+  --aet-color-text-muted: #a8c7fa;
+  --aet-color-state-hover: rgba(255, 255, 255, 0.12);
+  --aet-color-state-pressed: rgba(255, 255, 255, 0.16);
+  --aet-color-state-selected: rgba(255, 255, 255, 0.22);
+  --aet-color-nav-bg: #0e2f3d;
+  --aet-color-nav-current-bg: rgba(255, 255, 255, 0.22);
+  --aet-color-nav-hover-bg: rgba(255, 255, 255, 0.18);
+  --aet-color-nav-item-border-hover: rgba(255, 255, 255, 0.4);
+  --aet-color-nav-current-border: rgba(255, 255, 255, 0.55);
+  --aet-color-tab-selected-bg: rgba(255, 255, 255, 0.22);
+
+  /* radius */
+  --aet-radius-sm: 12px;
+  --aet-radius-md: 18px;
+  --aet-radius-lg: 28px;
+
+  /* shadow */
+  --aet-shadow-card: 0px 40px 80px -16px rgba(0, 0, 0, 0.7), 0px 14px 32px -6px rgba(0, 0, 0, 0.5), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.55), inset 1px 0px 0px 0px rgba(255, 255, 255, 0.22), inset 0px -1px 0px 0px rgba(0, 0, 0, 0.45);
+  --aet-shadow-hover: 0px 44px 88px -16px rgba(0, 0, 0, 0.7), 0px 16px 36px -6px rgba(0, 0, 0, 0.5), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.7), inset 1px 0px 0px 0px rgba(255, 255, 255, 0.32), inset 0px -1px 0px 0px rgba(0, 0, 0, 0.45);
+  --aet-shadow-nav: 0px 32px 64px -12px rgba(0, 0, 0, 0.7), 0px 10px 24px -4px rgba(0, 0, 0, 0.5), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.55), inset 1px 0px 0px 0px rgba(255, 255, 255, 0.22), inset 0px -1px 0px 0px rgba(0, 0, 0, 0.45);
+  --aet-shadow-nav-current: 0px 8px 20px -6px rgba(0, 0, 0, 0.55), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.7), inset 0px -1px 0px 0px rgba(0, 0, 0, 0.35);
+
+  /* effect */
+  --aet-effect-blur: 40px;
+  --aet-effect-saturate: 2.6;
+  --aet-effect-brightness: 1.14;
+  --aet-effect-surface-opacity: 0.34;
+  --aet-effect-surface-raised-opacity: 0.46;
+  --aet-effect-input-opacity: 0.3;
+  --aet-effect-nav-opacity: 0.36;
+  --aet-effect-chrome-opacity: 0.62;
+  --aet-effect-highlight-opacity: 0.38;
+  --aet-effect-highlight-hover-opacity: 0.55;
+}
+
+[data-aether-language="glass"][data-aether-mode="liquid"][data-aether-theme="light"] {
+  color-scheme: light;
+  /* effect */
+  --aet-effect-blur: 28px;
+  --aet-effect-saturate: 1.9;
+  --aet-effect-brightness: 1.03;
+  --aet-effect-surface-opacity: 0.55;
+  --aet-effect-surface-raised-opacity: 0.7;
+  --aet-effect-input-opacity: 0.5;
+  --aet-effect-nav-opacity: 0.55;
+  --aet-effect-chrome-opacity: 0.8;
+  --aet-effect-highlight-opacity: 0.4;
+  --aet-effect-highlight-hover-opacity: 0.55;
+}
+
+[data-aether-language="glass"][data-aether-mode="aero"][data-aether-theme="light"] {
+  color-scheme: light;
+  /* color */
+  --aet-color-surface: #eaf3f8;
+  --aet-color-surface-raised: #ffffff;
+  --aet-color-input-bg: #ffffff;
+  --aet-color-border: rgba(255, 255, 255, 0.7);
+  --aet-color-border-strong: rgba(255, 255, 255, 0.85);
+  --aet-color-surface-border: rgba(255, 255, 255, 0.7);
+  --aet-color-button-border: rgba(255, 255, 255, 0.85);
+  --aet-color-text-muted: #47536a;
+  --aet-color-state-hover: rgba(15, 23, 42, 0.08);
+  --aet-color-state-pressed: rgba(15, 23, 42, 0.12);
+  --aet-color-state-selected: rgba(255, 255, 255, 0.55);
+  --aet-color-nav-bg: #eaf3f8;
+  --aet-color-nav-current-bg: rgba(255, 255, 255, 0.85);
+  --aet-color-nav-hover-bg: rgba(255, 255, 255, 0.7);
+  --aet-color-nav-item-border-hover: rgba(255, 255, 255, 0.85);
+  --aet-color-nav-current-border: rgba(255, 255, 255, 0.85);
+  --aet-color-tab-selected-bg: rgba(255, 255, 255, 0.85);
+
+  /* radius */
+  --aet-radius-sm: 12px;
+  --aet-radius-md: 18px;
+  --aet-radius-lg: 28px;
+
+  /* shadow */
+  --aet-shadow-card: 0px 40px 80px -16px rgba(11, 34, 51, 0.18), 0px 14px 32px -6px rgba(15, 23, 42, 0.14), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.85), inset 1px 0px 0px 0px rgba(255, 255, 255, 0.7), inset 0px -1px 0px 0px rgba(15, 23, 42, 0.14);
+  --aet-shadow-hover: 0px 44px 88px -16px rgba(11, 34, 51, 0.18), 0px 16px 36px -6px rgba(15, 23, 42, 0.14), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.85), inset 1px 0px 0px 0px rgba(255, 255, 255, 0.85), inset 0px -1px 0px 0px rgba(15, 23, 42, 0.14);
+  --aet-shadow-nav: 0px 32px 64px -12px rgba(11, 34, 51, 0.18), 0px 10px 24px -4px rgba(15, 23, 42, 0.14), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.85), inset 1px 0px 0px 0px rgba(255, 255, 255, 0.7), inset 0px -1px 0px 0px rgba(15, 23, 42, 0.14);
+  --aet-shadow-nav-current: 0px 8px 20px -6px rgba(15, 23, 42, 0.14), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.85), inset 0px -1px 0px 0px rgba(15, 23, 42, 0.14);
+
+  /* effect */
+  --aet-effect-blur: 40px;
+  --aet-effect-saturate: 2.4;
+  --aet-effect-brightness: 1.08;
+  --aet-effect-surface-opacity: 0.38;
+  --aet-effect-surface-raised-opacity: 0.52;
+  --aet-effect-input-opacity: 0.36;
+  --aet-effect-nav-opacity: 0.42;
+  --aet-effect-chrome-opacity: 0.68;
+  --aet-effect-highlight-opacity: 0.65;
+  --aet-effect-highlight-hover-opacity: 0.85;
 }
 
 [data-aether-density="comfortable"] {

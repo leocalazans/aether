@@ -16,6 +16,12 @@ const STRINGS = {
     navInstall: 'Install',
     navComponents: 'Components',
     navAgents: 'For AI agents',
+    navNative: 'Native',
+    nativeTitle: 'Native, without a webview',
+    nativeLede: 'The same tokens are exported for native Windows/Linux programs — no embedded browser, no web simulator. Rust draws with egui/eframe; .NET draws with Avalonia. One Core, four languages, native window.',
+    nativeRust: 'Rust + egui/eframe: AetButton, AetCard, AetBadge, AetInput and a live demo window switching language, theme, mode and density.',
+    nativeDotnet: '.NET + Avalonia: generated XAML token dictionaries for all 16 variants, same identity on Windows and Linux.',
+    nativeDoc: 'Architecture, stack choice (why egui, why Avalonia) and the roadmap to the full native library.',
     heroKicker: '68 Web Components · DTCG tokens · WCAG 2.2 AA · zero runtime dependencies',
     heroTitleA: 'One core.',
     heroTitleB: 'Four ways to look like yourself.',
@@ -34,6 +40,7 @@ const STRINGS = {
     winsMdl: 'wins by habit',
     winsMinimal: 'wins by maturity',
     axisMode: 'Fun mode',
+    axisGlassMode: 'Glass mode',
     axisTheme: 'Theme',
     axisDensity: 'Density',
     themeDark: 'Dark',
@@ -155,8 +162,10 @@ const STRINGS = {
     compFeedbackNote: 'state is icon + text + color, never color alone',
     compNav: 'Navigation',
     compNavNote: 'real links and real semantics underneath',
-    compDataLayout: 'Data & layout',
-    compDataNote: 'semantic tables, native dialog behavior',
+    compData: 'Data',
+    compDataNote: 'semantic tables, sorting, filtering and selection built in',
+    compLayout: 'Layout',
+    compLayoutNote: 'native dialog behavior, resizable panes, accessible overlays',
     compCta: 'Open the Storybook',
     compCtaNote: '— including the experiment “Same screen, four languages”.',
     agentsTitle: 'For AI agents',
@@ -184,6 +193,12 @@ const STRINGS = {
     navInstall: 'Instalação',
     navComponents: 'Componentes',
     navAgents: 'Para agentes de IA',
+    navNative: 'Nativo',
+    nativeTitle: 'Nativo, sem webview',
+    nativeLede: 'Os mesmos tokens são exportados para programas nativos Windows/Linux — sem navegador embutido, sem simulador de web. Rust desenha com egui/eframe; .NET desenha com Avalonia. Um Core, quatro linguagens, janela nativa.',
+    nativeRust: 'Rust + egui/eframe: AetButton, AetCard, AetBadge, AetInput e uma janela demo trocando linguagem, tema, modo e densidade ao vivo.',
+    nativeDotnet: '.NET + Avalonia: dicionários XAML de tokens gerados para as 16 variantes, mesma identidade no Windows e no Linux.',
+    nativeDoc: 'Arquitetura, escolha de stack (por que egui, por que Avalonia) e o roadmap para a biblioteca nativa completa.',
     heroKicker: '68 Web Components · tokens DTCG · WCAG 2.2 AA · zero dependências em runtime',
     heroTitleA: 'Um core.',
     heroTitleB: 'Quatro jeitos de ter cara própria.',
@@ -202,6 +217,7 @@ const STRINGS = {
     winsMdl: 'conquista pelo costume',
     winsMinimal: 'conquista pela maturidade',
     axisMode: 'Modo do Fun',
+    axisGlassMode: 'Modo do Glass',
     axisTheme: 'Tema',
     axisDensity: 'Densidade',
     themeDark: 'Escuro',
@@ -323,8 +339,10 @@ const STRINGS = {
     compFeedbackNote: 'estado é ícone + texto + cor, nunca só cor',
     compNav: 'Navegação',
     compNavNote: 'links reais e semântica real por baixo',
-    compDataLayout: 'Dados e layout',
-    compDataNote: 'tabelas semânticas, comportamento nativo de dialog',
+    compData: 'Dados',
+    compDataNote: 'tabelas semânticas, ordenação, filtro e seleção embutidos',
+    compLayout: 'Layout',
+    compLayoutNote: 'comportamento nativo de dialog, painéis redimensionáveis, overlays acessíveis',
     compCta: 'Abrir o Storybook',
     compCtaNote: '— incluindo o experimento “Mesma tela, quatro linguagens”.',
     agentsTitle: 'Para agentes de IA',
@@ -354,9 +372,10 @@ const stage = document.querySelector('.demo-stage');
 const caption = document.getElementById('demo-caption');
 const demoCode = document.getElementById('demo-code-text');
 const funModes = document.getElementById('fun-modes');
+const glassModes = document.getElementById('glass-modes');
 const copyStatus = document.getElementById('copy-status');
 
-const axes = { language: 'glass', mode: 'cartoon', theme: 'dark', density: 'comfortable' };
+const axes = { language: 'glass', mode: 'cartoon', glassMode: 'liquid', theme: 'dark', density: 'comfortable' };
 try {
   const saved = JSON.parse(localStorage.getItem(DEMO_KEY) || 'null');
   if (saved && typeof saved === 'object') {
@@ -404,7 +423,8 @@ function renderCaption() {
 
 function renderDemoCode() {
   if (!demoCode) return;
-  const mode = axes.language === 'fun' ? ` data-aether-mode="${axes.mode}"` : '';
+  const mode = axes.language === 'fun' ? ` data-aether-mode="${axes.mode}"`
+    : axes.language === 'glass' ? ` data-aether-mode="${axes.glassMode}"` : '';
   const density = axes.density === 'compact' ? ' data-aether-density="compact"' : '';
   const label = t('demoNewJob');
   demoCode.textContent =
@@ -419,13 +439,16 @@ function applyAxes() {
   demo.setAttribute('data-aether-theme', axes.theme);
   demo.setAttribute('data-aether-density', axes.density);
   if (axes.language === 'fun') demo.setAttribute('data-aether-mode', axes.mode);
+  else if (axes.language === 'glass') demo.setAttribute('data-aether-mode', axes.glassMode);
   else demo.removeAttribute('data-aether-mode');
   stage?.setAttribute('data-stage', axes.language);
   if (funModes) funModes.hidden = axes.language !== 'fun';
+  if (glassModes) glassModes.hidden = axes.language !== 'glass';
 
   const groups = [
     ['data-lang-option', axes.language],
     ['data-mode-option', axes.mode],
+    ['data-glass-mode-option', axes.glassMode],
     ['data-theme-option', axes.theme],
     ['data-density-option', axes.density],
   ];
@@ -444,6 +467,9 @@ for (const btn of document.querySelectorAll('[data-lang-option]')) {
 }
 for (const btn of document.querySelectorAll('[data-mode-option]')) {
   btn.addEventListener('click', () => { axes.mode = btn.dataset.modeOption; applyAxes(); });
+}
+for (const btn of document.querySelectorAll('[data-glass-mode-option]')) {
+  btn.addEventListener('click', () => { axes.glassMode = btn.dataset.glassModeOption; applyAxes(); });
 }
 for (const btn of document.querySelectorAll('[data-theme-option]')) {
   btn.addEventListener('click', () => { axes.theme = btn.dataset.themeOption; applyAxes(); });

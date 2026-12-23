@@ -44,7 +44,7 @@ Then pick the axes on `<html>` (or any subtree):
 | Attribute | Values | Notes |
 |---|---|---|
 | `data-aether-language` | glass · fun · mdl · minimal | the visual philosophy (identity) |
-| `data-aether-mode` | cartoon · editorial · geometric · pop | only affects Fun |
+| `data-aether-mode` | cartoon · editorial · geometric · pop · liquid · aero | cartoon/editorial/geometric/pop affect Fun only; liquid/aero affect Glass only |
 | `data-aether-theme` | dark · light | orthogonal to language |
 | `data-aether-density` | comfortable · compact | orthogonal to language |
 
@@ -57,6 +57,8 @@ Defaults with no attributes: glass + dark + comfortable.
 Liquid Glass material: translucent layers refracting colored depth, specular rim and hover sheen, floating capsule navigation. Wins by impact.
 
 When to use: Premium SaaS, dashboards that should impress, product showcases.
+
+Modes (`data-aether-mode`): liquid, aero.
 
 Refusals (hard rules of this language):
 - One contained material only: the only gradient is light on the glass itself (sheen/rim); no glow or decorative colored shadow.
@@ -99,6 +101,11 @@ Refusals (hard rules of this language):
 - `editorial`: Magazine system: serif type, flat surfaces, hairline rules, index-style navigation. Only affects the Fun language.
 - `geometric`: Sharp geometry: zero-radius blocks, wide-tracked uppercase, precise motion. Only affects the Fun language.
 - `pop`: Loud pop stickers: saturated flat color, colored hard shadows, bounciest press. Only affects the Fun language.
+
+### Glass modes
+
+- `liquid`: Contained Liquid Glass (the Glass default): blur 28, saturate ~2, translucent surfaces with specular sheen. Only affects the Glass language.
+- `aero`: Maximum glassmorphism, Aero/Windows 7 spirit: strong transparency, blur 40, saturate 2.6, intense specular reflection, light rims, exaggerated depth over colorful wallpaper. Only affects the Glass language.
 
 ## Usage rules (global — follow all of them)
 

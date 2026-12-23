@@ -38,7 +38,7 @@ invent them. Style layout with semantic tokens (`var(--aet-color-surface)`,
 - **Fun** (`data-aether-language="fun"`): Personality and expression: square printed blocks, thick strokes, hard offset shadows that collapse on press. Wins by emotion. Four modes: cartoon, editorial, geometric, pop.
 - **MDL** (`data-aether-language="mdl"`): Familiarity and productivity: tonal layers, state layers, borderless tonal navigation, standard motion without bounce. Inspired by current Material — never copied. Wins by habit.
 - **Minimal** (`data-aether-language="minimal"`): Essentiality, precision, monochrome timelessness: hairlines and space, zero shadow, navigation without a box. Wins by maturity.
-- Fun modes (`data-aether-mode`, Fun only): cartoon, editorial, geometric, pop.
+- Fun modes (`data-aether-mode`, Fun only): cartoon, editorial, geometric, pop. Glass modes (Glass only): liquid (contained default), aero (maximum glassmorphism).
 - Orthogonal axes: `data-aether-theme="dark|light"`, `data-aether-density="comfortable|compact"`.
 
 ## Docs

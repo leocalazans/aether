@@ -19,9 +19,10 @@ import './intro.css';
 
 const LANGUAGES = ['glass', 'fun', 'mdl', 'minimal'];
 const MODES = ['cartoon', 'editorial', 'geometric', 'pop'];
+const GLASS_MODES = ['liquid', 'aero'];
 
 function readGlobals() {
-  const out = { language: 'glass', mode: 'cartoon', theme: 'dark', locale: 'en', raw: '' };
+  const out = { language: 'glass', mode: 'cartoon', glassMode: 'liquid', theme: 'dark', locale: 'en', raw: '' };
   if (typeof window === 'undefined') return out;
   const raw = new URLSearchParams(window.location.search).get('globals') || '';
   out.raw = raw;
@@ -31,6 +32,7 @@ function readGlobals() {
     const v = decodeURIComponent(value);
     if (key === 'language' && LANGUAGES.includes(v)) out.language = v;
     if (key === 'mode' && MODES.includes(v)) out.mode = v;
+    if (key === 'glassMode' && GLASS_MODES.includes(v)) out.glassMode = v;
     if (key === 'theme' && (v === 'dark' || v === 'light')) out.theme = v;
     if (key === 'locale') out.locale = v === 'pt-BR' ? 'pt-BR' : 'en';
   }
@@ -61,6 +63,7 @@ const COPY = {
     dark: 'Dark',
     light: 'Light',
     modeLabel: 'Fun mode',
+    glassModeLabel: 'Glass mode',
     tabDesc: {
       glass: 'Liquid material, specular rim, floating menus',
       fun: 'Square blocks, hard shadows, four modes',
@@ -230,6 +233,7 @@ const COPY = {
     dark: 'Escuro',
     light: 'Claro',
     modeLabel: 'Modo do Fun',
+    glassModeLabel: 'Modo do Glass',
     tabDesc: {
       glass: 'Material líquido, rim especular, menu flutuante',
       fun: 'Blocos quadrados, sombra dura, quatro modos',
@@ -382,6 +386,7 @@ export default function Intro() {
   const initial = useRef(readGlobals());
   const [language, setLanguage] = useState(initial.current.language);
   const [mode, setMode] = useState(initial.current.mode);
+  const [glassMode, setGlassMode] = useState(initial.current.glassMode);
   const [theme, setTheme] = useState(initial.current.theme);
   const [locale, setLocale] = useState(initial.current.locale);
   const [copied, setCopied] = useState(false);
@@ -396,6 +401,7 @@ export default function Intro() {
       lastRaw.current = g.raw;
       setLanguage(g.language);
       setMode(g.mode);
+      setGlassMode(g.glassMode);
       setTheme(g.theme);
       setLocale(g.locale);
     };
@@ -434,14 +440,15 @@ export default function Intro() {
   const prevent = (e) => e.preventDefault();
   const attrs =
     `data-aether-language="${language}"` +
-    (language === 'fun' ? ` data-aether-mode="${mode}"` : '') +
+    (language === 'fun' ? ` data-aether-mode="${mode}"`
+      : language === 'glass' ? ` data-aether-mode="${glassMode}"` : '') +
     ` data-aether-theme="${theme}"`;
 
   return (
     <div
       className="aet-intro"
       data-aether-language={language}
-      data-aether-mode={language === 'fun' ? mode : undefined}
+      data-aether-mode={language === 'fun' ? mode : language === 'glass' ? glassMode : undefined}
       data-aether-theme={theme}
       lang={locale}
     >
@@ -493,7 +500,7 @@ export default function Intro() {
               type="button"
               className="aet-intro-tab"
               data-aether-language={lang}
-              data-aether-mode={lang === 'fun' ? mode : undefined}
+              data-aether-mode={lang === 'fun' ? mode : lang === 'glass' ? glassMode : undefined}
               data-aether-theme={theme}
               aria-pressed={language === lang}
               onClick={() => setLanguage(lang)}
@@ -535,12 +542,33 @@ export default function Intro() {
         </div>
       )}
 
+      {language === 'glass' && (
+        <div className="aet-intro-modes" role="group" aria-label={c.glassModeLabel}>
+          <span className="aet-intro-modes-label">{c.glassModeLabel}</span>
+          {GLASS_MODES.map((m) => (
+            <button
+              key={m}
+              type="button"
+              className="aet-intro-mode-chip"
+              data-aether-language="glass"
+              data-aether-mode={m}
+              data-aether-theme={theme}
+              aria-pressed={glassMode === m}
+              onClick={() => setGlassMode(m)}
+            >
+              <span className="aet-intro-mode-dot" aria-hidden="true" />
+              {m[0].toUpperCase() + m.slice(1)}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* A mesma tela, sempre. Só os atributos do contêiner mudam. */}
       <div
         ref={stageRef}
         className="aet-intro-stage"
         data-aether-language={language}
-        data-aether-mode={language === 'fun' ? mode : undefined}
+        data-aether-mode={language === 'fun' ? mode : language === 'glass' ? glassMode : undefined}
         data-aether-theme={theme}
       >
         <div className="aet-intro-blob aet-intro-blob--accent" aria-hidden="true" />
@@ -627,7 +655,7 @@ export default function Intro() {
               key={lang}
               className={`aet-intro-lang aet-intro-lang--${lang}`}
               data-aether-language={lang}
-              data-aether-mode={lang === 'fun' ? mode : undefined}
+              data-aether-mode={lang === 'fun' ? mode : lang === 'glass' ? glassMode : undefined}
               data-aether-theme={theme}
             >
               {lang === 'glass' && (

@@ -1,13 +1,13 @@
 ---
 name: aether-ds
-description: Build UI with the AETHER design system (npm aether-ds) — 23 aet-* Web Components, four design languages (Glass, Fun, MDL, Minimal), DTCG semantic tokens, WCAG 2.2 AA. Use when a project uses or should use AETHER, when generating screens/components with aet-* tags, choosing a design language, or styling with --aet-* tokens. Never invent components, attributes or variants; check the manifest/MCP first.
+description: Build UI with the AETHER design system (npm aether-ds) — 68 aet-* Web Components, four design languages (Glass, Fun, MDL, Minimal), DTCG semantic tokens, WCAG 2.2 AA. Use when a project uses or should use AETHER, when generating screens/components with aet-* tags, choosing a design language, or styling with --aet-* tokens. Never invent components, attributes or variants; check the manifest/MCP first.
 ---
 
 # AETHER design system
 
 One Core, four design languages. The same `<aet-button>` changes shape,
 surface, feedback and identity with the language — its API never changes.
-23 framework-agnostic Web Components (`aet-*` + `aet-tab`), DTCG tokens,
+68 framework-agnostic Web Components (`aet-*` + child elements like `aet-tab`), DTCG tokens,
 zero runtime dependencies, WCAG 2.2 AA proven by tests.
 
 ## When to use
@@ -33,7 +33,7 @@ In order of preference:
    repo (Claude Code, Cursor, OpenCode snippets).
 2. **llms-full.txt** — complete docs in one file:
    https://raw.githubusercontent.com/leocalazans/aether/main/llms-full.txt
-3. **src/manifest.json** — machine-readable manifest of all 23
+3. **src/manifest.json** — machine-readable manifest of all 68
    components, languages/modes and usage rules.
 
 If a component, attribute, variant or event is not in the manifest, it
@@ -70,7 +70,9 @@ Pick the axes on `<html>` (or any subtree):
 | `minimal` | Monochrome, essential, precise | Serious/professional tools, editorial |
 
 - Fun modes: `data-aether-mode="cartoon|editorial|geometric|pop"`
-  (affects Fun only).
+  (affects Fun only). Glass modes: `data-aether-mode="liquid|aero"`
+  (affects Glass only; liquid = contained default, aero = maximum
+  glassmorphism).
 - Orthogonal axes: `data-aether-theme="dark|light"`,
   `data-aether-density="comfortable|compact"`. Language ≠ theme; never
   simulate a language by restyling components or swapping colors.
@@ -80,21 +82,15 @@ Pick the axes on `<html>` (or any subtree):
   copied; Minimal = no decorative color, no emptiness that removes
   information.
 
-## Components (23 + aet-tab)
+## Components (68 + child elements)
 
-- actions: `aet-button` (variant primary/secondary/ghost/danger,
-  size sm/md/lg, disabled, loading)
-- forms: `aet-input`, `aet-textarea`, `aet-select` (real `<option>`
-  children), `aet-checkbox`, `aet-switch`, `aet-radio` (group by name)
-- feedback: `aet-alert` (info/success/warning/danger), `aet-badge`,
-  `aet-toast` (+ `toast()` from `aether-ds/toast`), `aet-progress`,
-  `aet-skeleton`, `aet-empty-state`, `aet-tooltip`
-- navigation: `aet-nav`, `aet-breadcrumb`, `aet-pagination`
-  (emits `aet-page-change`), `aet-tabs` + `aet-tab`
-  (emits `aet-tab-change`)
-- data: `aet-table` (wraps a real semantic `<table>`), `aet-avatar`
-- layout: `aet-card` (header/footer slots), `aet-dialog`
-  (`show()`/`close()`, `data-close` children), `aet-divider`
+- layout: `aet-accordion`, `aet-card`, `aet-dialog`, `aet-divider`, `aet-drawer`, `aet-popover`, `aet-scroll-area`, `aet-split-pane`, `aet-stepper`
+- feedback: `aet-alert`, `aet-badge`, `aet-banner`, `aet-empty-state`, `aet-progress`, `aet-skeleton`, `aet-spinner`, `aet-tag`, `aet-toast`, `aet-tooltip`
+- data: `aet-avatar-group`, `aet-avatar`, `aet-calendar`, `aet-carousel`, `aet-chart`, `aet-code-block`, `aet-data-grid`, `aet-image`, `aet-kanban`, `aet-kbd`, `aet-list`, `aet-qr-code`, `aet-stat`, `aet-table`, `aet-text`, `aet-timeline`, `aet-tree`
+- navigation: `aet-bottom-navigation`, `aet-breadcrumb`, `aet-context-menu`, `aet-dropdown-menu`, `aet-menu`, `aet-nav`, `aet-pagination`, `aet-tabs`
+- actions: `aet-button`, `aet-command-palette`, `aet-icon-button`, `aet-link`
+- forms: `aet-checkbox`, `aet-chip`, `aet-color-picker`, `aet-combobox`, `aet-date-picker`, `aet-file-upload`, `aet-form-field`, `aet-input`, `aet-number-input`, `aet-radio`, `aet-rating`, `aet-rich-text`, `aet-segmented-control`, `aet-select`, `aet-signature-pad`, `aet-slider`, `aet-switch`, `aet-textarea`, `aet-time-picker`, `aet-toggle-group`
+
 
 ```html
 <aet-card elevated>
@@ -138,4 +134,4 @@ Pick the axes on `<html>` (or any subtree):
 
 Render in the chosen language × both themes; check labels, focus order
 and that no literal colors slipped in. Live examples of everything:
-https://aether-ten-hazel.vercel.app/ (Storybook).
+https://aether-ten-hazel.vercel.app/storybook/ (Storybook); landing at https://aether-ten-hazel.vercel.app/.

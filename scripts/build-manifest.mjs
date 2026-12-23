@@ -862,6 +862,7 @@ const LANGUAGES = [
     philosophy: 'Liquid Glass material: translucent layers refracting colored depth, specular rim and hover sheen, floating capsule navigation. Wins by impact.',
     whenToUse: 'Premium SaaS, dashboards that should impress, product showcases.',
     refusals: ['One contained material only: the only gradient is light on the glass itself (sheen/rim); no glow or decorative colored shadow.', 'Never glass-on-glass until contrast dies; AA contrast is a Core requirement.'],
+    modes: ['liquid', 'aero'],
   },
   {
     id: 'fun', name: 'Fun',
@@ -889,6 +890,11 @@ const FUN_MODES = [
   { id: 'editorial', description: 'Magazine system: serif type, flat surfaces, hairline rules, index-style navigation. Only affects the Fun language.' },
   { id: 'geometric', description: 'Sharp geometry: zero-radius blocks, wide-tracked uppercase, precise motion. Only affects the Fun language.' },
   { id: 'pop', description: 'Loud pop stickers: saturated flat color, colored hard shadows, bounciest press. Only affects the Fun language.' },
+];
+
+const GLASS_MODES = [
+  { id: 'liquid', description: 'Contained Liquid Glass (the Glass default): blur 28, saturate ~2, translucent surfaces with specular sheen. Only affects the Glass language.' },
+  { id: 'aero', description: 'Maximum glassmorphism, Aero/Windows 7 spirit: strong transparency, blur 40, saturate 2.6, intense specular reflection, light rims, exaggerated depth over colorful wallpaper. Only affects the Glass language.' },
 ];
 
 const USAGE_RULES = [
@@ -1079,7 +1085,7 @@ const modeIds = Object.keys(tokens.mode).filter((k) => !k.startsWith('$'));
 for (const lang of LANGUAGES) {
   if (!languageIds.includes(lang.id)) throw new Error(`Linguagem ${lang.id} fora dos tokens`);
 }
-for (const mode of FUN_MODES) {
+for (const mode of [...FUN_MODES, ...GLASS_MODES]) {
   if (!modeIds.includes(mode.id)) throw new Error(`Modo ${mode.id} fora dos tokens`);
 }
 
@@ -1107,12 +1113,13 @@ const manifest = {
   },
   axes: {
     language: { attribute: 'data-aether-language', values: languageIds, default: 'glass' },
-    mode: { attribute: 'data-aether-mode', values: modeIds, appliesTo: 'fun only' },
+    mode: { attribute: 'data-aether-mode', values: modeIds, appliesTo: 'fun (cartoon|editorial|geometric|pop) and glass (liquid|aero) only' },
     theme: { attribute: 'data-aether-theme', values: ['dark', 'light'], default: 'dark' },
     density: { attribute: 'data-aether-density', values: ['comfortable', 'compact'], default: 'comfortable' },
   },
   languages: LANGUAGES,
   funModes: FUN_MODES,
+  glassModes: GLASS_MODES,
   usageRules: USAGE_RULES,
   tokens: {
     source: 'tokens/aether.tokens.json (DTCG: $value/$type/$description — source of truth)',
@@ -1166,7 +1173,7 @@ ${Object.entries(byCategory).map(([cat, list]) =>
 ## Languages
 
 ${LANGUAGES.map((l) => `- **${l.name}** (\`data-aether-language="${l.id}"\`): ${l.philosophy}`).join('\n')}
-- Fun modes (\`data-aether-mode\`, Fun only): ${modeIds.join(', ')}.
+- Fun modes (\`data-aether-mode\`, Fun only): cartoon, editorial, geometric, pop. Glass modes (Glass only): liquid (contained default), aero (maximum glassmorphism).
 - Orthogonal axes: \`data-aether-theme="dark|light"\`, \`data-aether-density="comfortable|compact"\`.
 
 ## Docs
@@ -1251,7 +1258,7 @@ ${manifest.install.axesExample}
 | Attribute | Values | Notes |
 |---|---|---|
 | \`data-aether-language\` | ${languageIds.join(' · ')} | the visual philosophy (identity) |
-| \`data-aether-mode\` | ${modeIds.join(' · ')} | only affects Fun |
+| \`data-aether-mode\` | ${modeIds.join(' · ')} | cartoon/editorial/geometric/pop affect Fun only; liquid/aero affect Glass only |
 | \`data-aether-theme\` | dark · light | orthogonal to language |
 | \`data-aether-density\` | comfortable · compact | orthogonal to language |
 
@@ -1271,6 +1278,10 @@ ${l.refusals.map((r) => `- ${r}`).join('\n')}`).join('\n\n')}
 ### Fun modes
 
 ${FUN_MODES.map((m) => `- \`${m.id}\`: ${m.description}`).join('\n')}
+
+### Glass modes
+
+${GLASS_MODES.map((m) => `- \`${m.id}\`: ${m.description}`).join('\n')}
 
 ## Usage rules (global — follow all of them)
 
@@ -1313,5 +1324,5 @@ ${RAW}/mcp/README.md
 writeFileSync(join(root, 'llms.txt'), llmsTxt);
 writeFileSync(join(root, 'llms-full.txt'), llmsFull);
 
-console.log(`manifest: ${components.length} components, ${languageIds.length} languages, ${modeIds.length} fun modes (v${pkg.version})`);
+console.log(`manifest: ${components.length} components, ${languageIds.length} languages, ${modeIds.length} modes (v${pkg.version})`);
 console.log('wrote src/manifest.json, llms.txt, llms-full.txt');

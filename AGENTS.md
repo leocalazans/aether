@@ -31,7 +31,9 @@ densidade como eixos ortogonais. Tokens DTCG + Web Components `aet-*`. Origem e 
    Estado nunca só por cor: cor + ícone + texto. Foco sempre visível.
    `prefers-reduced-motion` zera durações.
 5. **Eixos ortogonais.** `data-aether-language` (glass/fun/mdl/minimal),
-   `data-aether-mode` (cartoon/editorial/geometric/pop — só afeta o Fun),
+   `data-aether-mode` (cartoon/editorial/geometric/pop — só no Fun;
+   liquid/aero — só no Glass, liquid é o padrão contido e aero o
+   glassmorphism máximo),
    `data-aether-theme` (dark/light), `data-aether-density` (comfortable/compact).
    Linguagem não é tema; não misture os eixos.
 6. **Recusas por linguagem são lei local.** Glass: um material só, contido — o

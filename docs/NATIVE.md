@@ -15,13 +15,14 @@
 | Peça | Onde | Estado |
 |---|---|---|
 | Exportador de tokens | `scripts/build-native.mjs` (`npm run build:native`) | Pronto, testado (`tests/native.test.mjs`) |
-| Tokens Rust | `native/generated/rust/aether_tokens.rs` | Gerado: 16 variantes + base + densidade |
+| Tokens Rust | `native/generated/rust/aether_tokens.rs` | Gerado: 20 variantes + base + densidade |
 | Tokens .NET | `native/generated/dotnet/AetherTokens.cs` + `AetherTokens.axaml` + `variants/*.axaml` | Gerado: idem |
 | Janela Rust | `native/rust/` (egui/eframe) | Componentes de prova + demo; **`cargo check` e build provados** (ver README) |
 | Janela .NET | `native/dotnet/` (Avalonia) | Componentes de prova + demo; **não compilado neste ambiente** (sem SDK .NET) — comandos exatos no README |
 | Biblioteca completa (68 componentes) | — | **Não existe ainda.** Fundação + 4 componentes de prova por stack |
 
-As 16 variantes são 4 linguagens (Glass, Fun, MDL, Minimal) × dark/light,
+As 20 variantes são 4 linguagens (Glass, Fun, MDL, Minimal) × dark/light,
++ 4 modos do Fun × dark/light + 2 modos do Glass (liquid/aero) × dark/light,
 mais os 4 modos do Fun (cartoon, editorial, geometric, pop) × dark/light,
 com os overrides já aplicados sobre o Fun. Densidade
 (comfortable/compact) é eixo ortogonal, como no web.

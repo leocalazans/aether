@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AETHER — One core. Four design languages.</title>
-  <meta name="description" content="AETHER is a design system with one Core and four design languages — Glass, Fun, MDL and Minimal. 23 framework-agnostic Web Components, DTCG tokens, WCAG 2.2 AA, zero runtime dependencies." />
+  <meta name="description" content="AETHER is a design system with one Core and four design languages — Glass, Fun, MDL and Minimal. 68 framework-agnostic Web Components, DTCG tokens, WCAG 2.2 AA, zero runtime dependencies." />
   <meta name="theme-color" content="#0b0d12" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="AETHER — One core. Four design languages." />
@@ -42,6 +42,7 @@
         <a href="#languages" data-i18n="navLanguages">Languages</a>
         <a href="#install" data-i18n="navInstall">Install</a>
         <a href="#components" data-i18n="navComponents">Components</a>
+        <a href="#native" data-i18n="navNative">Native</a>
         <a href="#agents" data-i18n="navAgents">For AI agents</a>
         <a href="storybook/">Storybook</a>
       </nav>
@@ -114,6 +115,13 @@
         <div class="demo-toolbar">
           <p class="demo-caption" id="demo-caption" aria-live="polite"></p>
           <div class="demo-axes">
+            <div class="axis-group" id="glass-modes">
+              <span class="axis-label" data-i18n="axisGlassMode">Glass mode</span>
+              <div class="segmented" role="group" aria-label="Glass mode" data-i18n-aria="axisGlassMode">
+                <button type="button" data-glass-mode-option="liquid" aria-pressed="true">Liquid</button>
+                <button type="button" data-glass-mode-option="aero" aria-pressed="false">Aero</button>
+              </div>
+            </div>
             <div class="axis-group" id="fun-modes" hidden>
               <span class="axis-label" data-i18n="axisMode">Fun mode</span>
               <div class="segmented" role="group" aria-label="Fun mode" data-i18n-aria="axisMode">
@@ -568,44 +576,33 @@ import 'aether-ds';                // registers aet-* elements</code></pre>
         <div class="comp-groups">
           <div class="comp-group">
             <h3 data-i18n="compActions">Actions</h3>
-            <ul><li><code>aet-button</code></li></ul>
+            <ul><li><code>aet-button</code></li><li><code>aet-icon-button</code></li><li><code>aet-link</code></li><li><code>aet-chip</code></li><li><code>aet-tag</code></li><li><code>aet-segmented-control</code></li><li><code>aet-toggle-group</code></li></ul>
             <p data-i18n="compActionsNote">primary / secondary / ghost / danger, sizes, loading, disabled</p>
           </div>
           <div class="comp-group">
             <h3 data-i18n="compForms">Forms</h3>
-            <ul>
-              <li><code>aet-input</code></li><li><code>aet-textarea</code></li>
-              <li><code>aet-select</code></li><li><code>aet-checkbox</code></li>
-              <li><code>aet-switch</code></li><li><code>aet-radio</code></li>
-            </ul>
+            <ul><li><code>aet-input</code></li><li><code>aet-textarea</code></li><li><code>aet-select</code></li><li><code>aet-checkbox</code></li><li><code>aet-switch</code></li><li><code>aet-radio</code></li><li><code>aet-slider</code></li><li><code>aet-number-input</code></li><li><code>aet-combobox</code></li><li><code>aet-date-picker</code></li><li><code>aet-time-picker</code></li><li><code>aet-calendar</code></li><li><code>aet-color-picker</code></li><li><code>aet-file-upload</code></li><li><code>aet-rating</code></li><li><code>aet-form-field</code></li><li><code>aet-rich-text</code></li><li><code>aet-signature-pad</code></li></ul>
             <p data-i18n="compFormsNote">form-associated, labels and errors built in</p>
           </div>
           <div class="comp-group">
             <h3 data-i18n="compFeedback">Feedback</h3>
-            <ul>
-              <li><code>aet-alert</code></li><li><code>aet-badge</code></li>
-              <li><code>aet-toast</code></li><li><code>aet-progress</code></li>
-              <li><code>aet-skeleton</code></li><li><code>aet-empty-state</code></li>
-              <li><code>aet-tooltip</code></li>
-            </ul>
+            <ul><li><code>aet-alert</code></li><li><code>aet-banner</code></li><li><code>aet-badge</code></li><li><code>aet-toast</code></li><li><code>aet-progress</code></li><li><code>aet-spinner</code></li><li><code>aet-skeleton</code></li><li><code>aet-empty-state</code></li><li><code>aet-tooltip</code></li><li><code>aet-popover</code></li></ul>
             <p data-i18n="compFeedbackNote">state is icon + text + color, never color alone</p>
           </div>
           <div class="comp-group">
             <h3 data-i18n="compNav">Navigation</h3>
-            <ul>
-              <li><code>aet-nav</code></li><li><code>aet-breadcrumb</code></li>
-              <li><code>aet-pagination</code></li><li><code>aet-tabs</code></li>
-            </ul>
+            <ul><li><code>aet-nav</code></li><li><code>aet-bottom-navigation</code></li><li><code>aet-breadcrumb</code></li><li><code>aet-pagination</code></li><li><code>aet-tabs</code></li><li><code>aet-menu</code></li><li><code>aet-dropdown-menu</code></li><li><code>aet-context-menu</code></li><li><code>aet-command-palette</code></li><li><code>aet-stepper</code></li><li><code>aet-tree</code></li></ul>
             <p data-i18n="compNavNote">real links and real semantics underneath</p>
           </div>
           <div class="comp-group">
-            <h3 data-i18n="compDataLayout">Data &amp; layout</h3>
-            <ul>
-              <li><code>aet-table</code></li><li><code>aet-avatar</code></li>
-              <li><code>aet-card</code></li><li><code>aet-dialog</code></li>
-              <li><code>aet-divider</code></li>
-            </ul>
-            <p data-i18n="compDataNote">semantic tables, native dialog behavior</p>
+            <h3 data-i18n="compData">Data</h3>
+            <ul><li><code>aet-table</code></li><li><code>aet-data-grid</code></li><li><code>aet-list</code></li><li><code>aet-avatar</code></li><li><code>aet-avatar-group</code></li><li><code>aet-stat</code></li><li><code>aet-chart</code></li><li><code>aet-timeline</code></li><li><code>aet-kanban</code></li><li><code>aet-code-block</code></li><li><code>aet-qr-code</code></li><li><code>aet-kbd</code></li></ul>
+            <p data-i18n="compDataNote">semantic tables, sorting, filtering and selection built in</p>
+          </div>
+          <div class="comp-group">
+            <h3 data-i18n="compLayout">Layout</h3>
+            <ul><li><code>aet-card</code></li><li><code>aet-dialog</code></li><li><code>aet-drawer</code></li><li><code>aet-accordion</code></li><li><code>aet-carousel</code></li><li><code>aet-split-pane</code></li><li><code>aet-scroll-area</code></li><li><code>aet-divider</code></li><li><code>aet-image</code></li><li><code>aet-text</code></li></ul>
+            <p data-i18n="compLayoutNote">native dialog behavior, resizable panes, accessible overlays</p>
           </div>
         </div>
 
@@ -613,6 +610,33 @@ import 'aether-ds';                // registers aet-* elements</code></pre>
           <a class="btn btn-primary" href="storybook/" data-i18n="compCta">Open the Storybook</a>
           <span data-i18n="compCtaNote">— including the experiment “Same screen, four languages”.</span>
         </p>
+      </div>
+    </section>
+
+
+    <!-- ========================== NATIVE ========================== -->
+    <section class="section" id="native" aria-labelledby="native-title">
+      <div class="wrap">
+        <h2 class="section-title" id="native-title" data-i18n="nativeTitle">Native, without a webview</h2>
+        <p class="section-lede" data-i18n="nativeLede">
+          The same tokens are exported for native Windows/Linux programs — no
+          embedded browser, no web simulator. Rust draws with egui/eframe;
+          .NET draws with Avalonia. One Core, four languages, native window.
+        </p>
+        <div class="agent-links">
+          <a class="agent-link" href="https://github.com/leocalazans/aether/tree/main/native/rust">
+            <code>native/rust/</code>
+            <span data-i18n="nativeRust">Rust + egui/eframe: AetButton, AetCard, AetBadge, AetInput and a live demo window switching language, theme, mode and density.</span>
+          </a>
+          <a class="agent-link" href="https://github.com/leocalazans/aether/tree/main/native/dotnet">
+            <code>native/dotnet/</code>
+            <span data-i18n="nativeDotnet">.NET + Avalonia: generated XAML token dictionaries for all 16 variants, same identity on Windows and Linux.</span>
+          </a>
+          <a class="agent-link" href="https://github.com/leocalazans/aether/blob/main/docs/NATIVE.md">
+            <code>docs/NATIVE.md</code>
+            <span data-i18n="nativeDoc">Architecture, stack choice (why egui, why Avalonia) and the roadmap to the full native library.</span>
+          </a>
+        </div>
       </div>
     </section>
 

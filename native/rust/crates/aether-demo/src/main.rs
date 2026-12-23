@@ -10,7 +10,9 @@
 // Sem console extra no Windows em build release.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use aether_native::tokens::{base, fun_mode_theme, theme, FunMode, Language, Theme};
+use aether_native::tokens::{
+    base, fun_mode_theme, glass_mode_theme, theme, FunMode, GlassMode, Language, Theme,
+};
 use aether_native::{
     apply_theme, color32, AetBadge, AetButton, AetCard, AetInput, BadgeTone, ButtonSize,
     ButtonVariant, CONTROL_COMFORTABLE, CONTROL_COMPACT,
@@ -21,6 +23,7 @@ struct DemoApp {
     language: Language,
     dark: bool,
     fun_mode: Option<FunMode>,
+    glass_mode: GlassMode,
     compact: bool,
     name: String,
     clicks: u32,
@@ -33,6 +36,7 @@ impl Default for DemoApp {
             language: Language::Glass,
             dark: true,
             fun_mode: None,
+            glass_mode: GlassMode::Liquid,
             compact: false,
             name: String::new(),
             clicks: 0,
@@ -45,6 +49,7 @@ impl DemoApp {
     fn current_theme(&self) -> Theme {
         match (self.language, self.fun_mode) {
             (Language::Fun, Some(mode)) => fun_mode_theme(mode, self.dark),
+            (Language::Glass, _) => glass_mode_theme(self.glass_mode, self.dark),
             _ => theme(self.language, self.dark),
         }
     }
@@ -124,6 +129,28 @@ impl eframe::App for DemoApp {
                         self.compact = !self.compact;
                     }
                 });
+
+                if self.language == Language::Glass {
+                    ui.add_space(base::SPACE_2);
+                    ui.horizontal_wrapped(|ui| {
+                        for (mode, label) in
+                            [(GlassMode::Liquid, "liquid"), (GlassMode::Aero, "aero")]
+                        {
+                            let variant = if self.glass_mode == mode {
+                                ButtonVariant::Primary
+                            } else {
+                                ButtonVariant::Ghost
+                            };
+                            if AetButton::new(variant)
+                                .size(ButtonSize::Sm)
+                                .show(ui, &theme, &control, label)
+                                .clicked()
+                            {
+                                self.glass_mode = mode;
+                            }
+                        }
+                    });
+                }
 
                 if self.language == Language::Fun {
                     ui.add_space(base::SPACE_2);

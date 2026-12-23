@@ -25,11 +25,17 @@ No Linux, o eframe precisa das libs de janela/OpenGL do sistema
 
 ## O que foi provado
 
-Na rodada 1.3 (ambiente Linux, rustc/cargo estáveis instalados via rustup):
+Ambiente Linux, rustc/cargo estáveis via rustup (reprovado na rodada 1.5):
 
-- `cargo check -p aether-native` — verde;
-- `cargo check -p aether-demo` — verde (eframe 0.32.3);
+- `cargo check --workspace` — verde, sem warnings;
+- `cargo test --workspace` — **5/5 testes** (20 variantes únicas, contraste
+  AA texto/fundo em todas, Glass translúcido vs Minimal sólido, geometria
+  por linguagem, conversões);
 - `cargo build -p aether-demo` — binário gerado e linkado.
+
+O demo troca linguagem/tema/densidade e os modos contextuais: Fun
+(cartoon/editorial/geometric/pop) só no Fun, Glass (liquid/aero) só no
+Glass. Explicação completa: [`../../docs/RUST-EXPLICADO.md`](../../docs/RUST-EXPLICADO.md).
 
 Não provado aqui: abrir a janela (ambiente sem display) e o alvo Windows
 (o código é o mesmo; `windows_subsystem = "windows"` já está no demo para
@@ -47,5 +53,5 @@ crates/aether-demo/         janela de prova
 Usar num app seu: dependa de `aether-native` por caminho (ou copie
 `../generated/rust/aether_tokens.rs` se só quer os tokens) e passe o
 `Theme` da variante — `theme(Language::Glass, true)`,
-`fun_mode_theme(FunMode::Pop, false)` etc. Um componente, quatro
+`fun_mode_theme(FunMode::Pop, false)`, `glass_mode_theme(GlassMode::Aero, true)` etc. Um componente, quatro
 linguagens: muda só o tema.

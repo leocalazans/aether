@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { buildNative, nativeVariants, LANGUAGES, MODES, THEMES } from '../scripts/build-native.mjs';
+import { buildNative, nativeVariants, LANGUAGES, MODES, GLASS_MODES, THEMES } from '../scripts/build-native.mjs';
 import { resolveTokenValue } from '../scripts/build-tokens.mjs';
 
 const tokens = JSON.parse(
@@ -22,12 +22,13 @@ const csharp = files.get('native/generated/dotnet/AetherTokens.cs');
 const EXPECTED_VARIANTS = [
   ...LANGUAGES.flatMap((language) => THEMES.map((theme) => `${language}-${theme}`)),
   ...MODES.flatMap((mode) => THEMES.map((theme) => `fun-${mode}-${theme}`)),
+  ...GLASS_MODES.flatMap((mode) => THEMES.map((theme) => `glass-${mode}-${theme}`)),
 ];
 
-test('nativo: cobre 4 linguagens × dark/light e 4 modos do Fun × dark/light', () => {
+test('nativo: cobre 4 linguagens, 4 modos do Fun e 2 do Glass, × dark/light', () => {
   const variants = nativeVariants(tokens);
   assert.deepEqual(variants.map((variant) => variant.id), EXPECTED_VARIANTS);
-  assert.equal(variants.length, 16);
+  assert.equal(variants.length, 20);
   for (const variant of variants) {
     // Mesmos papéis semânticos em toda variante (contrato único).
     assert.equal(variant.colors.length, variants[0].colors.length, `${variant.id}: cores semânticas`);
@@ -56,7 +57,7 @@ test('nativo: geração é determinística e idempotente (rodar 2× = mesmo resu
 });
 
 test('nativo: arquivos commitados em native/generated estão em sincronia com o JSON', () => {
-  assert.equal(files.size, 19);
+  assert.equal(files.size, 23);
   for (const [path, content] of files) {
     const onDisk = readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
     assert.equal(onDisk, content, `${path} diverge — rode npm run build:native`);

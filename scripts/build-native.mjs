@@ -30,6 +30,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const LANGUAGES = ['glass', 'fun', 'mdl', 'minimal'];
 export const MODES = ['cartoon', 'editorial', 'geometric', 'pop'];
+export const GLASS_MODES = ['liquid', 'aero'];
 export const THEMES = ['dark', 'light'];
 export const DENSITIES = ['comfortable', 'compact'];
 
@@ -245,7 +246,7 @@ function baseModel(tokens) {
   };
 }
 
-/** As 16 variantes: 4 linguagens × 2 temas + 4 modos do Fun × 2 temas. */
+/** As 20 variantes: 4 linguagens × 2 + 4 modos do Fun × 2 + 2 modos do Glass × 2. */
 export function nativeVariants(tokens) {
   const variants = [];
   for (const language of LANGUAGES) {
@@ -257,6 +258,13 @@ export function nativeVariants(tokens) {
     for (const theme of THEMES) {
       variants.push(variantModel(tokens, {
         id: `fun-${mode}-${theme}`, language: 'fun', theme, mode,
+      }));
+    }
+  }
+  for (const mode of GLASS_MODES) {
+    for (const theme of THEMES) {
+      variants.push(variantModel(tokens, {
+        id: `glass-${mode}-${theme}`, language: 'glass', theme, mode,
       }));
     }
   }
@@ -399,6 +407,12 @@ function buildRust(base, variants) {
     '    Pop,',
     '}',
     '',
+    '#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]',
+    'pub enum GlassMode {',
+    '    Liquid,',
+    '    Aero,',
+    '}',
+    '',
   );
 
   for (const variant of variants) {
@@ -459,6 +473,20 @@ function buildRust(base, variants) {
     for (const theme of THEMES) {
       lines.push(`        (FunMode::${pascal(mode)}, ${theme === 'dark'}) => `
         + `${screaming(`fun-${mode}-${theme}`)},`);
+    }
+  }
+  lines.push(
+    '    }',
+    '}',
+    '',
+    '/// Tema de um modo do Glass (liquid = padrão contido, aero = máximo).',
+    'pub fn glass_mode_theme(mode: GlassMode, dark: bool) -> Theme {',
+    '    match (mode, dark) {',
+  );
+  for (const mode of GLASS_MODES) {
+    for (const theme of THEMES) {
+      lines.push(`        (GlassMode::${pascal(mode)}, ${theme === 'dark'}) => `
+        + `${screaming(`glass-${mode}-${theme}`)},`);
     }
   }
   lines.push('    }', '}', '');

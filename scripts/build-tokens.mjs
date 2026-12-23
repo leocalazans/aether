@@ -16,6 +16,7 @@ import { pathToFileURL } from 'node:url';
 
 export const LANGUAGES = ['glass', 'fun', 'mdl', 'minimal'];
 export const MODES = ['cartoon', 'editorial', 'geometric', 'pop'];
+export const GLASS_MODES = ['liquid', 'aero'];
 export const THEMES = ['dark', 'light'];
 
 const COLOR_TOKENS = [
@@ -310,7 +311,8 @@ const HEADER = `/*
  *
  * 1 Core, 4 linguagens (glass, fun, mdl, minimal), tema dark/light e
  * densidade comfortable/compact como eixos ortogonais; o Fun tem 4 modos
- * (cartoon, editorial, geometric, pop). Padrão sem atributos: glass + dark.
+ * (cartoon, editorial, geometric, pop) e o Glass tem 2 (liquid = padrão
+ * contido, aero = glassmorphism máximo). Padrão: glass + dark.
  *
  *   <html data-aether-language="fun" data-aether-mode="pop"
  *         data-aether-theme="light" data-aether-density="compact">
@@ -357,6 +359,22 @@ export function buildCss(tokens) {
   for (const mode of MODES) {
     blocks.push(cssBlock(
       `[data-aether-language="fun"][data-aether-mode="${mode}"][data-aether-theme="light"]`,
+      declarations(tokens, ['mode', mode, 'light'], SEMANTIC_GROUPS, { required: false }),
+      { colorScheme: 'light' },
+    ));
+  }
+
+  // Modos do Glass: liquid (padrão contido) e aero (glassmorphism máximo).
+  for (const mode of GLASS_MODES) {
+    blocks.push(cssBlock(
+      `[data-aether-language="glass"][data-aether-mode="${mode}"]`,
+      declarations(tokens, ['mode', mode, 'dark'], SEMANTIC_GROUPS, { required: false }),
+      { colorScheme: 'dark' },
+    ));
+  }
+  for (const mode of GLASS_MODES) {
+    blocks.push(cssBlock(
+      `[data-aether-language="glass"][data-aether-mode="${mode}"][data-aether-theme="light"]`,
       declarations(tokens, ['mode', mode, 'light'], SEMANTIC_GROUPS, { required: false }),
       { colorScheme: 'light' },
     ));

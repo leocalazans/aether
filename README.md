@@ -18,7 +18,7 @@ code you already wrote.
 
 | Language | Philosophy | Wins by |
 |---|---|---|
-| **Glass** | Liquid Glass material, transparency, depth | Impact |
+| **Glass** | Liquid Glass material, transparency, depth (modes: Liquid, Aero) | Impact |
 | **Fun** | Personality and expression — square, blocky shapes (Cartoon, Editorial, Geometric, Pop modes) | Emotion |
 | **MDL** | Familiarity and productivity — inspired by current Material, never copied | Habit |
 | **Minimal** | Essentiality, precision, monochrome timelessness | Maturity |
@@ -60,9 +60,9 @@ npm install aether-ds
 ### CDN (no build step)
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aether-ds@1.1.0/tokens/aether.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aether-ds@1.1.0/src/components.css" />
-<script type="module" src="https://cdn.jsdelivr.net/npm/aether-ds@1.1.0/src/index.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aether-ds/tokens/aether.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aether-ds/src/components.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/aether-ds/src/index.js"></script>
 ```
 
 ## Usage
@@ -104,7 +104,7 @@ import 'aether-ds';                // registers the aet-* elements
 | Attribute | Values | Notes |
 |---|---|---|
 | `data-aether-language` | `glass` · `fun` · `mdl` · `minimal` | the visual philosophy |
-| `data-aether-mode` | `cartoon` · `editorial` · `geometric` · `pop` | only affects Fun |
+| `data-aether-mode` | `cartoon` · `editorial` · `geometric` · `pop` (Fun) · `liquid` · `aero` (Glass) | mode of the language: Fun modes, or Glass liquid (contained default) / aero (maximum glassmorphism) |
 | `data-aether-theme` | `dark` · `light` | orthogonal axis |
 | `data-aether-density` | `comfortable` · `compact` | orthogonal axis |
 
@@ -150,6 +150,35 @@ Golden rule: **no literal hex where a token exists.**
 Live examples of all of them, with variants and states, in the
 [Storybook](https://aether-ten-hazel.vercel.app/storybook/).
 
+## Native (Rust / .NET, no webview)
+
+The same tokens are exported for native Windows/Linux programs — no embedded
+browser, no web simulator:
+
+- [`native/rust/`](./native/rust/README.md) — Rust + egui/eframe:
+  `AetButton`, `AetCard`, `AetBadge`, `AetInput` and a demo window switching
+  language/theme/mode/density live. `cargo run -p aether-demo`.
+- [`native/dotnet/`](./native/dotnet/) — .NET + Avalonia: generated XAML
+  token dictionaries for all 20 variants, same identity on Windows and Linux.
+- [`docs/NATIVE.md`](./docs/NATIVE.md) — architecture, stack choice and
+  roadmap. [`docs/RUST-EXPLICADO.md`](./docs/RUST-EXPLICADO.md) — the Rust
+  side explained step by step. *(pt-BR)*
+
+Native is a foundation (4 proof components per stack), not yet the full
+68-component library.
+
+## For AI agents
+
+- [`llms.txt`](https://aether-ten-hazel.vercel.app/llms.txt) /
+  [`llms-full.txt`](https://aether-ten-hazel.vercel.app/llms-full.txt) —
+  markdown-first docs, generated from the same source as the manifest.
+- [`mcp/`](./mcp/README.md) — MCP server with 5 tools (`list_components`,
+  `get_component`, `list_languages`, `get_tokens`, `get_usage_rules`) for
+  Claude Code, Cursor and OpenCode; it answers the real API and refuses
+  invented components.
+- [`skills/aether-ds/SKILL.md`](./skills/aether-ds/SKILL.md) — installable
+  Agent Skill. [`AGENTS.md`](./AGENTS.md) — the contract.
+
 ## Documentation
 
 - [`docs/ORIGEM-E-VISAO.md`](./docs/ORIGEM-E-VISAO.md) — the full origin
@@ -176,11 +205,13 @@ npm run build:tokens      # regenerate tokens/aether.css from the DTCG JSON
 npm test                  # component contracts + AA contrast
 npm run storybook         # http://localhost:6006
 npm run build-storybook   # static build (published on Vercel)
+npm run build:site        # landing + Storybook + llms.txt into dist/
+npm run build:native      # regenerate native token exports (Rust/.NET)
 ```
 
 The Storybook is deployed to **Vercel** on every push to `main`
 (`vercel.json`): the build runs the test suite first, so a red test never
-publishes. Vercel CI (beta, via Turborepo) runs `test` and `build-storybook`
+publishes. Vercel CI (beta, via Turborepo) runs `test`, `build-storybook` and `build:site`
 as CI tasks; the GitHub Actions workflows stay manual while the account is
 billing-blocked.
 
@@ -207,5 +238,9 @@ São 68 Web Components `aet-*` sem dependências de runtime, utilizáveis com np
 (`npm install aether-ds`), via CDN ou em HTML puro, sem build.
 Exemplos vivos de todos os componentes — em inglês (padrão) e pt-BR — estão no
 [Storybook](https://aether-ten-hazel.vercel.app/storybook/), publicado na Vercel a cada
-push na `main`, com os testes rodando no build. A documentação detalhada
-(origem, princípios e linguagens) está em `docs/`, em português. Licença MIT.
+push na `main`, com os testes rodando no build. Os mesmos tokens são
+exportados para programas nativos Windows/Linux sem webview — Rust
+(egui/eframe, `native/rust/`) e .NET (Avalonia, `native/dotnet/`) — e a
+camada para agentes de IA (llms.txt, MCP, skill) é gerada da mesma fonte.
+A documentação detalhada (origem, princípios, linguagens, nativo) está em
+`docs/`, em português. Licença MIT.

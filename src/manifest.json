@@ -1,7 +1,7 @@
 {
   "name": "AETHER",
   "package": "aether-ds",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "One Core, four design languages (Glass, Fun, MDL, Minimal). 68 framework-agnostic aet-* Web Components + DTCG design tokens, WCAG 2.2 AA, zero runtime dependencies. Build by hand or with AI and get beautiful, consistent, standardized, easy results.",
   "homepage": "https://aether-ten-hazel.vercel.app/",
   "repository": "https://github.com/leocalazans/aether",
@@ -37,9 +37,11 @@
         "cartoon",
         "editorial",
         "geometric",
-        "pop"
+        "pop",
+        "liquid",
+        "aero"
       ],
-      "appliesTo": "fun only"
+      "appliesTo": "fun (cartoon|editorial|geometric|pop) and glass (liquid|aero) only"
     },
     "theme": {
       "attribute": "data-aether-theme",
@@ -67,6 +69,10 @@
       "refusals": [
         "One contained material only: the only gradient is light on the glass itself (sheen/rim); no glow or decorative colored shadow.",
         "Never glass-on-glass until contrast dies; AA contrast is a Core requirement."
+      ],
+      "modes": [
+        "liquid",
+        "aero"
       ]
     },
     {
@@ -121,6 +127,16 @@
     {
       "id": "pop",
       "description": "Loud pop stickers: saturated flat color, colored hard shadows, bounciest press. Only affects the Fun language."
+    }
+  ],
+  "glassModes": [
+    {
+      "id": "liquid",
+      "description": "Contained Liquid Glass (the Glass default): blur 28, saturate ~2, translucent surfaces with specular sheen. Only affects the Glass language."
+    },
+    {
+      "id": "aero",
+      "description": "Maximum glassmorphism, Aero/Windows 7 spirit: strong transparency, blur 40, saturate 2.6, intense specular reflection, light rims, exaggerated depth over colorful wallpaper. Only affects the Glass language."
     }
   ],
   "usageRules": [

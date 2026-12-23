@@ -67,7 +67,7 @@ test('linguagens/modos do manifesto batem com os tokens DTCG', () => {
   const tokenLanguages = Object.keys(tokens.language).filter((k) => !k.startsWith('$'));
   const tokenModes = Object.keys(tokens.mode).filter((k) => !k.startsWith('$'));
   assert.deepEqual(manifest.languages.map((l) => l.id).sort(), tokenLanguages.sort());
-  assert.deepEqual(manifest.funModes.map((m) => m.id).sort(), tokenModes.sort());
+  assert.deepEqual([...manifest.funModes, ...manifest.glassModes].map((m) => m.id).sort(), tokenModes.sort());
   assert.deepEqual(manifest.axes.language.values.sort(), tokenLanguages);
   for (const lang of manifest.languages) {
     assert.ok(lang.philosophy && lang.whenToUse && lang.refusals?.length,
@@ -91,7 +91,7 @@ test('llms.txt existe e referencia componentes, linguagens e a camada AI', () =>
   for (const lang of manifest.languages) {
     assert.ok(llms.includes(lang.name), `llms.txt sem linguagem ${lang.name}`);
   }
-  for (const mode of manifest.funModes) {
+  for (const mode of [...manifest.funModes, ...manifest.glassModes]) {
     assert.ok(llms.includes(mode.id), `llms.txt sem modo ${mode.id}`);
   }
   assert.ok(llms.includes('llms-full.txt'), 'llms.txt não aponta para llms-full.txt');
