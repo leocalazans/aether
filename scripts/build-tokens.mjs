@@ -32,7 +32,7 @@ const SEMANTIC_GROUPS = [
   ['radius', ['sm', 'md', 'lg', 'pill']],
   ['shadow', ['sm', 'md', 'card']],
   ['border', ['width']],
-  ['effect', ['blur', 'surface-opacity']],
+  ['effect', ['blur', 'saturate', 'surface-opacity', 'surface-raised-opacity', 'input-opacity']],
   ['font', ['display']],
 ];
 
@@ -342,16 +342,45 @@ export function buildCss(tokens) {
     '}',
   ].join('\n'));
 
-  // Superfície de vidro: fundo sólido primeiro (fallback sem color-mix /
-  // backdrop-filter), depois a versão translúcida.
-  blocks.push(`/* Superfície de vidro (Glass): sólido como fallback, translúcido por cima. */
+  // Superfície de vidro líquido: fundo sólido primeiro (fallback sem
+  // color-mix), depois a versão translúcida com blur+saturate. A borda
+  // especular e os highlights inset vêm dos tokens de borda/sombra do Glass;
+  // fora dele as opacidades são 1 e blur/saturate são neutros (sólido).
+  blocks.push(`/* Superfície de vidro líquido (Glass): sólido como fallback, translúcido por cima. */
 .aether-glass {
   background: var(--aet-color-surface);
-  background: color-mix(in oklab, var(--aet-color-surface) calc(var(--aet-effect-surface-opacity) * 100%), transparent);
+  background: color-mix(in srgb, var(--aet-color-surface) calc(var(--aet-effect-surface-opacity) * 100%), transparent);
   border: var(--aet-border-width) solid var(--aet-color-border);
   border-radius: var(--aet-radius-lg);
-  -webkit-backdrop-filter: blur(var(--aet-effect-blur));
-  backdrop-filter: blur(var(--aet-effect-blur));
+  box-shadow: var(--aet-shadow-card);
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur)) saturate(var(--aet-effect-saturate));
+  backdrop-filter: blur(var(--aet-effect-blur)) saturate(var(--aet-effect-saturate));
+}`);
+
+  // Fallback sólido do vidro, no nível dos tokens (vale para .aether-glass e
+  // para todo componente aet-* de uma vez): sem backdrop-filter, ou com
+  // transparência reduzida pedida pelo usuário, as superfícies voltam a
+  // opacas e o efeito zera. Seletores com especificidade >= aos blocos de
+  // linguagem/modo, para vencerem também nos temas light e modos do Fun.
+  const solidGlass = `{
+    --aet-effect-blur: 0px;
+    --aet-effect-saturate: 1;
+    --aet-effect-surface-opacity: 1;
+    --aet-effect-surface-raised-opacity: 1;
+    --aet-effect-input-opacity: 1;
+  }`;
+  const solidSelectors = `  :root,
+  [data-aether-language],
+  [data-aether-language][data-aether-theme],
+  [data-aether-language="fun"][data-aether-mode],
+  [data-aether-language="fun"][data-aether-mode][data-aether-theme]`;
+  blocks.push(`/* Sem backdrop-filter: vidro vira superfície sólida (nada translúcido sem blur). */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+${solidSelectors} ${solidGlass}
+}`);
+  blocks.push(`/* Transparência reduzida: vidro vira superfície sólida. */
+@media (prefers-reduced-transparency: reduce) {
+${solidSelectors} ${solidGlass}
 }`);
 
   blocks.push(`/* Movimento reduzido: durações zeradas, não apenas encurtadas. */
@@ -376,6 +405,11 @@ export function buildCss(tokens) {
     --aet-color-border-strong: CanvasText;
     --aet-color-focus: Highlight;
     --aet-color-link: LinkText;
+    --aet-effect-blur: 0px;
+    --aet-effect-saturate: 1;
+    --aet-effect-surface-opacity: 1;
+    --aet-effect-surface-raised-opacity: 1;
+    --aet-effect-input-opacity: 1;
   }
 
   .aether-glass {
