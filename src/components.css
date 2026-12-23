@@ -59,7 +59,12 @@ aet-table td {
   border-bottom: var(--aet-border-width) solid var(--aet-color-border);
 }
 aet-table thead th {
+  /* Vidro líquido: raised translúcido sobre a moldura (sólido fora do Glass). */
   background: var(--aet-color-surface-raised);
+  background: color-mix(in srgb,
+    var(--aet-color-surface-raised)
+      calc(var(--aet-effect-surface-raised-opacity, 1) * 100%),
+    transparent);
   color: var(--aet-color-text-muted);
   font-size: var(--aet-size-xs);
   font-weight: var(--aet-weight-semibold);
@@ -74,6 +79,10 @@ aet-table tbody tr:hover { background: var(--aet-color-accent-soft); }
 aet-table tbody tr:last-child td { border-bottom: none; }
 aet-table[striped] tbody tr:nth-child(even) {
   background: var(--aet-color-surface-raised);
+  background: color-mix(in srgb,
+    var(--aet-color-surface-raised)
+      calc(var(--aet-effect-surface-raised-opacity, 1) * 100%),
+    transparent);
 }
 aet-table[striped] tbody tr:nth-child(even):hover {
   background: var(--aet-color-accent-soft);
