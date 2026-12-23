@@ -120,7 +120,7 @@
   --aet-color-disabled-text: #6b7688;
   --aet-color-state-hover: rgba(255, 255, 255, 0.08);
   --aet-color-state-pressed: rgba(255, 255, 255, 0.12);
-  --aet-color-state-selected: rgba(255, 255, 255, 0.18);
+  --aet-color-state-selected: rgba(255, 255, 255, 0.08);
   --aet-color-specular: #ffffff;
   --aet-color-nav-bg: #141821;
   --aet-color-nav-current-bg: rgba(255, 255, 255, 0.18);
@@ -259,7 +259,7 @@
   --aet-color-disabled-text: #6b7688;
   --aet-color-state-hover: rgba(255, 255, 255, 0.08);
   --aet-color-state-pressed: rgba(255, 255, 255, 0.12);
-  --aet-color-state-selected: rgba(255, 255, 255, 0.18);
+  --aet-color-state-selected: rgba(255, 255, 255, 0.08);
   --aet-color-specular: #ffffff;
   --aet-color-nav-bg: #141821;
   --aet-color-nav-current-bg: rgba(255, 255, 255, 0.18);
@@ -938,7 +938,7 @@
   --aet-color-danger: #c92a2a;
   --aet-color-danger-soft: #ffe3e3;
   --aet-color-on-danger: #ffffff;
-  --aet-color-warning: #b45309;
+  --aet-color-warning: #9a3412;
   --aet-color-warning-soft: #fff8db;
   --aet-color-on-warning: #ffffff;
   --aet-color-success: #1f7a33;
@@ -947,7 +947,7 @@
   --aet-color-info: #0b7285;
   --aet-color-info-soft: #e3fafc;
   --aet-color-on-info: #ffffff;
-  --aet-color-link: #1971c2;
+  --aet-color-link: #125ca3;
   --aet-color-focus: #6d28d9;
   --aet-color-overlay: rgba(46, 16, 101, 0.45);
   --aet-color-disabled-bg: #e9e2f5;
@@ -2241,7 +2241,7 @@
   --aet-color-text-muted: #a8c7fa;
   --aet-color-state-hover: rgba(255, 255, 255, 0.12);
   --aet-color-state-pressed: rgba(255, 255, 255, 0.16);
-  --aet-color-state-selected: rgba(255, 255, 255, 0.22);
+  --aet-color-state-selected: rgba(255, 255, 255, 0.12);
   --aet-color-nav-bg: #0e2f3d;
   --aet-color-nav-current-bg: rgba(255, 255, 255, 0.22);
   --aet-color-nav-hover-bg: rgba(255, 255, 255, 0.18);

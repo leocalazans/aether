@@ -412,8 +412,9 @@ export class AetChart extends AetElement {
 
     const visible = series.map((s, i) => ({ ...s, index: i }))
       .filter((s) => !this._hidden.has(s.index));
+    // Zeros legítimos são dados (gráfico zerado + tabela), não vazio.
     const hasData = labels.length > 0 && series.length > 0
-      && series.some((s) => s.values.some((v) => v !== 0));
+      && series.some((s) => s.values.length > 0);
     const signature = `${type}|${JSON.stringify(this._data)}`;
     const animate = signature !== this._signature;
     this._signature = signature;

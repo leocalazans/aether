@@ -55,7 +55,7 @@ const COPY = {
         this page is already wearing the language you pick.
       </>
     ),
-    meta: ['68 Web Components, no framework', 'DTCG design tokens', 'WCAG 2.2 AA, contrast proven by tests'],
+    meta: ['83 Web Components, no framework', 'DTCG design tokens', 'WCAG 2.2 AA, contrast proven by tests'],
     copy: 'Copy',
     copied: 'Copied',
     tabsLabel: 'Design language',
@@ -225,7 +225,7 @@ const COPY = {
         está vestindo a linguagem que você escolher.
       </>
     ),
-    meta: ['68 Web Components, sem framework', 'Tokens de design DTCG', 'WCAG 2.2 AA, contraste provado por testes'],
+    meta: ['83 Web Components, sem framework', 'Tokens de design DTCG', 'WCAG 2.2 AA, contraste provado por testes'],
     copy: 'Copiar',
     copied: 'Copiado',
     tabsLabel: 'Linguagem de design',

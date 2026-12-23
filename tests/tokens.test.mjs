@@ -420,6 +420,13 @@ test('Fun quadrado: raios sm/md/lg pequenos em fun e modos; pill 999 só p/ badg
     'aet-kanban.js', // contador WIP (família badge) + indicador de inserção
     'aet-scroll-area.js', // thumb da scrollbar
     'aet-split-pane.js', // grip do divisor
+    'aet-password-field.js', // segmentos do medidor (família progress)
+    'aet-transfer-list.js', // contador (família badge)
+    'aet-tour.js', // barra de progresso do tour
+    'aet-video-player.js', // play circular + trilha/thumb do seek
+    'aet-audio-player.js', // play circular + trilha/thumb do seek
+    'aet-gantt.js', // chip de hoje + barra (família progress)
+    'aet-org-chart.js', // botão circular de colapsar
   ]);
   const dir = new URL('../src/components/', import.meta.url);
   for (const file of readdirSync(dir)) {

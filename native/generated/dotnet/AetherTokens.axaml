@@ -74,7 +74,7 @@
   <SolidColorBrush x:Key="AetColorStateHoverBrush" Color="{StaticResource AetColorStateHover}" />
   <Color x:Key="AetColorStatePressed">#1FFFFFFF</Color>
   <SolidColorBrush x:Key="AetColorStatePressedBrush" Color="{StaticResource AetColorStatePressed}" />
-  <Color x:Key="AetColorStateSelected">#2EFFFFFF</Color>
+  <Color x:Key="AetColorStateSelected">#14FFFFFF</Color>
   <SolidColorBrush x:Key="AetColorStateSelectedBrush" Color="{StaticResource AetColorStateSelected}" />
   <Color x:Key="AetColorSpecular">#FFFFFFFF</Color>
   <SolidColorBrush x:Key="AetColorSpecularBrush" Color="{StaticResource AetColorSpecular}" />

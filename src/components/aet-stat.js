@@ -67,6 +67,9 @@ export class AetStat extends AetElement {
     if (summary) {
       this.setAttribute('role', 'group');
       this.setAttribute('aria-label', summary);
+    } else {
+      this.removeAttribute('role');
+      this.removeAttribute('aria-label');
     }
   }
 }

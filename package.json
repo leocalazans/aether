@@ -1,7 +1,7 @@
 {
   "name": "aether-ds",
-  "version": "1.5.0",
-  "description": "AETHER design system — 68 accessible Web Components (aet-*) and DTCG tokens in four design languages (Glass, Fun, MDL, Minimal) on one Core. Zero runtime dependencies, WCAG 2.2 AA, light/dark, density, EN/pt-BR, MCP server + llms.txt for AI agents, native token exports for Rust and .NET.",
+  "version": "1.6.0",
+  "description": "AETHER design system — 83 accessible Web Components (aet-*) and DTCG tokens in four design languages (Glass, Fun, MDL, Minimal) on one Core. Zero runtime dependencies, WCAG 2.2 AA, light/dark, density, EN/pt-BR, MCP server + llms.txt for AI agents, native token exports for Rust and .NET.",
   "type": "module",
   "license": "MIT",
   "author": "Leonardo Calazans",

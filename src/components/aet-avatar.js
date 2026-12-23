@@ -55,8 +55,10 @@ export class AetAvatar extends AetElement {
     if (name) {
       box.setAttribute('role', 'img');
       box.setAttribute('aria-label', name);
+      box.removeAttribute('aria-hidden');
     } else {
       box.removeAttribute('role');
+      box.removeAttribute('aria-label');
       box.setAttribute('aria-hidden', 'true');
     }
     if (src && !this._imgFailed) {

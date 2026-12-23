@@ -91,7 +91,7 @@ export class AetCombobox extends AetFormElement {
       label: String(o.label ?? o.value ?? ''),
       disabled: Boolean(o.disabled),
     }));
-    if (this._input) this._renderOptions(this._input.value);
+    if (this._input) { this.sync(); this._renderOptions(this._input.value); }
   }
   get open() { return this.hasAttribute('open'); }
 
@@ -294,6 +294,12 @@ export class AetCombobox extends AetFormElement {
     if (placeholder == null) this._input.removeAttribute('placeholder');
     else this._input.setAttribute('placeholder', placeholder);
     syncField(this, this._input);
+    // Valor declarativo: quando as opções chegam (filhos ou propriedade),
+    // o input mostra o rótulo da opção — sem atropelar digitação em curso.
+    if (!this.open && document.activeElement !== this) {
+      const current = this._allOptions().find((o) => o.value === this.value);
+      if (current && this._input.value !== current.label) this._input.value = current.label;
+    }
     if (this.disabled) this._close();
     else this._syncExpanded();
     this._publish();

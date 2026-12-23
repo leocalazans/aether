@@ -108,6 +108,12 @@ export class AetSplitPane extends AetElement {
     const value = this.getAttribute('collapsed');
     return value === 'start' || value === 'end' ? value : null;
   }
+  attributeChangedCallback(name, oldValue, newValue) {
+    // Atributo value novo manda sobre o estado interno (tecla/propriedade).
+    if (name === 'value' && oldValue !== newValue) this._value = null;
+    super.attributeChangedCallback(name, oldValue, newValue);
+  }
+
   get value() {
     return clamp(this._value ?? num(this.getAttribute('value'), 50), this._min, this._max);
   }

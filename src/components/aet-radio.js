@@ -150,6 +150,7 @@ export class AetRadio extends AetFormElement {
 
   sync() {
     if (!this._input) return;
+    if (this._initialChecked === undefined) this._initialChecked = this.hasAttribute('checked');
     const input = this._input;
     input.name = this.name;
     input.value = this.value;
@@ -166,7 +167,7 @@ export class AetRadio extends AetFormElement {
     this._syncTabStops();
   }
 
-  _resetToAttribute() { this.checked = this.hasAttribute('checked'); }
+  _resetToAttribute() { this.checked = this._initialChecked ?? this.hasAttribute('checked'); }
   focus(options) { this._input?.focus(options); }
   blur() { this._input?.blur(); }
 }

@@ -161,6 +161,7 @@ export class AetDropdownMenu extends AetElement {
 
   sync() {
     if (!this._panel) return;
+    if (this.disabled && this.open) this.removeAttribute('open');
     const label = this.getAttribute('label');
     if (label) this._menu.setAttribute('label', label);
     this._syncPanel();

@@ -54,12 +54,15 @@ export class AetDivider extends AetElement {
     this.$('.label').textContent = label;
     const vertical = this.getAttribute('orientation') === 'vertical';
     if (label || vertical) {
+      box.removeAttribute('aria-hidden');
       box.setAttribute('role', 'separator');
       box.setAttribute('aria-orientation', vertical ? 'vertical' : 'horizontal');
       if (label) box.setAttribute('aria-label', label);
       else box.removeAttribute('aria-label');
     } else {
       box.removeAttribute('role');
+      box.removeAttribute('aria-label');
+      box.removeAttribute('aria-orientation');
       box.setAttribute('aria-hidden', 'true');
     }
   }

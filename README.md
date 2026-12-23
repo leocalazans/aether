@@ -1,6 +1,6 @@
 # AETHER
 
-[![npm](https://img.shields.io/npm/v/aether-ds.svg)](https://www.npmjs.com/package/aether-ds) [![license](https://img.shields.io/npm/l/aether-ds.svg)](LICENSE) [![components](https://img.shields.io/badge/components-68-blue.svg)](https://aether-ten-hazel.vercel.app/storybook/) [![WCAG](https://img.shields.io/badge/WCAG-2.2%20AA-green.svg)](https://aether-ten-hazel.vercel.app/storybook/)
+[![npm](https://img.shields.io/npm/v/aether-ds.svg)](https://www.npmjs.com/package/aether-ds) [![license](https://img.shields.io/npm/l/aether-ds.svg)](LICENSE) [![components](https://img.shields.io/badge/components-83-blue.svg)](https://aether-ten-hazel.vercel.app/storybook/) [![WCAG](https://img.shields.io/badge/WCAG-2.2%20AA-green.svg)](https://aether-ten-hazel.vercel.app/storybook/)
 
 ```bash
 npm install aether-ds
@@ -33,7 +33,7 @@ variant and state, in English (default) and pt-BR, plus the experiment
 
 ## Why AETHER
 
-- **One contract, four identities** — 68 framework-agnostic Web Components
+- **One contract, four identities** — 83 framework-agnostic Web Components
   (`aet-*`) that work in plain HTML, React, Vue, Svelte or anything that renders
   custom elements.
 - **Tokens with roles, not values** — DTCG design tokens (`$value`/`$type`/
@@ -136,15 +136,15 @@ Golden rule: **no literal hex where a token exists.**
 
 ## Components
 
-68 `aet-*` Web Components, one contract across all four languages:
+83 `aet-*` Web Components, one contract across all four languages:
 
 | Category | Components |
 |---|---|
 | Actions | `aet-button`, `aet-icon-button`, `aet-link`, `aet-chip`, `aet-tag`, `aet-segmented-control`, `aet-toggle-group` |
-| Forms | `aet-input`, `aet-textarea`, `aet-select`, `aet-checkbox`, `aet-switch`, `aet-radio`, `aet-slider`, `aet-number-input`, `aet-combobox`, `aet-date-picker`, `aet-time-picker`, `aet-calendar`, `aet-color-picker`, `aet-file-upload`, `aet-rating`, `aet-form-field`, `aet-rich-text`, `aet-signature-pad` |
-| Feedback | `aet-alert`, `aet-banner`, `aet-badge`, `aet-toast`, `aet-progress`, `aet-spinner`, `aet-skeleton`, `aet-empty-state`, `aet-tooltip`, `aet-popover` |
+| Forms | `aet-input`, `aet-textarea`, `aet-select`, `aet-checkbox`, `aet-switch`, `aet-radio`, `aet-slider`, `aet-number-input`, `aet-combobox`, `aet-date-picker`, `aet-time-picker`, `aet-calendar`, `aet-color-picker`, `aet-file-upload`, `aet-rating`, `aet-form-field`, `aet-rich-text`, `aet-signature-pad`, `aet-otp-input`, `aet-password-field`, `aet-transfer-list`, `aet-cascader`, `aet-mentions`, `aet-image-cropper`, `aet-markdown-editor` |
+| Feedback | `aet-alert`, `aet-banner`, `aet-badge`, `aet-toast`, `aet-progress`, `aet-spinner`, `aet-skeleton`, `aet-empty-state`, `aet-tooltip`, `aet-popover`, `aet-tour` |
 | Navigation | `aet-nav`, `aet-bottom-navigation`, `aet-breadcrumb`, `aet-pagination`, `aet-tabs`, `aet-menu`, `aet-dropdown-menu`, `aet-context-menu`, `aet-command-palette`, `aet-stepper`, `aet-tree` |
-| Data | `aet-table`, `aet-data-grid`, `aet-list`, `aet-avatar`, `aet-avatar-group`, `aet-stat`, `aet-chart`, `aet-timeline`, `aet-kanban`, `aet-code-block`, `aet-qr-code`, `aet-kbd` |
+| Data | `aet-table`, `aet-data-grid`, `aet-list`, `aet-avatar`, `aet-avatar-group`, `aet-stat`, `aet-chart`, `aet-timeline`, `aet-kanban`, `aet-code-block`, `aet-qr-code`, `aet-kbd`, `aet-map`, `aet-video-player`, `aet-audio-player`, `aet-pdf-viewer`, `aet-gantt`, `aet-org-chart`, `aet-diff-viewer` |
 | Layout | `aet-card`, `aet-dialog`, `aet-drawer`, `aet-accordion`, `aet-carousel`, `aet-split-pane`, `aet-scroll-area`, `aet-divider`, `aet-image`, `aet-text`, `aet-heading` |
 
 Live examples of all of them, with variants and states, in the
@@ -165,7 +165,7 @@ browser, no web simulator:
   side explained step by step. *(pt-BR)*
 
 Native is a foundation (4 proof components per stack), not yet the full
-68-component library.
+83-component library.
 
 ## For AI agents
 
@@ -234,7 +234,7 @@ DTCG compartilhados. Tema (dark/light) e densidade (comfortable/compact) são
 eixos ortogonais, combináveis com qualquer linguagem via atributos
 `data-aether-*` no `<html>` ou em qualquer subárvore.
 
-São 68 Web Components `aet-*` sem dependências de runtime, utilizáveis com npm
+São 83 Web Components `aet-*` sem dependências de runtime, utilizáveis com npm
 (`npm install aether-ds`), via CDN ou em HTML puro, sem build.
 Exemplos vivos de todos os componentes — em inglês (padrão) e pt-BR — estão no
 [Storybook](https://aether-ten-hazel.vercel.app/storybook/), publicado na Vercel a cada

@@ -79,8 +79,8 @@ export class AetIconButton extends AetFormElement {
   set label(value) { this.setAttribute('label', value); }
   get loading() { return this.hasAttribute('loading'); }
   set loading(value) { this.toggleAttribute('loading', Boolean(value)); }
-  get pressed() { return this.hasAttribute('pressed'); }
-  set pressed(value) { this.toggleAttribute('pressed', Boolean(value)); }
+  get pressed() { return this.hasAttribute('pressed') && this.getAttribute('pressed') !== 'false'; }
+  set pressed(value) { this.setAttribute('pressed', String(Boolean(value))); }
   get type() { return this.getAttribute('type') || 'button'; }
   set type(value) { this.setAttribute('type', value); }
   get value() { return this.getAttribute('value') ?? ''; }
@@ -99,7 +99,7 @@ export class AetIconButton extends AetFormElement {
       }
       // Toggle: só alterna se o atributo pressed já existe (opt-in).
       if (this.hasAttribute('pressed')) {
-        this.toggleAttribute('pressed', !this.pressed);
+        this.setAttribute('pressed', String(!this.pressed));
         this._emit('aet-change', { pressed: this.pressed });
       }
       const form = this._internals?.form;

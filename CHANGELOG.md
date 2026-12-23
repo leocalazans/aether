@@ -2,6 +2,37 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
+## [1.6.0] — 2026-12-23
+
+### Added
+
+- **15 componentes de nicho (83 no total)**: otp-input, password-field,
+  transfer-list, cascader, mentions, tour, map (embed OpenStreetMap sem
+  chave), video-player, audio-player, pdf-viewer (renderização nativa do
+  browser), gantt, org-chart, image-cropper, diff-viewer (LCS próprio) e
+  markdown-editor (parser próprio, saída sanitizada). Mesma barra: shadow
+  DOM, só tokens semânticos, acessibilidade completa, stories EN/pt-BR,
+  manifesto/llms regenerados.
+- **Suíte de testes expandida para tudo**: testes unitários por componente
+  (registro, atributos/propriedades, eventos, estados, form-associated,
+  teclado) e testes de design (contraste AA em todas as
+  linguagens/modos/temas, distinção de sistema, zero hex em src/, tokens
+  resolvendo em todas as variantes, manifesto/llms/skill/contagens em
+  sincronia).
+
+### Fixed
+
+- Bugs reais encontrados pela suíte nova e corrigidos: reset de
+  checkbox/switch/radio não restaurava o estado inicial; combobox não
+  exibia o rótulo do valor declarativo; file-upload single apagava a
+  seleção ao rejeitar arquivo; icon-button pressed era de mão única;
+  carousel voltava ao índice do atributo; avatar/divider/stat deixavam
+  aria órfão; split-pane ignorava atributo value novo; chart tratava
+  zeros legítimos como vazio; dropdown disabled abria via atributo;
+  qr-code sem value renderizava QR vazio; contraste AA de text-muted
+  sobre state-selected (Glass/Aero dark) e warning/link (Fun light);
+  contagem antiga (23) no docDescription da landing.
+
 ## [1.5.0] — 2026-12-23
 
 ### Added

@@ -95,6 +95,9 @@ export class AetSwitch extends AetFormElement {
 
   sync() {
     if (!this._input) return;
+    // Estado inicial p/ reset: capturado no 1º sync, antes de interação
+    // (o clique alterna o atributo, então reler o atributo no reset falha).
+    if (this._initialChecked === undefined) this._initialChecked = this.hasAttribute('checked');
     const input = this._input;
     input.name = this.name;
     input.value = this.value;
@@ -107,7 +110,7 @@ export class AetSwitch extends AetFormElement {
     this._publish();
   }
 
-  _resetToAttribute() { this.checked = this.hasAttribute('checked'); }
+  _resetToAttribute() { this.checked = this._initialChecked ?? this.hasAttribute('checked'); }
   focus(options) { this._input?.focus(options); }
   blur() { this._input?.blur(); }
 }

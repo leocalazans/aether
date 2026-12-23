@@ -2684,6 +2684,19 @@
         "$type": "color",
         "$description": "Primitivo sky-575 (#1971c2)."
       },
+      "sky-625": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.3608,
+            0.6392
+          ],
+          "hex": "#125ca3"
+        },
+        "$type": "color",
+        "$description": "azul de link escurecido p/ AA sobre accent-soft (fun light)."
+      },
       "sky-75": {
         "$value": {
           "colorSpace": "srgb",
@@ -4725,7 +4738,7 @@
             "$description": "state layer de pressed: véu mais forte que o hover."
           },
           "state-selected": {
-            "$value": "{global.color.white-alpha-18}",
+            "$value": "{global.color.white-alpha-8}",
             "$type": "color",
             "$description": "fundo de seleção tonal (item/aba escolhidos sem preenchimento total)."
           },
@@ -8438,7 +8451,7 @@
             "$description": "texto/ícone sobre danger."
           },
           "warning": {
-            "$value": "{global.color.orange-625}",
+            "$value": "{global.color.orange-675}",
             "$type": "color",
             "$description": "atenção."
           },
@@ -8483,7 +8496,7 @@
             "$description": "texto/ícone sobre info."
           },
           "link": {
-            "$value": "{global.color.sky-575}",
+            "$value": "{global.color.sky-625}",
             "$type": "color",
             "$description": "link de texto."
           },
@@ -19685,7 +19698,7 @@
             "$description": "brilho pressionado."
           },
           "state-selected": {
-            "$value": "{global.color.white-alpha-22}",
+            "$value": "{global.color.white-alpha-12}",
             "$type": "color",
             "$description": "seleção em vidro aceso."
           },

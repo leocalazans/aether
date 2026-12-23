@@ -80,9 +80,25 @@ import './components/aet-signature-pad.js';
 import './components/aet-split-pane.js';
 import './components/aet-text.js'; // registra aet-text + aet-heading
 
+import './components/aet-otp-input.js';
+import './components/aet-password-field.js';
+import './components/aet-transfer-list.js';
+import './components/aet-cascader.js';
+import './components/aet-mentions.js';
+import './components/aet-tour.js';
+import './components/aet-map.js';
+import './components/aet-video-player.js';
+import './components/aet-audio-player.js';
+import './components/aet-pdf-viewer.js';
+import './components/aet-gantt.js';
+import './components/aet-org-chart.js';
+import './components/aet-image-cropper.js';
+import './components/aet-diff-viewer.js';
+import './components/aet-markdown-editor.js';
+
 export { toast, getToastRegion } from './toast.js';
 
-/** Nomes registrados por este módulo (53 componentes + itens filhos). */
+/** Nomes registrados por este módulo (83 componentes + itens filhos). */
 export const AET_COMPONENTS = [
   'aet-button', 'aet-input', 'aet-textarea', 'aet-select', 'aet-checkbox',
   'aet-switch', 'aet-radio', 'aet-card', 'aet-badge', 'aet-alert',
@@ -99,4 +115,5 @@ export const AET_COMPONENTS = [
   'aet-stat', 'aet-timeline', 'aet-accordion-item', 'aet-list-item',
   'aet-step', 'aet-timeline-item', 'aet-tree-item',
   'aet-chart', 'aet-code-block', 'aet-color-picker', 'aet-context-menu', 'aet-data-grid', 'aet-form-field', 'aet-image', 'aet-kanban', 'aet-link', 'aet-qr-code', 'aet-rich-text', 'aet-scroll-area', 'aet-signature-pad', 'aet-split-pane', 'aet-text', 'aet-heading', 'aet-kanban-column', 'aet-kanban-card',
+  'aet-otp-input', 'aet-password-field', 'aet-transfer-list', 'aet-cascader', 'aet-mentions', 'aet-tour', 'aet-map', 'aet-video-player', 'aet-audio-player', 'aet-pdf-viewer', 'aet-gantt', 'aet-org-chart', 'aet-image-cropper', 'aet-diff-viewer', 'aet-markdown-editor',
 ];

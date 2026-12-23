@@ -120,6 +120,8 @@ export class AetCarousel extends AetElement {
     else next = Math.min(count - 1, Math.max(0, index));
     const changed = next !== this._index;
     this._index = next;
+    // Reflete no atributo: sync() relê o atributo e não pode voltar atrás.
+    if (this.getAttribute('index') !== String(next)) this.setAttribute('index', String(next));
     this._paint();
     if (changed) this._emit('aet-change', { index: next });
   }

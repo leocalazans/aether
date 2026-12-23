@@ -403,6 +403,12 @@ export class AetQrCode extends AetElement {
     const label = this.getAttribute('label') || value;
     const caption = this.getAttribute('caption') ?? '';
     const px = Math.min(1024, Math.max(64, Number(this.getAttribute('size')) || 192));
+    if (!value) {
+      const pt = (this.closest('[lang]')?.lang || '').startsWith('pt');
+      figure.innerHTML = `<div class="error" role="status">${pt
+        ? 'Nenhum conteúdo para o QR code.' : 'No content for the QR code.'}</div>`;
+      return;
+    }
     let qr;
     try {
       qr = encodeQrCode(value, { level: this.level });

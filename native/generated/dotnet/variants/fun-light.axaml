@@ -40,7 +40,7 @@
   <SolidColorBrush x:Key="AetColorDangerSoftBrush" Color="{StaticResource AetColorDangerSoft}" />
   <Color x:Key="AetColorOnDanger">#FFFFFFFF</Color>
   <SolidColorBrush x:Key="AetColorOnDangerBrush" Color="{StaticResource AetColorOnDanger}" />
-  <Color x:Key="AetColorWarning">#FFB45309</Color>
+  <Color x:Key="AetColorWarning">#FF9A3412</Color>
   <SolidColorBrush x:Key="AetColorWarningBrush" Color="{StaticResource AetColorWarning}" />
   <Color x:Key="AetColorWarningSoft">#FFFFF8DB</Color>
   <SolidColorBrush x:Key="AetColorWarningSoftBrush" Color="{StaticResource AetColorWarningSoft}" />
@@ -58,7 +58,7 @@
   <SolidColorBrush x:Key="AetColorInfoSoftBrush" Color="{StaticResource AetColorInfoSoft}" />
   <Color x:Key="AetColorOnInfo">#FFFFFFFF</Color>
   <SolidColorBrush x:Key="AetColorOnInfoBrush" Color="{StaticResource AetColorOnInfo}" />
-  <Color x:Key="AetColorLink">#FF1971C2</Color>
+  <Color x:Key="AetColorLink">#FF125CA3</Color>
   <SolidColorBrush x:Key="AetColorLinkBrush" Color="{StaticResource AetColorLink}" />
   <Color x:Key="AetColorFocus">#FF6D28D9</Color>
   <SolidColorBrush x:Key="AetColorFocusBrush" Color="{StaticResource AetColorFocus}" />

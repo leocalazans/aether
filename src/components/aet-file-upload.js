@@ -158,6 +158,8 @@ export class AetFileUpload extends AetFormElement {
       ? (this.getAttribute('too-large-label') || 'File too large: {name}')
         .replace('{name}', rejected.map((f) => f.name).join(', '))
       : '';
+    // Rejeição total não apaga a seleção atual (single ou multiple).
+    if (!accepted.length) { this.sync(); return; }
     const next = this.multiple ? [...this._files, ...accepted] : accepted.slice(0, 1);
     this._setFiles(next);
   }

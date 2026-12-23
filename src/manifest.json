@@ -1,8 +1,8 @@
 {
   "name": "AETHER",
   "package": "aether-ds",
-  "version": "1.5.0",
-  "description": "One Core, four design languages (Glass, Fun, MDL, Minimal). 68 framework-agnostic aet-* Web Components + DTCG design tokens, WCAG 2.2 AA, zero runtime dependencies. Build by hand or with AI and get beautiful, consistent, standardized, easy results.",
+  "version": "1.6.0",
+  "description": "One Core, four design languages (Glass, Fun, MDL, Minimal). 83 framework-agnostic aet-* Web Components + DTCG design tokens, WCAG 2.2 AA, zero runtime dependencies. Build by hand or with AI and get beautiful, consistent, standardized, easy results.",
   "homepage": "https://aether-ten-hazel.vercel.app/",
   "repository": "https://github.com/leocalazans/aether",
   "generatedBy": "scripts/build-manifest.mjs — do not edit src/manifest.json by hand",
@@ -604,6 +604,109 @@
       ]
     },
     {
+      "name": "AudioPlayer",
+      "tag": "aet-audio-player",
+      "category": "data",
+      "description": "Accessible audio player over native <audio>: artwork, title/artist, play, seek, volume, speed, keyboard shortcuts, no library.",
+      "attributes": [
+        {
+          "name": "src",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "artist",
+          "type": "string"
+        },
+        {
+          "name": "artwork-src",
+          "type": "string"
+        },
+        {
+          "name": "artwork-alt",
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the control; blocks interaction and form submission."
+        },
+        {
+          "name": "play-label",
+          "type": "string"
+        },
+        {
+          "name": "pause-label",
+          "type": "string"
+        },
+        {
+          "name": "seek-label",
+          "type": "string"
+        },
+        {
+          "name": "volume-label",
+          "type": "string"
+        },
+        {
+          "name": "mute-label",
+          "type": "string"
+        },
+        {
+          "name": "unmute-label",
+          "type": "string"
+        },
+        {
+          "name": "speed-label",
+          "type": "string"
+        }
+      ],
+      "properties": [
+        "artist",
+        "currentTime",
+        "duration",
+        "label",
+        "muted",
+        "paused",
+        "playbackRate",
+        "src",
+        "volume"
+      ],
+      "methods": [
+        "pause",
+        "play",
+        "toggle"
+      ],
+      "events": [
+        {
+          "name": "aet-play",
+          "description": "Playback started."
+        },
+        {
+          "name": "aet-pause",
+          "description": "Paused."
+        },
+        {
+          "name": "aet-ended",
+          "description": "Finished."
+        },
+        {
+          "name": "aet-timeupdate",
+          "description": "Throttled progress detail."
+        }
+      ],
+      "example": "<aet-audio-player src=\"/episode.mp3\" label=\"Episode 12\" artist=\"AETHER cast\"></aet-audio-player>",
+      "do": [
+        "Set label to the track title."
+      ],
+      "dont": [
+        "Don't autoplay."
+      ]
+    },
+    {
       "name": "Avatar Group",
       "tag": "aet-avatar-group",
       "category": "data",
@@ -1190,6 +1293,108 @@
       "dont": [
         "Don't enable autoplay for content users must read or compare.",
         "Don't hide essential information in later slides nobody reaches."
+      ]
+    },
+    {
+      "name": "Cascader",
+      "tag": "aet-cascader",
+      "category": "forms",
+      "description": "Hierarchical cascader: trigger with breadcrumb path, column-per-level panel, full keyboard (arrows/Enter/Esc/typeahead), form-associated path value.",
+      "attributes": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Helper text shown under the field, linked via aria-describedby."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error message; switches the field to the invalid state."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the control; blocks interaction and form submission."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": "Marks the field as required for native form validation."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name (submitted via FormData) or group name."
+        },
+        {
+          "name": "options",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Current value; reflected as a property on form controls."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Placeholder text (never a substitute for label)."
+        },
+        {
+          "name": "separator",
+          "type": "string"
+        },
+        {
+          "name": "change-on-select",
+          "type": "string"
+        },
+        {
+          "name": "submenu-label",
+          "type": "string"
+        },
+        {
+          "name": "empty-label",
+          "type": "string"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        }
+      ],
+      "properties": [
+        "changeOnSelect",
+        "open",
+        "options",
+        "path",
+        "value"
+      ],
+      "methods": [
+        "blur",
+        "focus"
+      ],
+      "events": [
+        {
+          "name": "aet-change",
+          "description": "detail { value, path, labels }."
+        },
+        {
+          "name": "input"
+        },
+        {
+          "name": "change"
+        }
+      ],
+      "example": "<aet-cascader label=\"Category\" name=\"category\" options='[{\"value\":\"engine\",\"label\":\"Engine\",\"children\":[{\"value\":\"oil\",\"label\":\"Oil\"}]}]'></aet-cascader>",
+      "do": [
+        "Keep depth shallow (2-4 levels)."
+      ],
+      "dont": [
+        "Don't use when a flat select suffices."
       ]
     },
     {
@@ -2094,6 +2299,102 @@
       ]
     },
     {
+      "name": "DiffViewer",
+      "tag": "aet-diff-viewer",
+      "category": "data",
+      "description": "Line diff viewer (built-in LCS, no library): unified/split modes, line numbers, +/− stats, context folding, sr-only added/removed prefixes, fully escaped content.",
+      "attributes": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "old-text",
+          "type": "string"
+        },
+        {
+          "name": "new-text",
+          "type": "string"
+        },
+        {
+          "name": "old-label",
+          "type": "string"
+        },
+        {
+          "name": "new-label",
+          "type": "string"
+        },
+        {
+          "name": "mode",
+          "type": "enum",
+          "values": [
+            "unified",
+            "split"
+          ]
+        },
+        {
+          "name": "context",
+          "type": "string"
+        },
+        {
+          "name": "wrap",
+          "type": "string"
+        },
+        {
+          "name": "added-label",
+          "type": "string"
+        },
+        {
+          "name": "removed-label",
+          "type": "string"
+        },
+        {
+          "name": "identical-label",
+          "type": "string"
+        },
+        {
+          "name": "empty-label",
+          "type": "string"
+        },
+        {
+          "name": "hidden-lines-label",
+          "type": "string"
+        },
+        {
+          "name": "show-label",
+          "type": "string"
+        },
+        {
+          "name": "hide-label",
+          "type": "string"
+        },
+        {
+          "name": "summary-label",
+          "type": "string"
+        }
+      ],
+      "variants": {
+        "mode": [
+          "unified",
+          "split"
+        ]
+      },
+      "properties": [
+        "mode",
+        "newText",
+        "oldText",
+        "stats"
+      ],
+      "example": "<aet-diff-viewer label=\"Config changes\" old-label=\"Before\" new-label=\"After\"></aet-diff-viewer>",
+      "do": [
+        "Set oldText/newText properties for large texts instead of attributes."
+      ],
+      "dont": [
+        "Don't render untrusted diffs without the built-in escaping — it is always on."
+      ]
+    },
+    {
       "name": "Divider",
       "tag": "aet-divider",
       "category": "layout",
@@ -2498,6 +2799,104 @@
       ]
     },
     {
+      "name": "Gantt",
+      "tag": "aet-gantt",
+      "category": "data",
+      "description": "Gantt chart: auto time scale (day/week/month ticks), progress bars, dependency elbows, today marker, focusable bars with full aria-labels, accessible data-table alternative.",
+      "attributes": [
+        {
+          "name": "tasks",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "locale",
+          "type": "string"
+        },
+        {
+          "name": "show-table",
+          "type": "string"
+        },
+        {
+          "name": "today",
+          "type": "string"
+        },
+        {
+          "name": "no-today",
+          "type": "string"
+        },
+        {
+          "name": "empty-label",
+          "type": "string"
+        },
+        {
+          "name": "invalid-label",
+          "type": "string"
+        },
+        {
+          "name": "show-table-label",
+          "type": "string"
+        },
+        {
+          "name": "hide-table-label",
+          "type": "string"
+        },
+        {
+          "name": "task-label",
+          "type": "string"
+        },
+        {
+          "name": "start-label",
+          "type": "string"
+        },
+        {
+          "name": "end-label",
+          "type": "string"
+        },
+        {
+          "name": "progress-label",
+          "type": "string"
+        },
+        {
+          "name": "depends-label",
+          "type": "string"
+        },
+        {
+          "name": "today-label",
+          "type": "string"
+        },
+        {
+          "name": "bar-label",
+          "type": "string"
+        },
+        {
+          "name": "depends-on-label",
+          "type": "string"
+        }
+      ],
+      "properties": [
+        "locale",
+        "tasks"
+      ],
+      "events": [
+        {
+          "name": "aet-select",
+          "description": "detail { task } on bar activation."
+        }
+      ],
+      "example": "<aet-gantt label=\"Restoration plan\" tasks='[{\"id\":\"a\",\"label\":\"Teardown\",\"start\":\"2026-01-05\",\"end\":\"2026-01-09\",\"progress\":60}]'></aet-gantt>",
+      "do": [
+        "Keep the table alternative enabled for screen-reader users."
+      ],
+      "dont": [
+        "Don't encode status by bar color alone — progress % is text."
+      ]
+    },
+    {
       "name": "Icon Button",
       "tag": "aet-icon-button",
       "category": "actions",
@@ -2620,6 +3019,144 @@
       "dont": [
         "Don't use an icon button for a primary call to action — use aet-button with text.",
         "Don't toggle `pressed` from outside without syncing the state it represents."
+      ]
+    },
+    {
+      "name": "ImageCropper",
+      "tag": "aet-image-cropper",
+      "category": "forms",
+      "description": "Image cropper: canvas + focusable crop region with 8 handles, pointer and full keyboard control (arrows move, Shift+arrows resize), aspect lock, PNG data-URL value, form-associated.",
+      "attributes": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Helper text shown under the field, linked via aria-describedby."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error message; switches the field to the invalid state."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the control; blocks interaction and form submission."
+        },
+        {
+          "name": "readonly",
+          "type": "boolean"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": "Marks the field as required for native form validation."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name (submitted via FormData) or group name."
+        },
+        {
+          "name": "src",
+          "type": "string"
+        },
+        {
+          "name": "aspect",
+          "type": "string"
+        },
+        {
+          "name": "crossorigin",
+          "type": "string"
+        },
+        {
+          "name": "crop-label",
+          "type": "string"
+        },
+        {
+          "name": "apply-label",
+          "type": "string"
+        },
+        {
+          "name": "reset-label",
+          "type": "string"
+        },
+        {
+          "name": "empty-label",
+          "type": "string"
+        },
+        {
+          "name": "loading-label",
+          "type": "string"
+        },
+        {
+          "name": "load-error-label",
+          "type": "string"
+        },
+        {
+          "name": "export-error-label",
+          "type": "string"
+        },
+        {
+          "name": "applied-label",
+          "type": "string"
+        },
+        {
+          "name": "crop-size-label",
+          "type": "string"
+        },
+        {
+          "name": "instructions",
+          "type": "string"
+        },
+        {
+          "name": "required-label",
+          "type": "string"
+        }
+      ],
+      "properties": [
+        "aspect",
+        "readonly",
+        "rect",
+        "src",
+        "value"
+      ],
+      "methods": [
+        "apply",
+        "checkValidity",
+        "focus",
+        "reportValidity",
+        "reset"
+      ],
+      "events": [
+        {
+          "name": "aet-error",
+          "description": "detail { message } on CORS/export failure."
+        },
+        {
+          "name": "aet-crop",
+          "description": "detail { dataUrl, rect, pixelRect }."
+        },
+        {
+          "name": "aet-change"
+        },
+        {
+          "name": "input"
+        },
+        {
+          "name": "change"
+        }
+      ],
+      "example": "<aet-image-cropper label=\"Profile photo\" name=\"photo\" src=\"/photo.jpg\" aspect=\"1\"></aet-image-cropper>",
+      "do": [
+        "Set aspect when the destination is fixed-ratio."
+      ],
+      "dont": [
+        "Don't crop cross-origin images without CORS — export will fail loudly."
       ]
     },
     {
@@ -3188,6 +3725,340 @@
       ]
     },
     {
+      "name": "Map",
+      "tag": "aet-map",
+      "category": "data",
+      "description": "Tokenized OpenStreetMap embed (no API key): lazy iframe with marker, accessible title, external link, invalid-coordinates fallback. It is an embed, not a map engine.",
+      "attributes": [
+        {
+          "name": "lat",
+          "type": "string"
+        },
+        {
+          "name": "lng",
+          "type": "string"
+        },
+        {
+          "name": "zoom",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "marker-label",
+          "type": "string"
+        },
+        {
+          "name": "open-label",
+          "type": "string"
+        },
+        {
+          "name": "empty-label",
+          "type": "string"
+        },
+        {
+          "name": "ratio",
+          "type": "string"
+        }
+      ],
+      "properties": [
+        "label",
+        "lat",
+        "lng",
+        "valid",
+        "zoom"
+      ],
+      "example": "<aet-map lat=\"-23.5505\" lng=\"-46.6333\" zoom=\"15\" label=\"Workshop location\" marker-label=\"Central Auto Shop\"></aet-map>",
+      "do": [
+        "Set label and marker-label describing the place."
+      ],
+      "dont": [
+        "Don't expect programmatic pan/zoom or custom layers — that needs a map engine."
+      ]
+    },
+    {
+      "name": "MarkdownEditor",
+      "tag": "aet-markdown-editor",
+      "category": "forms",
+      "description": "Markdown editor with split/tabs/edit/preview modes, accessible toolbar, built-in lightweight parser (documented subset) whose output always passes the rich-text sanitizer. Value is raw Markdown, form-associated.",
+      "attributes": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Helper text shown under the field, linked via aria-describedby."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error message; switches the field to the invalid state."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the control; blocks interaction and form submission."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": "Marks the field as required for native form validation."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Placeholder text (never a substitute for label)."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name (submitted via FormData) or group name."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Current value; reflected as a property on form controls."
+        },
+        {
+          "name": "readonly",
+          "type": "boolean"
+        },
+        {
+          "name": "mode",
+          "type": "enum",
+          "values": [
+            "split",
+            "tabs",
+            "edit",
+            "preview"
+          ]
+        },
+        {
+          "name": "rows",
+          "type": "number"
+        },
+        {
+          "name": "maxlength",
+          "type": "number"
+        },
+        {
+          "name": "show-counter",
+          "type": "string"
+        },
+        {
+          "name": "toolbar-label",
+          "type": "string"
+        },
+        {
+          "name": "bold-label",
+          "type": "string"
+        },
+        {
+          "name": "italic-label",
+          "type": "string"
+        },
+        {
+          "name": "heading-label",
+          "type": "string"
+        },
+        {
+          "name": "link-label",
+          "type": "string"
+        },
+        {
+          "name": "link-text-label",
+          "type": "string"
+        },
+        {
+          "name": "bullet-list-label",
+          "type": "string"
+        },
+        {
+          "name": "ordered-list-label",
+          "type": "string"
+        },
+        {
+          "name": "quote-label",
+          "type": "string"
+        },
+        {
+          "name": "code-label",
+          "type": "string"
+        },
+        {
+          "name": "divider-label",
+          "type": "string"
+        },
+        {
+          "name": "write-label",
+          "type": "string"
+        },
+        {
+          "name": "preview-label",
+          "type": "string"
+        },
+        {
+          "name": "preview-empty-label",
+          "type": "string"
+        },
+        {
+          "name": "required-label",
+          "type": "string"
+        }
+      ],
+      "variants": {
+        "mode": [
+          "split",
+          "tabs",
+          "edit",
+          "preview"
+        ]
+      },
+      "properties": [
+        "mode",
+        "readonly",
+        "value"
+      ],
+      "methods": [
+        "blur",
+        "checkValidity",
+        "focus",
+        "reportValidity"
+      ],
+      "events": [
+        {
+          "name": "aet-input",
+          "description": "detail { value }."
+        },
+        {
+          "name": "aet-change",
+          "description": "detail { value }."
+        },
+        {
+          "name": "input"
+        }
+      ],
+      "example": "<aet-markdown-editor label=\"Release notes\" name=\"notes\" mode=\"split\"></aet-markdown-editor>",
+      "do": [
+        "Stay within the documented subset (headings, emphasis, lists, links, code, quote)."
+      ],
+      "dont": [
+        "Don't expect tables/footnotes/raw HTML — raw HTML is escaped by design."
+      ]
+    },
+    {
+      "name": "Mentions",
+      "tag": "aet-mentions",
+      "category": "forms",
+      "description": "Textarea with @mentions: accessible listbox (aria-activedescendant), prefix-first filtering, Enter inserts @label, form-associated.",
+      "attributes": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Helper text shown under the field, linked via aria-describedby."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error message; switches the field to the invalid state."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the control; blocks interaction and form submission."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": "Marks the field as required for native form validation."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name (submitted via FormData) or group name."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Current value; reflected as a property on form controls."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Placeholder text (never a substitute for label)."
+        },
+        {
+          "name": "rows",
+          "type": "number"
+        },
+        {
+          "name": "maxlength",
+          "type": "number"
+        },
+        {
+          "name": "readonly",
+          "type": "boolean"
+        },
+        {
+          "name": "users",
+          "type": "string"
+        },
+        {
+          "name": "empty-label",
+          "type": "string"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        }
+      ],
+      "properties": [
+        "open",
+        "users",
+        "value"
+      ],
+      "methods": [
+        "blur",
+        "checkValidity",
+        "focus",
+        "reportValidity"
+      ],
+      "events": [
+        {
+          "name": "aet-input",
+          "description": "detail { value }."
+        },
+        {
+          "name": "aet-change"
+        },
+        {
+          "name": "aet-mention",
+          "description": "detail { user, value }."
+        },
+        {
+          "name": "input"
+        }
+      ],
+      "example": "<aet-mentions label=\"Comment\" name=\"comment\" users='[{\"id\":\"ana\",\"label\":\"Ana Souza\"}]'></aet-mentions>",
+      "do": [
+        "Pass users as [{id,label}]; store ids server-side by resolving labels."
+      ],
+      "dont": [
+        "Don't rely on label uniqueness for identity — keep the id mapping."
+      ]
+    },
+    {
       "name": "Menu",
       "tag": "aet-menu",
       "category": "navigation",
@@ -3372,6 +4243,174 @@
       ]
     },
     {
+      "name": "OrgChart",
+      "tag": "aet-org-chart",
+      "category": "data",
+      "description": "Org chart: nested-list semantics with CSS connectors, focusable nodes, collapse/expand by button and keyboard, no duplicated accessible copy.",
+      "attributes": [
+        {
+          "name": "data",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "locale",
+          "type": "string"
+        },
+        {
+          "name": "empty-label",
+          "type": "string"
+        },
+        {
+          "name": "invalid-label",
+          "type": "string"
+        },
+        {
+          "name": "expand-label",
+          "type": "string"
+        },
+        {
+          "name": "collapse-label",
+          "type": "string"
+        }
+      ],
+      "properties": [
+        "data",
+        "locale"
+      ],
+      "events": [
+        {
+          "name": "aet-select",
+          "description": "detail { node }."
+        },
+        {
+          "name": "aet-toggle",
+          "description": "detail { node, expanded }."
+        }
+      ],
+      "example": "<aet-org-chart label=\"Team\" data='{\"id\":\"ceo\",\"label\":\"Ana\",\"role\":\"CEO\",\"children\":[{\"id\":\"cto\",\"label\":\"Leo\",\"role\":\"CTO\"}]}'></aet-org-chart>",
+      "do": [
+        "Include role under each name."
+      ],
+      "dont": [
+        "Don't nest deeper than the org really is."
+      ]
+    },
+    {
+      "name": "OtpInput",
+      "tag": "aet-otp-input",
+      "category": "forms",
+      "description": "One-time-code input: per-digit boxes with auto-advance, paste distribution, one-time-code autofill, arrows/Home/End, form-associated, aet-complete on completion.",
+      "attributes": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Helper text shown under the field, linked via aria-describedby."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error message; switches the field to the invalid state."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the control; blocks interaction and form submission."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": "Marks the field as required for native form validation."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name (submitted via FormData) or group name."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Current value; reflected as a property on form controls."
+        },
+        {
+          "name": "length",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "type": "enum",
+          "values": [
+            "numeric",
+            "alphanumeric"
+          ]
+        },
+        {
+          "name": "readonly",
+          "type": "boolean"
+        },
+        {
+          "name": "digit-label",
+          "type": "string"
+        },
+        {
+          "name": "incomplete-label",
+          "type": "string"
+        }
+      ],
+      "variants": {
+        "type": [
+          "numeric",
+          "alphanumeric"
+        ]
+      },
+      "properties": [
+        "complete",
+        "length",
+        "readonly",
+        "type",
+        "value"
+      ],
+      "methods": [
+        "blur",
+        "checkValidity",
+        "focus",
+        "reportValidity"
+      ],
+      "events": [
+        {
+          "name": "aet-input",
+          "description": "detail { value, complete }."
+        },
+        {
+          "name": "aet-change",
+          "description": "detail { value, complete }."
+        },
+        {
+          "name": "aet-complete",
+          "description": "detail { value } when the code becomes complete."
+        },
+        {
+          "name": "input"
+        }
+      ],
+      "example": "<aet-otp-input label=\"Verification code\" name=\"code\" length=\"6\" required></aet-otp-input>",
+      "do": [
+        "Use length matching the code you send; keep autocomplete one-time-code."
+      ],
+      "dont": [
+        "Don't block paste — distribution is built in."
+      ]
+    },
+    {
       "name": "Pagination",
       "tag": "aet-pagination",
       "category": "navigation",
@@ -3407,6 +4446,197 @@
       ],
       "dont": [
         "Don't expect the component to navigate or fetch by itself."
+      ]
+    },
+    {
+      "name": "PasswordField",
+      "tag": "aet-password-field",
+      "category": "forms",
+      "description": "Password field with show/hide toggle (aria-pressed) and accessible strength meter (entropy-based score 0-4, role=meter), form-associated.",
+      "attributes": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Helper text shown under the field, linked via aria-describedby."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error message; switches the field to the invalid state."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the control; blocks interaction and form submission."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": "Marks the field as required for native form validation."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name (submitted via FormData) or group name."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Current value; reflected as a property on form controls."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Placeholder text (never a substitute for label)."
+        },
+        {
+          "name": "autocomplete",
+          "type": "enum",
+          "values": [
+            "new-password",
+            "current-password"
+          ]
+        },
+        {
+          "name": "minlength",
+          "type": "number"
+        },
+        {
+          "name": "maxlength",
+          "type": "number"
+        },
+        {
+          "name": "readonly",
+          "type": "boolean"
+        },
+        {
+          "name": "visible",
+          "type": "string"
+        },
+        {
+          "name": "no-strength",
+          "type": "string"
+        },
+        {
+          "name": "show-label",
+          "type": "string"
+        },
+        {
+          "name": "hide-label",
+          "type": "string"
+        },
+        {
+          "name": "strength-label",
+          "type": "string"
+        },
+        {
+          "name": "strength-labels",
+          "type": "string"
+        }
+      ],
+      "variants": {
+        "autocomplete": [
+          "new-password",
+          "current-password"
+        ]
+      },
+      "properties": [
+        "autocomplete",
+        "score",
+        "value",
+        "visible"
+      ],
+      "methods": [
+        "blur",
+        "checkValidity",
+        "focus",
+        "reportValidity"
+      ],
+      "events": [
+        {
+          "name": "aet-toggle",
+          "description": "detail { visible }."
+        },
+        {
+          "name": "aet-input",
+          "description": "detail { value, score }."
+        },
+        {
+          "name": "aet-change"
+        }
+      ],
+      "example": "<aet-password-field label=\"Password\" name=\"password\" autocomplete=\"new-password\" required></aet-password-field>",
+      "do": [
+        "Use autocomplete new-password on sign-up, current-password on sign-in."
+      ],
+      "dont": [
+        "Don't hide the strength meter on sign-up (no-strength is for sign-in)."
+      ]
+    },
+    {
+      "name": "PdfViewer",
+      "tag": "aet-pdf-viewer",
+      "category": "data",
+      "description": "PDF viewer using the browser native renderer (<object>) with tokenized toolbar, open/download actions and accessible fallback. No page/zoom API — rendering belongs to the browser.",
+      "attributes": [
+        {
+          "name": "src",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "file-name",
+          "type": "string"
+        },
+        {
+          "name": "height",
+          "type": "string"
+        },
+        {
+          "name": "aspect",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "type": "string"
+        },
+        {
+          "name": "open-label",
+          "type": "string"
+        },
+        {
+          "name": "download-label",
+          "type": "string"
+        },
+        {
+          "name": "empty-label",
+          "type": "string"
+        },
+        {
+          "name": "fallback-label",
+          "type": "string"
+        }
+      ],
+      "properties": [
+        "label",
+        "locale",
+        "src"
+      ],
+      "example": "<aet-pdf-viewer src=\"/manual.pdf\" label=\"Service manual\"></aet-pdf-viewer>",
+      "do": [
+        "Always keep the download path visible."
+      ],
+      "dont": [
+        "Don't expect page control or text search API."
       ]
     },
     {
@@ -5390,6 +6620,187 @@
       ]
     },
     {
+      "name": "Tour",
+      "tag": "aet-tour",
+      "category": "feedback",
+      "description": "Onboarding tour: spotlight overlay, positioned card (dialog), focus trap, Esc/arrows, progress, centered fallback when target is missing.",
+      "attributes": [
+        {
+          "name": "steps",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "next-label",
+          "type": "string"
+        },
+        {
+          "name": "back-label",
+          "type": "string"
+        },
+        {
+          "name": "done-label",
+          "type": "string"
+        },
+        {
+          "name": "skip-label",
+          "type": "string"
+        },
+        {
+          "name": "progress-label",
+          "type": "string"
+        }
+      ],
+      "properties": [
+        "active",
+        "currentIndex",
+        "steps",
+        "total"
+      ],
+      "methods": [
+        "goTo",
+        "next",
+        "prev",
+        "start",
+        "stop"
+      ],
+      "events": [
+        {
+          "name": "aet-tour-change",
+          "description": "detail { index, step, total }."
+        },
+        {
+          "name": "aet-tour-end",
+          "description": "detail { index, total, completed, reason }."
+        }
+      ],
+      "example": "<aet-tour id=\"tour\" steps='[{\"target\":\"#orders\",\"title\":\"Orders\",\"body\":\"Start here.\"}]'></aet-tour>",
+      "do": [
+        "Keep tours short (3-5 steps); always allow skip."
+      ],
+      "dont": [
+        "Don't tour on every visit — remember completion."
+      ]
+    },
+    {
+      "name": "TransferList",
+      "tag": "aet-transfer-list",
+      "category": "forms",
+      "description": "Dual-list transfer: two multiselectable listboxes, move checked/all both ways, optional per-panel search, counters, keyboard + typeahead, form-associated (value = right side).",
+      "attributes": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Helper text shown under the field, linked via aria-describedby."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error message; switches the field to the invalid state."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the control; blocks interaction and form submission."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": "Marks the field as required for native form validation."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name (submitted via FormData) or group name."
+        },
+        {
+          "name": "items",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Current value; reflected as a property on form controls."
+        },
+        {
+          "name": "searchable",
+          "type": "string"
+        },
+        {
+          "name": "source-label",
+          "type": "string"
+        },
+        {
+          "name": "target-label",
+          "type": "string"
+        },
+        {
+          "name": "move-label",
+          "type": "string"
+        },
+        {
+          "name": "move-all-label",
+          "type": "string"
+        },
+        {
+          "name": "move-back-label",
+          "type": "string"
+        },
+        {
+          "name": "move-all-back-label",
+          "type": "string"
+        },
+        {
+          "name": "search-label",
+          "type": "string"
+        },
+        {
+          "name": "empty-label",
+          "type": "string"
+        },
+        {
+          "name": "selected-count-label",
+          "type": "string"
+        }
+      ],
+      "properties": [
+        "items",
+        "searchable",
+        "value"
+      ],
+      "methods": [
+        "focus"
+      ],
+      "events": [
+        {
+          "name": "aet-change",
+          "description": "detail { value } — selected values in items order."
+        },
+        {
+          "name": "input"
+        },
+        {
+          "name": "change"
+        }
+      ],
+      "example": "<aet-transfer-list label=\"Permissions\" name=\"perms\" items='[{\"value\":\"read\",\"label\":\"Read\"},{\"value\":\"write\",\"label\":\"Write\"}]'></aet-transfer-list>",
+      "do": [
+        "Label both panels (source-label/target-label)."
+      ],
+      "dont": [
+        "Don't use for huge sets without searchable."
+      ]
+    },
+    {
       "name": "Tree",
       "tag": "aet-tree",
       "category": "data",
@@ -5447,6 +6858,125 @@
       "dont": [
         "Don't use a tree for a flat list — use aet-list.",
         "Don't bury the primary navigation several levels deep in a tree."
+      ]
+    },
+    {
+      "name": "VideoPlayer",
+      "tag": "aet-video-player",
+      "category": "data",
+      "description": "Accessible video player over native <video>: custom glass controls (play, seek with aria-valuetext, volume, speed, captions track, fullscreen), keyboard shortcuts, no library.",
+      "attributes": [
+        {
+          "name": "src",
+          "type": "string"
+        },
+        {
+          "name": "poster",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label / accessible name."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the control; blocks interaction and form submission."
+        },
+        {
+          "name": "captions-src",
+          "type": "string"
+        },
+        {
+          "name": "captions-lang",
+          "type": "string"
+        },
+        {
+          "name": "captions-label",
+          "type": "string"
+        },
+        {
+          "name": "captions",
+          "type": "string"
+        },
+        {
+          "name": "play-label",
+          "type": "string"
+        },
+        {
+          "name": "pause-label",
+          "type": "string"
+        },
+        {
+          "name": "seek-label",
+          "type": "string"
+        },
+        {
+          "name": "volume-label",
+          "type": "string"
+        },
+        {
+          "name": "mute-label",
+          "type": "string"
+        },
+        {
+          "name": "unmute-label",
+          "type": "string"
+        },
+        {
+          "name": "fullscreen-label",
+          "type": "string"
+        },
+        {
+          "name": "speed-label",
+          "type": "string"
+        },
+        {
+          "name": "captions-toggle-label",
+          "type": "string"
+        }
+      ],
+      "properties": [
+        "currentTime",
+        "duration",
+        "label",
+        "muted",
+        "paused",
+        "playbackRate",
+        "poster",
+        "src",
+        "volume"
+      ],
+      "methods": [
+        "pause",
+        "play",
+        "toggle"
+      ],
+      "events": [
+        {
+          "name": "aet-play",
+          "description": "Playback started."
+        },
+        {
+          "name": "aet-pause",
+          "description": "Paused."
+        },
+        {
+          "name": "aet-ended",
+          "description": "Finished."
+        },
+        {
+          "name": "aet-timeupdate",
+          "description": "Throttled progress detail."
+        }
+      ],
+      "example": "<aet-video-player src=\"/demo.mp4\" poster=\"/demo.jpg\" label=\"Product demo\"></aet-video-player>",
+      "do": [
+        "Provide captions-src for spoken content."
+      ],
+      "dont": [
+        "Don't autoplay with sound."
       ]
     }
   ]

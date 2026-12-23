@@ -88,7 +88,7 @@ consumidor ou neste repo). A versão completa e em inglês vive em
 todas geradas da mesma fonte (`scripts/build-manifest.mjs`); se divergirem,
 o manifesto manda e o gerador é corrigido.
 
-1. **Não invente API.** Só existem os 68 componentes `aet-*` (+ itens filhos como `aet-tab`, `aet-heading`, `aet-kanban-column/card`) do
+1. **Não invente API.** Só existem os 83 componentes `aet-*` (+ itens filhos como `aet-tab`, `aet-heading`, `aet-kanban-column/card`) do
    `src/manifest.json`, com os atributos/variantes/eventos listados lá. Se não
    está no manifesto, não existe: escolha o componente real mais próximo.
    Antes de gerar UI, consulte o MCP (`get_usage_rules`, `list_components`,
