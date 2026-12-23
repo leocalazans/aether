@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en" data-aether-language="glass" data-aether-theme="dark" data-aether-density="comfortable">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AETHER — One core. Four design languages.</title>
+  <meta name="description" content="AETHER is a design system with one Core and four design languages — Glass, Fun, MDL and Minimal. 23 framework-agnostic Web Components, DTCG tokens, WCAG 2.2 AA, zero runtime dependencies." />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AETHER — One core. Four design languages." />
+  <meta property="og:description" content="The same aet-* components in Glass, Fun, MDL or Minimal. Pick the philosophy; keep the code." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='6' fill='%236ee7b7'/%3E%3Crect x='17' y='2' width='13' height='13' fill='%23c4b5fd'/%3E%3Crect x='2' y='17' width='13' height='13' rx='4' fill='%23a8c7fa'/%3E%3Crect x='17' y='17' width='13' height='13' rx='1' fill='%23fafafa'/%3E%3C/svg%3E" />
+  <!--
+    AETHER landing — static, no framework, no webfonts, no images.
+    It consumes the design system itself: tokens + components.css + aet-*.
+    scripts/build-site.mjs copies tokens/ and src/ into dist/assets/aether/,
+    so these relative paths resolve in the built site (dist/).
+  -->
+  <link rel="stylesheet" href="assets/aether/tokens/aether.css" />
+  <link rel="stylesheet" href="assets/aether/src/components.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="assets/aether/src/index.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="AETHER — home" data-i18n-aria="brandAria">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="13" height="13" rx="6" class="mark-glass"></rect>
+          <rect x="17" y="2" width="13" height="13" class="mark-fun"></rect>
+          <rect x="2" y="17" width="13" height="13" rx="4" class="mark-mdl"></rect>
+          <rect x="17" y="17" width="13" height="13" rx="1" class="mark-minimal"></rect>
+        </svg>
+        <span class="brand-word">AETHER</span>
+        <span class="brand-sub" data-i18n="brandSub">design system</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary" data-i18n-aria="navAria">
+        <a href="#languages" data-i18n="navLanguages">Languages</a>
+        <a href="#install" data-i18n="navInstall">Install</a>
+        <a href="#components" data-i18n="navComponents">Components</a>
+        <a href="#agents" data-i18n="navAgents">For AI agents</a>
+        <a href="storybook/">Storybook</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="locale-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" data-locale="en" aria-pressed="true">EN</button>
+          <button type="button" data-locale="pt-BR" aria-pressed="false">PT</button>
+        </div>
+        <a class="header-github" href="https://github.com/leocalazans/aether">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================= HERO ============================= -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="hero-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span data-i18n="heroKicker">23 Web Components · DTCG tokens · WCAG 2.2 AA · zero runtime dependencies</span>
+        </p>
+        <h1 class="hero-title">
+          <span data-i18n="heroTitleA">One core.</span>
+          <span class="hero-title-accent" data-i18n="heroTitleB">Four ways to look like yourself.</span>
+        </h1>
+        <p class="hero-lede" data-i18n="heroLede">
+          AETHER is not four libraries and not four themes. It is four visual
+          philosophies on a single Core — same component contracts, same
+          accessibility, same semantics. The screen below is one piece of HTML.
+          Change the language and watch it become a different product without
+          changing a line of markup.
+        </p>
+
+        <div class="hero-cta">
+          <div class="install-pill">
+            <code><span class="prompt" aria-hidden="true">$</span> npm install aether-ds</code>
+            <button type="button" class="copy-btn" data-copy-text="npm install aether-ds" data-i18n-aria="copyInstallAria" aria-label="Copy install command">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg>
+              <span data-i18n="copy">Copy</span>
+            </button>
+          </div>
+          <a class="btn btn-primary" href="storybook/" data-i18n="ctaStorybook">Explore the Storybook</a>
+          <a class="btn btn-ghost" href="#install" data-i18n="ctaStart">Start in 2 minutes</a>
+        </div>
+
+        <!-- Language switcher: the typography IS the control -->
+        <div class="lang-switch" role="group" aria-label="Design language" data-i18n-aria="langSwitchAria">
+          <button type="button" class="lang-option is-glass" data-lang-option="glass" aria-pressed="true">
+            <span class="lang-name">Glass</span>
+            <span class="lang-wins" data-i18n="winsGlass">wins by impact</span>
+          </button>
+          <button type="button" class="lang-option is-fun" data-lang-option="fun" aria-pressed="false">
+            <span class="lang-name">Fun</span>
+            <span class="lang-wins" data-i18n="winsFun">wins by emotion</span>
+          </button>
+          <button type="button" class="lang-option is-mdl" data-lang-option="mdl" aria-pressed="false">
+            <span class="lang-name">MDL</span>
+            <span class="lang-wins" data-i18n="winsMdl">wins by habit</span>
+          </button>
+          <button type="button" class="lang-option is-minimal" data-lang-option="minimal" aria-pressed="false">
+            <span class="lang-name">Minimal</span>
+            <span class="lang-wins" data-i18n="winsMinimal">wins by maturity</span>
+          </button>
+        </div>
+
+        <div class="demo-toolbar">
+          <p class="demo-caption" id="demo-caption" aria-live="polite"></p>
+          <div class="demo-axes">
+            <div class="axis-group" id="fun-modes" hidden>
+              <span class="axis-label" data-i18n="axisMode">Fun mode</span>
+              <div class="segmented" role="group" aria-label="Fun mode" data-i18n-aria="axisMode">
+                <button type="button" data-mode-option="cartoon" aria-pressed="true">Cartoon</button>
+                <button type="button" data-mode-option="editorial" aria-pressed="false">Editorial</button>
+                <button type="button" data-mode-option="geometric" aria-pressed="false">Geometric</button>
+                <button type="button" data-mode-option="pop" aria-pressed="false">Pop</button>
+              </div>
+            </div>
+            <div class="axis-group">
+              <span class="axis-label" data-i18n="axisTheme">Theme</span>
+              <div class="segmented" role="group" aria-label="Theme" data-i18n-aria="axisTheme">
+                <button type="button" data-theme-option="dark" aria-pressed="true" data-i18n="themeDark">Dark</button>
+                <button type="button" data-theme-option="light" aria-pressed="false" data-i18n="themeLight">Light</button>
+              </div>
+            </div>
+            <div class="axis-group">
+              <span class="axis-label" data-i18n="axisDensity">Density</span>
+              <div class="segmented" role="group" aria-label="Density" data-i18n-aria="axisDensity">
+                <button type="button" data-density-option="comfortable" aria-pressed="true" data-i18n="densityComfortable">Comfortable</button>
+                <button type="button" data-density-option="compact" aria-pressed="false" data-i18n="densityCompact">Compact</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Live demo: ONE screen, real aet-* components ===== -->
+        <div class="demo-stage" data-stage="glass">
+          <div class="demo-window" id="demo"
+               data-aether-language="glass" data-aether-theme="dark" data-aether-density="comfortable">
+            <div class="demo-chrome" aria-hidden="true">
+              <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+              <span class="chrome-url">your-product.app/dashboard</span>
+            </div>
+            <div class="demo-app">
+              <aside class="demo-side">
+                <p class="demo-shop">
+                  <aet-avatar initials="CA" aria-hidden="true"></aet-avatar>
+                  <span>
+                    <strong data-i18n="demoShop">Central Auto Shop</strong>
+                    <small data-i18n="demoPlan">Pro plan</small>
+                  </span>
+                </p>
+                <aet-nav label="Dashboard" data-i18n-attr="label:demoNavLabel">
+                  <a href="#demo" aria-current="page" data-i18n="demoNavOrders">Work orders</a>
+                  <a href="#demo" data-i18n="demoNavCustomers">Customers</a>
+                  <a href="#demo" data-i18n="demoNavInventory">Inventory</a>
+                  <a href="#demo" data-i18n="demoNavReports">Reports</a>
+                </aet-nav>
+                <div class="demo-side-foot">
+                  <aet-progress value="1840" max="5000" label="AI tokens" data-i18n-attr="label:demoTokens"></aet-progress>
+                  <p class="demo-muted"><span data-i18n="demoTokensValue">1,840 of 5,000 AI tokens</span></p>
+                  <aet-switch label="Notify via WhatsApp" checked data-i18n-attr="label:demoNotify"></aet-switch>
+                </div>
+              </aside>
+
+              <div class="demo-main">
+                <div class="demo-head">
+                  <div>
+                    <h2 class="demo-greeting" data-i18n="demoGreeting">Good morning, Leo</h2>
+                    <p class="demo-muted" data-i18n="demoDateLine">Wednesday — 18 open work orders, 4 waiting for parts.</p>
+                  </div>
+                  <div class="demo-head-actions">
+                    <aet-badge variant="success" dot data-i18n="demoOnline">Online</aet-badge>
+                    <aet-button variant="primary" data-i18n="demoNewJob">New job</aet-button>
+                  </div>
+                </div>
+
+                <aet-alert variant="warning" data-i18n="demoAlert">Front brake pad stock is below the minimum: 3 sets remaining.</aet-alert>
+
+                <div class="demo-kpis">
+                  <aet-card>
+                    <p class="kpi-label" data-i18n="demoKpiOpen">Open work orders</p>
+                    <p class="kpi-value">18</p>
+                    <p class="demo-muted" data-i18n="demoKpiOpenSub">4 waiting for parts</p>
+                  </aet-card>
+                  <aet-card>
+                    <p class="kpi-label" data-i18n="demoKpiRevenue">Revenue this month</p>
+                    <p class="kpi-value" data-i18n="demoKpiRevenueValue">R$ 42,380</p>
+                    <p class="demo-muted" data-i18n="demoKpiRevenueSub">+12% vs. last month</p>
+                  </aet-card>
+                  <aet-card>
+                    <p class="kpi-label" data-i18n="demoKpiTicket">Average ticket</p>
+                    <p class="kpi-value" data-i18n="demoKpiTicketValue">R$ 612</p>
+                    <p class="demo-muted" data-i18n="demoKpiTicketSub">69 jobs completed</p>
+                  </aet-card>
+                </div>
+
+                <aet-table label="Work orders" data-i18n-attr="label:demoTableLabel">
+                  <table>
+                    <caption data-i18n="demoTableCaption">Today's work orders</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" data-i18n="demoColJob">Job</th>
+                        <th scope="col" data-i18n="demoColVehicle">Vehicle</th>
+                        <th scope="col" data-i18n="demoColCustomer">Customer</th>
+                        <th scope="col" data-i18n="demoColStatus">Status</th>
+                        <th scope="col" data-i18n="demoColAmount">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>#1042</td><td>Onix 1.0</td><td>Maria Silva</td>
+                        <td><aet-badge variant="info" data-i18n="demoStatusProgress">In progress</aet-badge></td>
+                        <td data-i18n="demoAmount1">R$ 640.00</td>
+                      </tr>
+                      <tr>
+                        <td>#1041</td><td>Hilux SRX</td><td>João Prado</td>
+                        <td><aet-badge variant="warning" data-i18n="demoStatusWaiting">Waiting for part</aet-badge></td>
+                        <td data-i18n="demoAmount2">R$ 1,280.00</td>
+                      </tr>
+                      <tr>
+                        <td>#1040</td><td>HB20</td><td>Ana Costa</td>
+                        <td><aet-badge variant="success" data-i18n="demoStatusDone">Completed</aet-badge></td>
+                        <td data-i18n="demoAmount3">R$ 390.00</td>
+                      </tr>
+                      <tr>
+                        <td>#1039</td><td>Corolla Cross</td><td>Pedro Lima</td>
+                        <td><aet-badge variant="danger" data-i18n="demoStatusOverdue">Overdue</aet-badge></td>
+                        <td data-i18n="demoAmount4">R$ 2,150.00</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </aet-table>
+
+                <form class="demo-form" id="demo-form">
+                  <aet-input label="Customer" name="customer" value="Maria Silva" data-i18n-attr="label:demoColCustomer"></aet-input>
+                  <aet-select label="Service" name="service" value="brakes" data-i18n-attr="label:demoService">
+                    <option value="scheduled" data-i18n="demoServiceScheduled">Scheduled service</option>
+                    <option value="brakes" selected data-i18n="demoServiceBrakes">Brakes</option>
+                    <option value="suspension" data-i18n="demoServiceSuspension">Suspension</option>
+                  </aet-select>
+                  <div class="demo-form-actions">
+                    <aet-button variant="ghost" type="button" data-i18n="demoCancel">Cancel</aet-button>
+                    <aet-button variant="primary" type="submit" data-i18n="demoSchedule">Schedule</aet-button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-code">
+          <p class="demo-code-note" data-i18n="demoCodeNote">That whole screen changed because of one attribute. This is the code that did it:</p>
+          <div class="code-block">
+            <pre><code id="demo-code-text">&lt;section data-aether-language="glass" data-aether-theme="dark"&gt;
+  &lt;aet-button variant="primary"&gt;New job&lt;/aet-button&gt;
+&lt;/section&gt;</code></pre>
+            <button type="button" class="copy-btn copy-btn-code" data-copy-target="demo-code-text" data-i18n-aria="copyCodeAria" aria-label="Copy code">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg>
+              <span data-i18n="copy">Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ WHY ============================ -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <h2 class="section-title" id="why-title" data-i18n="whyTitle">Built so the result is never “almost”</h2>
+        <p class="section-lede" data-i18n="whyLede">
+          Most design systems give you components and wish you luck. AETHER gives
+          you a contract: if you use the tokens and the elements as documented,
+          the interface comes out beautiful, consistent, standardized and easy —
+          by hand or generated by AI.
+        </p>
+
+        <ol class="contract-list">
+          <li>
+            <span class="contract-no" aria-hidden="true">01</span>
+            <div>
+              <h3 data-i18n="why1Title">One contract, four identities</h3>
+              <p data-i18n="why1Body">The same &lt;aet-button&gt; changes shape, surface, feedback and identity with the language — never its API. Switching language is not switching theme, and it never means rewriting screens.</p>
+            </div>
+          </li>
+          <li>
+            <span class="contract-no" aria-hidden="true">02</span>
+            <div>
+              <h3 data-i18n="why2Title">Tokens with roles, not values</h3>
+              <p data-i18n="why2Body">DTCG design tokens in three levels — Global, Language, Semantic. Components only consume semantic roles like --aet-color-text-muted. No literal hex where a token exists, so rebranding is a token change, not a search-and-replace.</p>
+            </div>
+          </li>
+          <li>
+            <span class="contract-no" aria-hidden="true">03</span>
+            <div>
+              <h3 data-i18n="why3Title">Accessibility is a requirement</h3>
+              <p data-i18n="why3Body">WCAG 2.2 AA contrast is proven by automated tests across every language × theme combination. State is never communicated by color alone, focus is always visible, and prefers-reduced-motion zeroes durations.</p>
+            </div>
+          </li>
+          <li>
+            <span class="contract-no" aria-hidden="true">04</span>
+            <div>
+              <h3 data-i18n="why4Title">Framework-agnostic, zero dependencies</h3>
+              <p data-i18n="why4Body">Plain CSS custom properties and vanilla Web Components. Use them in plain HTML, React, Vue, Svelte or anything that renders custom elements. No build step required, nothing to install at runtime.</p>
+            </div>
+          </li>
+          <li>
+            <span class="contract-no" aria-hidden="true">05</span>
+            <div>
+              <h3 data-i18n="why5Title">Orthogonal axes</h3>
+              <p data-i18n="why5Body">Language, theme (dark/light) and density (comfortable/compact) combine freely — on &lt;html&gt; or on any subtree. That is how this page renders four languages at once, and how your app can too.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========================= LANGUAGES ========================= -->
+    <section class="section" id="languages" aria-labelledby="languages-title">
+      <div class="wrap">
+        <h2 class="section-title" id="languages-title" data-i18n="langTitle">Pick a philosophy, not a palette</h2>
+        <p class="section-lede" data-i18n="langLede">
+          Each language is a set of documented refusals. What is forbidden in
+          Glass is the soul of Fun — and that is exactly why none of them feels
+          like a theme with a new name. Every panel below is live: real
+          components, real tokens.
+        </p>
+      </div>
+
+      <div class="wrap lang-panels">
+        <!-- GLASS -->
+        <article class="lang-panel panel-glass" data-aether-language="glass" data-aether-theme="dark">
+          <div class="panel-copy">
+            <h3 class="panel-name">Glass</h3>
+            <p class="panel-tagline" data-i18n="glassTagline">Liquid Glass. Timeless elegance.</p>
+            <p data-i18n="glassBody">Translucent, layered surfaces with real depth that adapt to what is behind them. Premium and restrained: the content comes first, the glass frames it. One effect only, contained — no gradients, no glow, no colored shadows competing with your product.</p>
+            <p class="panel-use"><strong data-i18n="useWhen">Use it when</strong> <span data-i18n="glassUse">your product sells on perceived quality: premium SaaS, impact dashboards, the first impression.</span></p>
+            <p class="panel-refusal"><strong data-i18n="refuses">It refuses</strong> <span data-i18n="glassRefusal">transparency for its own sake, and glass over glass until contrast dies.</span></p>
+            <code class="panel-attr">data-aether-language="glass"</code>
+          </div>
+          <div class="panel-specimen" aria-hidden="true">
+            <aet-card elevated>
+              <p class="specimen-title" data-i18n="specimenTitle">Work order #1042</p>
+              <p class="specimen-muted" data-i18n="glassSpecimen">Brake service approved by the customer.</p>
+              <div class="specimen-row">
+                <aet-badge variant="success" data-i18n="demoStatusDone">Completed</aet-badge>
+                <aet-button variant="primary" size="sm" data-i18n="specimenApprove">Approve</aet-button>
+                <aet-button variant="ghost" size="sm" data-i18n="demoCancel">Cancel</aet-button>
+              </div>
+            </aet-card>
+          </div>
+        </article>
+
+        <!-- FUN -->
+        <article class="lang-panel panel-fun" data-aether-language="fun" data-aether-mode="cartoon" data-aether-theme="dark">
+          <div class="panel-copy">
+            <h3 class="panel-name">Fun</h3>
+            <p class="panel-tagline" data-i18n="funTagline">Creativity. Identity. Expression.</p>
+            <p data-i18n="funBody">Color as protagonist, square blocky geometry, expressive type. Personality before neutrality — the product has a face, a voice and a memory. Expressive, never childish: in critical flows (money, security, errors) the tone stays direct in every mode.</p>
+            <p class="panel-use"><strong data-i18n="useWhen">Use it when</strong> <span data-i18n="funUse">brand and memory matter: education, consumer, community, onboarding where emotion converts.</span></p>
+            <p class="panel-refusal"><strong data-i18n="refuses">It refuses</strong> <span data-i18n="funRefusal">rounded friendliness as a default and corporate neutrality. Friendly here comes from color and motion, not from pill corners.</span></p>
+            <p class="fun-modes">
+              <span data-i18n="funModesLabel">Four expressive modes:</span>
+              <strong>Cartoon</strong> · <strong>Editorial</strong> · <strong>Geometric</strong> · <strong>Pop</strong>
+            </p>
+            <code class="panel-attr">data-aether-language="fun" data-aether-mode="pop"</code>
+          </div>
+          <div class="panel-specimen" aria-hidden="true">
+            <aet-card elevated>
+              <p class="specimen-title" data-i18n="specimenTitle">Work order #1042</p>
+              <p class="specimen-muted" data-i18n="glassSpecimen">Brake service approved by the customer.</p>
+              <div class="specimen-row">
+                <aet-badge variant="success" data-i18n="demoStatusDone">Completed</aet-badge>
+                <aet-button variant="primary" size="sm" data-i18n="specimenApprove">Approve</aet-button>
+                <aet-button variant="ghost" size="sm" data-i18n="demoCancel">Cancel</aet-button>
+              </div>
+            </aet-card>
+          </div>
+        </article>
+
+        <!-- MDL -->
+        <article class="lang-panel panel-mdl" data-aether-language="mdl" data-aether-theme="dark">
+          <div class="panel-copy">
+            <h3 class="panel-name">MDL</h3>
+            <p class="panel-tagline" data-i18n="mdlTagline">Familiarity. Productivity. Always evolving.</p>
+            <p data-i18n="mdlBody">Inspired by current Material guidelines, never copied. Tonal layered surfaces, adaptive components and dynamic color translated into AETHER's own contracts and tokens — so users already know how to use it, because it behaves like what they know.</p>
+            <p class="panel-use"><strong data-i18n="useWhen">Use it when</strong> <span data-i18n="mdlUse">near-zero training beats a strong visual signature: daily work tools, Android audiences, productivity.</span></p>
+            <p class="panel-refusal"><strong data-i18n="refuses">It refuses</strong> <span data-i18n="mdlRefusal">copying Material's implementation, freezing on an old guideline version, or becoming “just another Material”.</span></p>
+            <code class="panel-attr">data-aether-language="mdl"</code>
+          </div>
+          <div class="panel-specimen" aria-hidden="true">
+            <aet-card elevated>
+              <p class="specimen-title" data-i18n="specimenTitle">Work order #1042</p>
+              <p class="specimen-muted" data-i18n="glassSpecimen">Brake service approved by the customer.</p>
+              <div class="specimen-row">
+                <aet-badge variant="success" data-i18n="demoStatusDone">Completed</aet-badge>
+                <aet-button variant="primary" size="sm" data-i18n="specimenApprove">Approve</aet-button>
+                <aet-button variant="ghost" size="sm" data-i18n="demoCancel">Cancel</aet-button>
+              </div>
+            </aet-card>
+          </div>
+        </article>
+
+        <!-- MINIMAL -->
+        <article class="lang-panel panel-minimal" data-aether-language="minimal" data-aether-theme="dark">
+          <div class="panel-copy">
+            <h3 class="panel-name">Minimal</h3>
+            <p class="panel-tagline" data-i18n="minimalTagline">Essence. Precision. Timelessness.</p>
+            <p data-i18n="minimalBody">Black, white and grays. Negative space as material, typography as protagonist, rigorous geometry, silent motion. Semantic color appears only when it means something — and when it appears, it means it.</p>
+            <p class="panel-use"><strong data-i18n="useWhen">Use it when</strong> <span data-i18n="minimalUse">trust and longevity matter: corporate, editorial, serious work tools that cannot look dated next season.</span></p>
+            <p class="panel-refusal"><strong data-i18n="refuses">It refuses</strong> <span data-i18n="minimalRefusal">decorative color and the emptiness that removes information. Minimal is clear hierarchy with few elements — not missing content.</span></p>
+            <code class="panel-attr">data-aether-language="minimal"</code>
+          </div>
+          <div class="panel-specimen" aria-hidden="true">
+            <aet-card elevated>
+              <p class="specimen-title" data-i18n="specimenTitle">Work order #1042</p>
+              <p class="specimen-muted" data-i18n="glassSpecimen">Brake service approved by the customer.</p>
+              <div class="specimen-row">
+                <aet-badge variant="success" data-i18n="demoStatusDone">Completed</aet-badge>
+                <aet-button variant="primary" size="sm" data-i18n="specimenApprove">Approve</aet-button>
+                <aet-button variant="ghost" size="sm" data-i18n="demoCancel">Cancel</aet-button>
+              </div>
+            </aet-card>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================== INSTALL ========================== -->
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 class="section-title" id="install-title" data-i18n="installTitle">Install it. Pick a language. Ship.</h2>
+        <p class="section-lede" data-i18n="installLede">Two minutes from empty page to a screen that already looks like a product.</p>
+
+        <div class="install-grid">
+          <div class="install-step">
+            <h3><span class="step-no" aria-hidden="true">1</span> <span data-i18n="step1Title">Install the package</span></h3>
+            <div class="code-block">
+              <pre><code id="code-npm">npm install aether-ds</code></pre>
+              <button type="button" class="copy-btn copy-btn-code" data-copy-target="code-npm" data-i18n-aria="copyCodeAria" aria-label="Copy code"><span data-i18n="copy">Copy</span></button>
+            </div>
+            <p class="step-note" data-i18n="step1Note">Or skip the build entirely with the CDN — same files, no bundler:</p>
+            <div class="code-block">
+              <pre><code id="code-cdn">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aether-ds/tokens/aether.css" /&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aether-ds/src/components.css" /&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/npm/aether-ds/src/index.js"&gt;&lt;/script&gt;</code></pre>
+              <button type="button" class="copy-btn copy-btn-code" data-copy-target="code-cdn" data-i18n-aria="copyCodeAria" aria-label="Copy code"><span data-i18n="copy">Copy</span></button>
+            </div>
+          </div>
+
+          <div class="install-step">
+            <h3><span class="step-no" aria-hidden="true">2</span> <span data-i18n="step2Title">Import tokens, styles, elements</span></h3>
+            <div class="code-block">
+              <pre><code id="code-import">import 'aether-ds/css';            // tokens (--aet-*)
+import 'aether-ds/components.css'; // component styles
+import 'aether-ds';                // registers aet-* elements</code></pre>
+              <button type="button" class="copy-btn copy-btn-code" data-copy-target="code-import" data-i18n-aria="copyCodeAria" aria-label="Copy code"><span data-i18n="copy">Copy</span></button>
+            </div>
+            <p class="step-note" data-i18n="step2Note">Works the same in React, Vue, Svelte and plain HTML — custom elements are the platform.</p>
+          </div>
+
+          <div class="install-step">
+            <h3><span class="step-no" aria-hidden="true">3</span> <span data-i18n="step3Title">Choose the axes, write markup</span></h3>
+            <div class="code-block">
+              <pre><code id="code-usage">&lt;html data-aether-language="fun" data-aether-mode="pop"
+      data-aether-theme="light" data-aether-density="comfortable"&gt;
+  &lt;body&gt;
+    &lt;aet-alert variant="success"&gt;Estimate approved.&lt;/aet-alert&gt;
+    &lt;aet-button variant="primary"&gt;New work order&lt;/aet-button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+              <button type="button" class="copy-btn copy-btn-code" data-copy-target="code-usage" data-i18n-aria="copyCodeAria" aria-label="Copy code"><span data-i18n="copy">Copy</span></button>
+            </div>
+            <p class="step-note" data-i18n="step3Note">Change one attribute later and the whole product changes philosophy — markup untouched.</p>
+          </div>
+        </div>
+
+        <div class="axes-table-wrap">
+          <h3 class="axes-title" data-i18n="axesTitle">The four axes</h3>
+          <table class="axes-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="axesColAttr">Attribute</th>
+                <th scope="col" data-i18n="axesColValues">Values</th>
+                <th scope="col" data-i18n="axesColNotes">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>data-aether-language</code></td>
+                <td><code>glass</code> · <code>fun</code> · <code>mdl</code> · <code>minimal</code></td>
+                <td data-i18n="axesLanguageNote">the visual philosophy</td>
+              </tr>
+              <tr>
+                <td><code>data-aether-mode</code></td>
+                <td><code>cartoon</code> · <code>editorial</code> · <code>geometric</code> · <code>pop</code></td>
+                <td data-i18n="axesModeNote">expressive direction — only affects Fun</td>
+              </tr>
+              <tr>
+                <td><code>data-aether-theme</code></td>
+                <td><code>dark</code> · <code>light</code></td>
+                <td data-i18n="axesThemeNote">orthogonal axis, AA in both</td>
+              </tr>
+              <tr>
+                <td><code>data-aether-density</code></td>
+                <td><code>comfortable</code> · <code>compact</code></td>
+                <td data-i18n="axesDensityNote">orthogonal axis</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="step-note" data-i18n="axesNote">Attributes can live on &lt;html&gt; or on any subtree — mix languages on one page when the product asks for it, like this landing does.</p>
+        </div>
+
+        <div class="tokens-note">
+          <h3 data-i18n="tokensTitle">Your own CSS speaks the same language</h3>
+          <p data-i18n="tokensBody">Build custom surfaces from semantic roles and they inherit every language, theme and density for free. The golden rule: no literal hex where a token exists.</p>
+          <div class="code-block">
+            <pre><code id="code-tokens">.card {
+  background: var(--aet-color-surface);
+  border: 1px solid var(--aet-color-border);
+  border-radius: var(--aet-radius-lg);
+  padding: var(--aet-space-6);
+  color: var(--aet-color-text);
+}</code></pre>
+            <button type="button" class="copy-btn copy-btn-code" data-copy-target="code-tokens" data-i18n-aria="copyCodeAria" aria-label="Copy code"><span data-i18n="copy">Copy</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== COMPONENTS ======================== -->
+    <section class="section" id="components" aria-labelledby="components-title">
+      <div class="wrap">
+        <h2 class="section-title" id="components-title" data-i18n="compTitle">23 components. One contract.</h2>
+        <p class="section-lede" data-i18n="compLede">
+          Every component, variant and state is live in the Storybook — in
+          English and pt-BR, across all four languages, both themes and both
+          densities, with an accessibility panel on each story.
+        </p>
+
+        <div class="comp-groups">
+          <div class="comp-group">
+            <h3 data-i18n="compActions">Actions</h3>
+            <ul><li><code>aet-button</code></li></ul>
+            <p data-i18n="compActionsNote">primary / secondary / ghost / danger, sizes, loading, disabled</p>
+          </div>
+          <div class="comp-group">
+            <h3 data-i18n="compForms">Forms</h3>
+            <ul>
+              <li><code>aet-input</code></li><li><code>aet-textarea</code></li>
+              <li><code>aet-select</code></li><li><code>aet-checkbox</code></li>
+              <li><code>aet-switch</code></li><li><code>aet-radio</code></li>
+            </ul>
+            <p data-i18n="compFormsNote">form-associated, labels and errors built in</p>
+          </div>
+          <div class="comp-group">
+            <h3 data-i18n="compFeedback">Feedback</h3>
+            <ul>
+              <li><code>aet-alert</code></li><li><code>aet-badge</code></li>
+              <li><code>aet-toast</code></li><li><code>aet-progress</code></li>
+              <li><code>aet-skeleton</code></li><li><code>aet-empty-state</code></li>
+              <li><code>aet-tooltip</code></li>
+            </ul>
+            <p data-i18n="compFeedbackNote">state is icon + text + color, never color alone</p>
+          </div>
+          <div class="comp-group">
+            <h3 data-i18n="compNav">Navigation</h3>
+            <ul>
+              <li><code>aet-nav</code></li><li><code>aet-breadcrumb</code></li>
+              <li><code>aet-pagination</code></li><li><code>aet-tabs</code></li>
+            </ul>
+            <p data-i18n="compNavNote">real links and real semantics underneath</p>
+          </div>
+          <div class="comp-group">
+            <h3 data-i18n="compDataLayout">Data &amp; layout</h3>
+            <ul>
+              <li><code>aet-table</code></li><li><code>aet-avatar</code></li>
+              <li><code>aet-card</code></li><li><code>aet-dialog</code></li>
+              <li><code>aet-divider</code></li>
+            </ul>
+            <p data-i18n="compDataNote">semantic tables, native dialog behavior</p>
+          </div>
+        </div>
+
+        <p class="comp-cta">
+          <a class="btn btn-primary" href="storybook/" data-i18n="compCta">Open the Storybook</a>
+          <span data-i18n="compCtaNote">— including the experiment “Same screen, four languages”.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================= AI AGENTS ========================= -->
+    <section class="section section-agents" id="agents" aria-labelledby="agents-title">
+      <div class="wrap">
+        <h2 class="section-title" id="agents-title" data-i18n="agentsTitle">For AI agents</h2>
+        <p class="section-lede" data-i18n="agentsLede">
+          AETHER was designed so generated UI lands on the system instead of
+          next to it: semantic token roles, predictable APIs and a written
+          contract. Point your agent at the machine-readable docs and let it build.
+        </p>
+
+        <div class="agent-links">
+          <a class="agent-link" href="llms.txt">
+            <code>/llms.txt</code>
+            <span data-i18n="agentLlms">The compact map: what AETHER is, the axes, the components, the rules.</span>
+          </a>
+          <a class="agent-link" href="llms-full.txt">
+            <code>/llms-full.txt</code>
+            <span data-i18n="agentLlmsFull">The full reference in one file, ready to drop into context.</span>
+          </a>
+          <a class="agent-link" href="https://github.com/leocalazans/aether/tree/main/mcp">
+            <code>mcp/</code>
+            <span data-i18n="agentMcp">MCP server so agents can query tokens and components as tools.</span>
+          </a>
+          <a class="agent-link" href="https://github.com/leocalazans/aether/tree/main/skills/aether-ds">
+            <code>skills/aether-ds/</code>
+            <span data-i18n="agentSkill">A ready-made skill that teaches your agent the AETHER way.</span>
+          </a>
+          <a class="agent-link" href="https://github.com/leocalazans/aether/blob/main/AGENTS.md">
+            <code>AGENTS.md</code>
+            <span data-i18n="agentAgents">The contract: invariants, refusals per language, verification commands.</span>
+          </a>
+        </div>
+
+        <div class="agent-prompt">
+          <h3 data-i18n="agentPromptTitle">Hand this to your agent</h3>
+          <div class="code-block">
+            <pre><code id="code-agent-prompt" data-i18n="agentPrompt">Build this screen with the AETHER design system (npm: aether-ds).
+First read /llms.txt, then follow it exactly: one language
+(data-aether-language), semantic --aet-* tokens only, aet-* components,
+WCAG 2.2 AA contrast, state never by color alone.</code></pre>
+            <button type="button" class="copy-btn copy-btn-code" data-copy-target="code-agent-prompt" data-i18n-aria="copyCodeAria" aria-label="Copy code"><span data-i18n="copy">Copy</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FINAL ============================ -->
+    <section class="section final" aria-labelledby="final-title">
+      <div class="wrap">
+        <h2 class="final-title" id="final-title" data-i18n="finalTitle">Your next screen already has a philosophy. Pick it.</h2>
+        <div class="hero-cta final-cta">
+          <div class="install-pill">
+            <code><span class="prompt" aria-hidden="true">$</span> npm install aether-ds</code>
+            <button type="button" class="copy-btn" data-copy-text="npm install aether-ds" data-i18n-aria="copyInstallAria" aria-label="Copy install command">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg>
+              <span data-i18n="copy">Copy</span>
+            </button>
+          </div>
+          <a class="btn btn-primary" href="storybook/" data-i18n="ctaStorybook">Explore the Storybook</a>
+          <a class="btn btn-ghost" href="https://www.npmjs.com/package/aether-ds" data-i18n="ctaNpm">View on npm</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="13" height="13" rx="6" class="mark-glass"></rect>
+          <rect x="17" y="2" width="13" height="13" class="mark-fun"></rect>
+          <rect x="2" y="17" width="13" height="13" rx="4" class="mark-mdl"></rect>
+          <rect x="17" y="17" width="13" height="13" rx="1" class="mark-minimal"></rect>
+        </svg>
+        <span><strong>AETHER</strong> — <span data-i18n="footerTagline">one core, four design languages.</span></span>
+      </p>
+      <nav class="footer-nav" aria-label="Footer" data-i18n-aria="footerNavAria">
+        <a href="storybook/">Storybook</a>
+        <a href="https://github.com/leocalazans/aether">GitHub</a>
+        <a href="https://www.npmjs.com/package/aether-ds">npm</a>
+        <a href="llms.txt">llms.txt</a>
+      </nav>
+      <p class="footer-legal" data-i18n="footerLegal">MIT © 2026 Leonardo Calazans. This page is built with AETHER itself — no framework, no webfonts, no images.</p>
+    </div>
+  </footer>
+
+  <p class="sr-only" role="status" id="copy-status"></p>
+</body>
+</html>

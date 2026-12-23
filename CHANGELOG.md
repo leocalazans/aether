@@ -4,6 +4,26 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-23
+
+Landing page, intro impactante e camada completa para agentes de IA.
+
+### Added
+
+- **Landing page** na raiz do site (demo viva das 4 linguagens, i18n EN/pt-BR);
+  Storybook movido para `/storybook/` no mesmo domínio.
+- **Intro do Storybook** refeita: a página é a demo — trocar a linguagem
+  re-veste a tela inteira; contraste AA corrigido nos cards.
+- **MCP server** próprio em `mcp/` (stdio): list_components, get_component,
+  list_languages, get_tokens, get_usage_rules.
+- **Camada AI-ready**: `llms.txt`/`llms-full.txt`, manifesto de componentes
+  gerado (`src/manifest.json`, export `./manifest`), Agent Skill em
+  `skills/aether-ds/` e AGENTS.md reforçado.
+
+### Fixed
+
+- `aet-alert`: setter de `variant` (React 19 quebrava ao setar a propriedade).
+
 ## [1.1.0] - 2026-12-23
 
 Refino visual e profissionalização do Storybook: as linguagens ganham a forma

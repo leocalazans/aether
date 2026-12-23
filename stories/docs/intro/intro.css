@@ -1,0 +1,587 @@
+/*
+ * AETHER — Introduction (Storybook docs).
+ *
+ * A página inteira é a demo: o contêiner .aet-intro carrega
+ * data-aether-language/mode/theme e trocar a linguagem re-veste a página
+ * e a tela de demonstração com o MESMO markup. Só tokens semânticos
+ * --aet-* (nenhum hex literal): a cor de cada material vem da linguagem.
+ *
+ * Contraste: texto sempre --aet-color-text (≥13.3:1 sobre surface em
+ * qualquer linguagem × tema × modo) e secundário --aet-color-text-muted
+ * (≥6.65:1 sobre bg) — nunca opacity sobre texto. Os blobs coloridos
+ * atrás do vidro são color-mix a 40% com o bg: mesmo com a surface do
+ * Glass a 55% de opacidade por cima, o muted fica ≥4.9:1 (pior caso
+ * calculado). As regras abaixo também neutralizam a tipografia do
+ * Storybook Docs (.sbdocs p/h1…), que pintava o texto dos cards de
+ * cinza sobre fundo escuro — a origem da queixa de contraste.
+ */
+
+/* Alarga só a página da Introduction dentro do Docs. */
+.sbdocs-content:has(.aet-intro) {
+  max-width: 1180px;
+}
+
+.aet-intro {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: var(--aet-border-width) solid var(--aet-color-border);
+  border-radius: calc(var(--aet-radius-lg) * 1.5);
+  color: var(--aet-color-text);
+  font-family: var(--aet-font-sans);
+  font-size: var(--aet-size-md);
+  line-height: var(--aet-leading-normal);
+  background:
+    radial-gradient(56rem 30rem at 8% -6%,
+      color-mix(in srgb, var(--aet-color-accent) 18%, transparent), transparent 62%),
+    radial-gradient(48rem 28rem at 96% 2%,
+      color-mix(in srgb, var(--aet-color-info) 14%, transparent), transparent 60%),
+    var(--aet-color-bg);
+  transition: background-color var(--aet-duration-slow) var(--aet-ease-out),
+    color var(--aet-duration-slow) var(--aet-ease-out),
+    border-radius var(--aet-duration-slow) var(--aet-ease-out);
+}
+.aet-intro *,
+.aet-intro *::before,
+.aet-intro *::after { box-sizing: inherit; }
+
+/* Neutraliza a tipografia do Docs: cor e fonte vêm dos tokens. */
+.aet-intro h1, .aet-intro h2, .aet-intro h3, .aet-intro h4,
+.aet-intro p, .aet-intro li, .aet-intro span, .aet-intro div,
+.aet-intro a, .aet-intro code, .aet-intro strong {
+  color: inherit;
+  font-family: inherit;
+}
+.aet-intro h1, .aet-intro h2, .aet-intro h3, .aet-intro h4, .aet-intro p {
+  margin: 0;
+}
+.aet-intro ul { margin: 0; padding: 0; list-style: none; }
+.aet-intro a { text-decoration: none; }
+.aet-intro :focus-visible {
+  outline: 2px solid var(--aet-color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- topo / hero ---------- */
+.aet-intro-topbar {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: var(--aet-space-4); flex-wrap: wrap;
+  padding-bottom: var(--aet-space-6);
+  border-bottom: var(--aet-border-width) solid var(--aet-color-border);
+}
+.aet-intro-wordmark {
+  font-family: var(--aet-font-display);
+  font-size: var(--aet-size-lg); font-weight: 800; letter-spacing: 0.22em;
+}
+.aet-intro-wordmark span {
+  letter-spacing: 0; font-weight: var(--aet-weight-medium);
+  font-size: var(--aet-size-sm); color: var(--aet-color-text-muted);
+  margin-left: var(--aet-space-3);
+}
+.aet-intro-topbar nav { display: flex; gap: var(--aet-space-6); flex-wrap: wrap; }
+.aet-intro-topbar a,
+.aet-intro-link {
+  color: var(--aet-color-link);
+  font-weight: var(--aet-weight-semibold);
+  font-size: var(--aet-size-sm);
+}
+.aet-intro-topbar a:hover, .aet-intro-link:hover { text-decoration: underline; }
+
+.aet-intro-hero { padding: clamp(2rem, 6vw, 4rem) 0 var(--aet-space-8); }
+.aet-intro-hero h1 {
+  font-family: var(--aet-font-display);
+  font-size: clamp(2.75rem, 7.5vw, 5.25rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+}
+.aet-intro-hero h1 .aet-intro-h1-accent {
+  box-shadow: inset 0 -0.14em 0 var(--aet-color-accent);
+}
+.aet-intro-hero-row {
+  display: grid; grid-template-columns: minmax(0, 38rem) auto;
+  gap: var(--aet-space-8); align-items: end; justify-content: space-between;
+  margin-top: var(--aet-space-8);
+}
+.aet-intro-lede {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--aet-color-text);
+}
+.aet-intro-lede strong { font-weight: 800; }
+.aet-intro-meta {
+  display: flex; flex-wrap: wrap; gap: var(--aet-space-2) var(--aet-space-4);
+  margin-top: var(--aet-space-4);
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-text-muted);
+}
+.aet-intro-meta li::before {
+  content: ""; display: inline-block; width: 0.45rem; height: 0.45rem;
+  margin-right: var(--aet-space-2); border-radius: var(--aet-radius-pill);
+  background: var(--aet-color-accent); vertical-align: 0.08em;
+}
+
+/* comando de instalação */
+.aet-intro-install {
+  display: flex; align-items: center; gap: var(--aet-space-3);
+  padding: var(--aet-space-3) var(--aet-space-3) var(--aet-space-3) var(--aet-space-4);
+  background: var(--aet-color-surface);
+  background: color-mix(in srgb, var(--aet-color-surface)
+    calc(var(--aet-effect-surface-raised-opacity, 1) * 100%), transparent);
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+  border: var(--aet-border-width) solid var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-lg);
+  box-shadow: var(--aet-shadow-card);
+  white-space: nowrap;
+}
+.aet-intro-install code {
+  font-family: var(--aet-font-mono); font-size: var(--aet-size-md);
+  font-weight: var(--aet-weight-semibold); color: var(--aet-color-text);
+}
+.aet-intro-install code .aet-intro-prompt { color: var(--aet-color-accent); }
+.aet-intro-copy {
+  font: inherit; font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  min-height: var(--aet-control-height-sm);
+  padding: var(--aet-space-1) var(--aet-space-3);
+  color: var(--aet-color-on-accent); background: var(--aet-color-accent);
+  border: var(--aet-border-width) solid var(--aet-color-accent);
+  border-radius: var(--aet-radius-md); cursor: pointer;
+  transition: background-color var(--aet-duration-fast) var(--aet-ease-out);
+}
+.aet-intro-copy:hover { background: var(--aet-color-accent-hover); }
+
+/* ---------- controles da demo ---------- */
+.aet-intro-controls {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: var(--aet-space-4); flex-wrap: wrap;
+  margin-bottom: var(--aet-space-4);
+}
+.aet-intro-tabs {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--aet-space-3); flex: 1 1 36rem;
+}
+/* Cada aba é um espécime: carrega a própria linguagem e se veste dela. */
+.aet-intro-tab {
+  position: relative; text-align: left; cursor: pointer;
+  font: inherit; color: var(--aet-color-text);
+  padding: var(--aet-space-4);
+  background: var(--aet-color-surface);
+  background: color-mix(in srgb, var(--aet-color-surface)
+    calc(var(--aet-effect-surface-raised-opacity, 1) * 100%), transparent);
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+  border: var(--aet-border-width) solid var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-lg);
+  box-shadow: var(--aet-shadow-card);
+  transition: transform var(--aet-duration-normal) var(--aet-ease-spring),
+    border-color var(--aet-duration-fast) var(--aet-ease-out);
+}
+.aet-intro-tab:hover { transform: translateY(-2px); }
+.aet-intro-tab[aria-pressed="true"] {
+  border-color: var(--aet-color-accent);
+  box-shadow: 0 0 0 2px var(--aet-color-accent), var(--aet-shadow-card);
+}
+.aet-intro-tab-name {
+  display: block; font-family: var(--aet-font-display);
+  font-size: 1.45rem; font-weight: 800; line-height: 1.05;
+}
+.aet-intro-tab-desc {
+  display: block; margin-top: var(--aet-space-1);
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-medium);
+  line-height: 1.4; color: var(--aet-color-text);
+}
+.aet-intro-tab-check {
+  position: absolute; top: var(--aet-space-3); right: var(--aet-space-3);
+  display: none; align-items: center; justify-content: center;
+  width: 1.35rem; height: 1.35rem; border-radius: var(--aet-radius-pill);
+  background: var(--aet-color-accent); color: var(--aet-color-on-accent);
+  font-size: 0.8rem; font-weight: 800; line-height: 1;
+}
+.aet-intro-tab[aria-pressed="true"] .aet-intro-tab-check { display: inline-flex; }
+
+.aet-intro-theme {
+  display: inline-flex; padding: var(--aet-space-1); gap: var(--aet-space-1);
+  background: var(--aet-color-surface);
+  border: var(--aet-border-width) solid var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-pill);
+}
+.aet-intro-theme button {
+  font: inherit; font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  min-height: var(--aet-control-height-sm);
+  padding: var(--aet-space-1) var(--aet-space-4);
+  color: var(--aet-color-text); background: transparent;
+  border: 0; border-radius: var(--aet-radius-pill); cursor: pointer;
+}
+.aet-intro-theme button[aria-pressed="true"] {
+  background: var(--aet-color-accent); color: var(--aet-color-on-accent);
+}
+
+.aet-intro-modes {
+  display: flex; align-items: center; gap: var(--aet-space-2); flex-wrap: wrap;
+  margin-bottom: var(--aet-space-4);
+}
+.aet-intro-modes-label {
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-text-muted); margin-right: var(--aet-space-2);
+}
+/* Chip de modo também é espécime do próprio modo. */
+.aet-intro-mode-chip {
+  font: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; gap: var(--aet-space-2);
+  min-height: var(--aet-control-height-sm);
+  padding: var(--aet-space-1) var(--aet-space-3);
+  color: var(--aet-color-text); background: var(--aet-color-surface);
+  border: var(--aet-border-width) solid var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-md);
+  font-family: var(--aet-font-display);
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-bold);
+  transition: transform var(--aet-duration-fast) var(--aet-ease-spring);
+}
+.aet-intro-mode-chip:hover { transform: translateY(-1px); }
+.aet-intro-mode-chip .aet-intro-mode-dot {
+  width: 0.65rem; height: 0.65rem; flex: none;
+  background: var(--aet-color-accent);
+  border-radius: var(--aet-radius-sm);
+}
+.aet-intro-mode-chip[aria-pressed="true"] {
+  border-color: var(--aet-color-accent);
+  box-shadow: 0 0 0 2px var(--aet-color-accent);
+}
+
+/* ---------- palco da demo: wallpaper + painéis flutuantes ---------- */
+.aet-intro-stage {
+  position: relative; overflow: hidden;
+  border: var(--aet-border-width) solid var(--aet-color-border-strong);
+  border-radius: calc(var(--aet-radius-lg) * 1.5);
+  box-shadow: var(--aet-shadow-card);
+  background: var(--aet-color-bg);
+  transition: background-color var(--aet-duration-slow) var(--aet-ease-out),
+    border-radius var(--aet-duration-slow) var(--aet-ease-out);
+}
+/* Profundidade colorida atrás dos painéis — é o que o Glass refrata.
+   40% de mix com o bg é o teto provado de contraste (ver cabeçalho). */
+.aet-intro-blob { position: absolute; pointer-events: none; }
+.aet-intro-blob--accent {
+  width: 34rem; height: 34rem; border-radius: 50%;
+  top: -14rem; left: -8rem;
+  background: color-mix(in srgb, var(--aet-color-accent) 40%, var(--aet-color-bg));
+}
+.aet-intro-blob--info {
+  width: 28rem; height: 28rem; border-radius: 50%;
+  top: -10rem; right: -6rem;
+  background: color-mix(in srgb, var(--aet-color-info) 40%, var(--aet-color-bg));
+}
+.aet-intro-blob--warning {
+  width: 24rem; height: 24rem; border-radius: 50%;
+  bottom: -13rem; left: 34%;
+  background: color-mix(in srgb, var(--aet-color-warning) 40%, var(--aet-color-bg));
+}
+.aet-intro-blob--ring {
+  width: 17rem; height: 17rem; border-radius: 50%;
+  bottom: -6rem; right: 6%;
+  border: 2.5rem solid color-mix(in srgb, var(--aet-color-success) 40%, var(--aet-color-bg));
+}
+.aet-intro-screen {
+  position: relative; display: flex; flex-direction: column;
+  gap: var(--aet-space-4);
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+/* Painel flutuante: vidro líquido no Glass, sólido nas outras —
+   quem decide é o token de efeito, não um ramo por linguagem. */
+.aet-intro-panel {
+  position: relative;
+  padding: var(--aet-space-4) var(--aet-space-6);
+  background: var(--aet-color-surface);
+  background: color-mix(in srgb, var(--aet-color-surface)
+    calc(var(--aet-effect-surface-opacity, 1) * 100%), transparent);
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+  border: var(--aet-border-width) solid var(--aet-color-border);
+  border-radius: var(--aet-radius-lg);
+  box-shadow: var(--aet-shadow-card);
+}
+/* Borda especular: só o Glass ganha o fio de luz no topo. */
+[data-aether-language="glass"] .aet-intro-panel::before,
+[data-aether-language="glass"] .aet-intro-tab::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--aet-color-text) 14%, transparent),
+    transparent 42%);
+}
+.aet-intro-screen-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--aet-space-4); flex-wrap: wrap;
+}
+.aet-intro-screen-head h3 {
+  font-family: var(--aet-font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 800; line-height: 1.1;
+}
+.aet-intro-screen-head p {
+  margin-top: var(--aet-space-1);
+  font-weight: var(--aet-weight-medium); color: var(--aet-color-text);
+}
+.aet-intro-kpis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--aet-space-4);
+}
+.aet-intro-kpi-label {
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-text);
+}
+.aet-intro-kpi-value {
+  font-family: var(--aet-font-display);
+  font-size: 2.1rem; font-weight: 800; line-height: 1.1;
+  margin: var(--aet-space-1) 0 var(--aet-space-2);
+}
+.aet-intro-kpi-note {
+  margin-top: var(--aet-space-2);
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-medium);
+  color: var(--aet-color-text);
+}
+.aet-intro-form-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--aet-space-4); align-items: end;
+}
+.aet-intro-form-title {
+  font-family: var(--aet-font-display);
+  font-size: var(--aet-size-lg); font-weight: var(--aet-weight-bold);
+  margin-bottom: var(--aet-space-4);
+}
+.aet-intro-form-actions {
+  display: flex; align-items: center; gap: var(--aet-space-3); flex-wrap: wrap;
+  margin-top: var(--aet-space-4);
+}
+.aet-intro-caption {
+  display: flex; justify-content: space-between; gap: var(--aet-space-4);
+  flex-wrap: wrap; margin-top: var(--aet-space-3);
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-medium);
+  color: var(--aet-color-text-muted);
+}
+.aet-intro-caption code {
+  font-family: var(--aet-font-mono); color: var(--aet-color-text);
+  font-weight: var(--aet-weight-semibold);
+}
+
+/* ---------- seções ---------- */
+.aet-intro-section { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.aet-intro-section > h2 {
+  font-family: var(--aet-font-display);
+  font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 800;
+  line-height: 1.05; letter-spacing: -0.01em; max-width: 22ch;
+}
+.aet-intro-section-lede {
+  margin-top: var(--aet-space-3); max-width: 44rem;
+  font-size: 1.05rem; color: var(--aet-color-text);
+}
+
+/* Linhas de linguagem: cada uma veste a própria linguagem, layout próprio. */
+.aet-intro-lang {
+  position: relative; overflow: hidden;
+  margin-top: var(--aet-space-6);
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  color: var(--aet-color-text);
+  background: var(--aet-color-bg);
+  border: var(--aet-border-width) solid var(--aet-color-border);
+  border-radius: var(--aet-radius-lg);
+}
+.aet-intro-lang-grid {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
+}
+.aet-intro-lang h3 {
+  font-family: var(--aet-font-display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1;
+}
+.aet-intro-lang-intent {
+  margin-top: var(--aet-space-4); font-size: 1.08rem; max-width: 34rem;
+}
+.aet-intro-lang-facts { margin-top: var(--aet-space-4); display: grid; gap: var(--aet-space-2); }
+.aet-intro-lang-facts li { font-weight: var(--aet-weight-medium); }
+.aet-intro-lang-facts strong { font-weight: 800; }
+.aet-intro-lang-refusal {
+  margin-top: var(--aet-space-4); max-width: 34rem;
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-text-muted);
+}
+.aet-intro-lang-try { margin-top: var(--aet-space-6); }
+.aet-intro-specimen { display: flex; flex-direction: column; gap: var(--aet-space-4); }
+.aet-intro-specimen-row {
+  display: flex; align-items: center; gap: var(--aet-space-3); flex-wrap: wrap;
+}
+
+/* Glass: painel de vidro flutuando sobre cor. */
+.aet-intro-lang--glass .aet-intro-blob--accent { top: -12rem; left: auto; right: -6rem; }
+.aet-intro-lang--glass .aet-intro-blob--info { top: auto; bottom: -14rem; right: 22%; }
+.aet-intro-lang--glass .aet-intro-blob--warning { bottom: -12rem; left: -6rem; }
+
+/* Fun: bloco quadrado, sombra dura (token), sticker levemente girado. */
+.aet-intro-lang--fun {
+  background: var(--aet-color-surface);
+  border-color: var(--aet-color-border-strong);
+  box-shadow: var(--aet-shadow-card);
+}
+.aet-intro-sticker {
+  display: inline-block; transform: rotate(-2deg);
+  padding: var(--aet-space-1) var(--aet-space-3);
+  background: var(--aet-color-accent); color: var(--aet-color-on-accent);
+  border: var(--aet-border-width) solid var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-sm);
+  font-family: var(--aet-font-display); font-weight: 800;
+  font-size: var(--aet-size-sm);
+}
+
+/* MDL: tonal, cantos generosos, lista familiar. */
+.aet-intro-lang--mdl { background: var(--aet-color-surface); }
+.aet-intro-mdl-list {
+  background: var(--aet-color-surface-raised);
+  border-radius: var(--aet-radius-lg);
+  padding: var(--aet-space-2) var(--aet-space-4);
+}
+.aet-intro-mdl-list li {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--aet-space-4); padding: var(--aet-space-3) 0;
+  font-weight: var(--aet-weight-medium);
+}
+.aet-intro-mdl-list li + li { border-top: var(--aet-border-width) solid var(--aet-color-border); }
+
+/* Minimal: fio, mono, espaço — nada além. */
+.aet-intro-lang--minimal {
+  background: transparent; border: 0;
+  border-top: 2px solid var(--aet-color-text);
+  border-radius: 0; padding-left: 0; padding-right: 0;
+}
+.aet-intro-minimal-rows { font-family: var(--aet-font-mono); font-size: var(--aet-size-sm); }
+.aet-intro-minimal-rows li {
+  display: flex; justify-content: space-between; gap: var(--aet-space-4);
+  padding: var(--aet-space-3) 0;
+  border-bottom: var(--aet-border-width) solid var(--aet-color-border);
+  font-weight: var(--aet-weight-semibold);
+}
+
+/* ---------- eixos / instalação / IA ---------- */
+.aet-intro-axes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--aet-space-6); margin-top: var(--aet-space-6);
+}
+.aet-intro-axes h3 {
+  font-family: var(--aet-font-display); font-size: var(--aet-size-lg);
+  font-weight: var(--aet-weight-bold);
+  padding-top: var(--aet-space-3);
+  border-top: calc(var(--aet-border-width) * 3) solid var(--aet-color-accent);
+}
+.aet-intro-axes p { margin-top: var(--aet-space-2); font-weight: var(--aet-weight-medium); }
+.aet-intro-axes code, .aet-intro-code code {
+  font-family: var(--aet-font-mono); font-size: 0.92em;
+  font-weight: var(--aet-weight-semibold);
+}
+
+.aet-intro-install-grid {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: var(--aet-space-6);
+  align-items: start;
+}
+.aet-intro-code {
+  overflow-x: auto;
+  padding: var(--aet-space-4) var(--aet-space-6);
+  background: var(--aet-color-surface);
+  border: var(--aet-border-width) solid var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-lg);
+  box-shadow: var(--aet-shadow-card);
+  font-family: var(--aet-font-mono); font-size: var(--aet-size-sm);
+  line-height: 1.7; color: var(--aet-color-text);
+  white-space: pre;
+}
+.aet-intro-links { display: grid; gap: var(--aet-space-1); }
+.aet-intro-links a {
+  display: flex; justify-content: space-between; gap: var(--aet-space-4);
+  padding: var(--aet-space-3) var(--aet-space-2);
+  border-bottom: var(--aet-border-width) solid var(--aet-color-border);
+  color: var(--aet-color-text); font-weight: var(--aet-weight-semibold);
+}
+.aet-intro-links a span { color: var(--aet-color-link); font-weight: var(--aet-weight-bold); }
+.aet-intro-links a:hover { background: var(--aet-color-accent-soft); }
+
+.aet-intro-ai {
+  margin-top: var(--aet-space-6);
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  background: var(--aet-color-surface);
+  background: color-mix(in srgb, var(--aet-color-surface)
+    calc(var(--aet-effect-surface-opacity, 1) * 100%), transparent);
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+  border: var(--aet-border-width) solid var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-lg);
+  box-shadow: var(--aet-shadow-card);
+}
+.aet-intro-ai h2 {
+  font-family: var(--aet-font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.1;
+}
+.aet-intro-ai > p { margin-top: var(--aet-space-3); max-width: 46rem; font-size: 1.05rem; }
+.aet-intro-ai-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--aet-space-4); margin-top: var(--aet-space-6);
+}
+.aet-intro-ai-list a {
+  display: block; height: 100%;
+  padding: var(--aet-space-4);
+  background: var(--aet-color-bg);
+  border: var(--aet-border-width) solid var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-md);
+  color: var(--aet-color-text);
+  transition: border-color var(--aet-duration-fast) var(--aet-ease-out),
+    transform var(--aet-duration-fast) var(--aet-ease-spring);
+}
+.aet-intro-ai-list a:hover { border-color: var(--aet-color-accent); transform: translateY(-2px); }
+.aet-intro-ai-list code {
+  font-family: var(--aet-font-mono); font-weight: 800;
+  color: var(--aet-color-link); font-size: var(--aet-size-md);
+}
+.aet-intro-ai-list p {
+  margin-top: var(--aet-space-2); font-size: var(--aet-size-sm);
+  font-weight: var(--aet-weight-medium); color: var(--aet-color-text);
+}
+
+.aet-intro-footer {
+  display: flex; justify-content: space-between; gap: var(--aet-space-4);
+  flex-wrap: wrap; margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: var(--aet-space-6);
+  border-top: var(--aet-border-width) solid var(--aet-color-border);
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-text-muted);
+}
+
+/* ---------- responsivo / movimento / cores forçadas ---------- */
+@media (max-width: 900px) {
+  .aet-intro-hero-row,
+  .aet-intro-lang-grid,
+  .aet-intro-install-grid { grid-template-columns: 1fr; }
+  .aet-intro-install { justify-self: start; }
+}
+@media (max-width: 640px) {
+  .aet-intro-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aet-intro-install { white-space: normal; flex-wrap: wrap; }
+  .aet-intro-panel { padding: var(--aet-space-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aet-intro, .aet-intro *, .aet-intro *::before, .aet-intro *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .aet-intro-tab:hover, .aet-intro-mode-chip:hover,
+  .aet-intro-ai-list a:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .aet-intro, .aet-intro-stage, .aet-intro-panel, .aet-intro-tab,
+  .aet-intro-lang, .aet-intro-ai, .aet-intro-code, .aet-intro-install {
+    border-color: CanvasText; box-shadow: none;
+  }
+  .aet-intro-blob { display: none; }
+  .aet-intro-tab[aria-pressed="true"],
+  .aet-intro-mode-chip[aria-pressed="true"] { outline: 2px solid Highlight; }
+}

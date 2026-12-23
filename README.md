@@ -20,7 +20,7 @@ code you already wrote.
 Theme (`dark`/`light`) and density (`comfortable`/`compact`) are orthogonal axes:
 they combine with any language. Switching language is not switching theme.
 
-📖 **Live Storybook:** https://aether-ten-hazel.vercel.app/ — every component,
+🌐 **Landing:** https://aether-ten-hazel.vercel.app/ · 📖 **Live Storybook:** https://aether-ten-hazel.vercel.app/storybook/ — every component,
 variant and state, in English (default) and pt-BR, plus the experiment
 "Same screen, four languages": one dashboard rendered in all four languages
 (+ Fun in cartoon mode), proving the single Core.
@@ -142,7 +142,7 @@ Golden rule: **no literal hex where a token exists.**
 | Layout | `aet-card`, `aet-dialog` (`show()`/`close()`), `aet-divider` |
 
 Live examples of all of them, with variants and states, in the
-[Storybook](https://aether-ten-hazel.vercel.app/).
+[Storybook](https://aether-ten-hazel.vercel.app/storybook/).
 
 ## Documentation
 
@@ -153,6 +153,9 @@ Live examples of all of them, with variants and states, in the
   of each language. *(pt-BR)*
 - [`docs/linguagens/`](./docs/linguagens/) — Glass, Fun, MDL and Minimal in
   detail. *(pt-BR)*
+- [`llms.txt`](https://aether-ten-hazel.vercel.app/llms.txt) / [`llms-full.txt`](https://aether-ten-hazel.vercel.app/llms-full.txt) — markdown-first docs for AI agents
+- [`mcp/`](./mcp/README.md) — MCP server (list/get components, languages, tokens, usage rules) for Claude Code, Cursor and OpenCode
+- [`skills/aether-ds/SKILL.md`](./skills/aether-ds/SKILL.md) — Agent Skill: when and how to use AETHER
 - [`AGENTS.md`](./AGENTS.md) — the contract for AI agents consuming and
   contributing to AETHER. *(pt-BR)*
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md) · [`CHANGELOG.md`](./CHANGELOG.md)
@@ -197,6 +200,6 @@ eixos ortogonais, combináveis com qualquer linguagem via atributos
 São 23 Web Components `aet-*` sem dependências de runtime, utilizáveis com npm
 (`npm install aether-ds`), via CDN ou em HTML puro, sem build.
 Exemplos vivos de todos os componentes — em inglês (padrão) e pt-BR — estão no
-[Storybook](https://aether-ten-hazel.vercel.app/), publicado na Vercel a cada
+[Storybook](https://aether-ten-hazel.vercel.app/storybook/), publicado na Vercel a cada
 push na `main`, com os testes rodando no build. A documentação detalhada
 (origem, princípios e linguagens) está em `docs/`, em português. Licença MIT.

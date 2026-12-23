@@ -1,0 +1,45 @@
+{
+  "author": "Leonardo Calazans",
+  "bin": {
+    "aether-ds-mcp": "./server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.0.0"
+  },
+  "description": "MCP server for the AETHER design system (aether-ds): list/get components, languages, tokens and usage rules for AI agents over stdio.",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "server.mjs",
+    "README.md",
+    "manifest.json",
+    "aether.tokens.json"
+  ],
+  "homepage": "https://aether-ten-hazel.vercel.app/",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "design-system",
+    "aether",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "main": "./server.mjs",
+  "name": "aether-ds-mcp",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "directory": "mcp",
+    "type": "git",
+    "url": "git+https://github.com/leocalazans/aether.git"
+  },
+  "scripts": {
+    "prepack": "node scripts/copy-data.mjs",
+    "start": "node server.mjs"
+  },
+  "type": "module",
+  "version": "1.2.0"
+}

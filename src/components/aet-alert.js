@@ -76,6 +76,7 @@ export class AetAlert extends AetElement {
   constructor() { super(styles); }
 
   get variant() { return this.getAttribute('variant') || 'info'; }
+  set variant(value) { this.setAttribute('variant', value); }
 
   render() {
     this._appendHtml(`

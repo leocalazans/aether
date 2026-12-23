@@ -1,0 +1,4 @@
+node_modules/
+# Cópias de publicação geradas pelo prepack (fonte: ../src e ../tokens)
+manifest.json
+aether.tokens.json

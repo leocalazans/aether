@@ -1,0 +1,49 @@
+# AETHER
+
+> One Core, four design languages — Glass (liquid material), Fun (square,
+> expressive; modes cartoon/editorial/geometric/pop), MDL (familiar,
+> Material-inspired, never copied) and Minimal (monochrome). 23
+> framework-agnostic `aet-*` Web Components + DTCG design tokens, WCAG 2.2
+> AA, zero runtime dependencies. Same component, same API in every language;
+> identity changes via `data-aether-language`. Build by hand or with AI and
+> get beautiful, consistent, standardized, easy results.
+
+Install: `npm install aether-ds`, then import `aether-ds/css`,
+`aether-ds/components.css` and `aether-ds` (registers the elements).
+Set the language on `<html data-aether-language="glass" data-aether-theme="dark">`.
+Use only components/attributes/variants that exist in the manifest — never
+invent them. Style layout with semantic tokens (`var(--aet-color-surface)`,
+`var(--aet-space-4)`); never hard-code hex where a token exists.
+
+## For AI agents
+
+- [llms-full.txt](https://raw.githubusercontent.com/leocalazans/aether/main/llms-full.txt): complete docs in one file — install, languages, tokens, every component with copyable examples, do/don't and usage rules. Read this before generating UI.
+- [Component manifest](https://raw.githubusercontent.com/leocalazans/aether/main/src/manifest.json): machine-readable manifest of the 23 components (attributes, variants, events, slots, examples), languages/modes and usage rules.
+- [MCP server](https://raw.githubusercontent.com/leocalazans/aether/main/mcp/README.md): live tools for agents — list_components, get_component, list_languages, get_tokens, get_usage_rules (stdio, `npx aether-ds-mcp` once published; from a clone: `node mcp/server.mjs`).
+- [Agent skill](https://raw.githubusercontent.com/leocalazans/aether/main/skills/aether-ds/SKILL.md): installable skill teaching an agent when and how to use AETHER.
+- [AGENTS.md](https://raw.githubusercontent.com/leocalazans/aether/main/AGENTS.md): global usage rules for agents (and repo contract).
+
+## Components
+
+- feedback: `aet-alert`, `aet-badge`, `aet-empty-state`, `aet-progress`, `aet-skeleton`, `aet-toast`, `aet-tooltip`
+- data: `aet-avatar`, `aet-table`
+- navigation: `aet-breadcrumb`, `aet-nav`, `aet-pagination`, `aet-tabs`
+- actions: `aet-button`
+- layout: `aet-card`, `aet-dialog`, `aet-divider`
+- forms: `aet-checkbox`, `aet-input`, `aet-radio`, `aet-select`, `aet-switch`, `aet-textarea`
+
+## Languages
+
+- **Glass** (`data-aether-language="glass"`): Liquid Glass material: translucency, depth, premium restraint. Wins by impact.
+- **Fun** (`data-aether-language="fun"`): Personality and expression: square, blocky shapes. Wins by emotion. Four modes: cartoon, editorial, geometric, pop.
+- **MDL** (`data-aether-language="mdl"`): Familiarity and productivity, inspired by current Material — never copied. Wins by habit.
+- **Minimal** (`data-aether-language="minimal"`): Essentiality, precision, monochrome timelessness. Wins by maturity.
+- Fun modes (`data-aether-mode`, Fun only): cartoon, editorial, geometric, pop.
+- Orthogonal axes: `data-aether-theme="dark|light"`, `data-aether-density="comfortable|compact"`.
+
+## Docs
+
+- [Storybook](https://aether-ten-hazel.vercel.app/): live examples of every component, variant and state, in all four languages.
+- [README](https://raw.githubusercontent.com/leocalazans/aether/main/README.md): installation, usage, axis attributes, token rules.
+- [Design tokens (DTCG JSON)](https://raw.githubusercontent.com/leocalazans/aether/main/tokens/aether.tokens.json): source of truth for every token ($value/$type/$description).
+- [npm package](https://www.npmjs.com/package/aether-ds): `aether-ds`.

@@ -68,3 +68,70 @@ npm run storybook         # dev em http://localhost:6006 (toolbar: linguagem/mod
 
 Antes de dizer "pronto": os cinco primeiros comandos verdes e a tela conferida no
 Storybook nas quatro linguagens e nos dois temas. Prove, não afirme.
+
+## Usando o AETHER (agentes consumidores)
+
+Regras globais para qualquer agente gerando UI **com** o AETHER (num produto
+consumidor ou neste repo). A versão completa e em inglês vive em
+`llms-full.txt` / `skills/aether-ds/SKILL.md` / tool `get_usage_rules` do MCP —
+todas geradas da mesma fonte (`scripts/build-manifest.mjs`); se divergirem,
+o manifesto manda e o gerador é corrigido.
+
+1. **Não invente API.** Só existem os 23 componentes `aet-*` (+ `aet-tab`) do
+   `src/manifest.json`, com os atributos/variantes/eventos listados lá. Se não
+   está no manifesto, não existe: escolha o componente real mais próximo.
+   Antes de gerar UI, consulte o MCP (`get_usage_rules`, `list_components`,
+   `get_component`, `get_tokens`) ou leia `llms-full.txt`.
+2. **Instale uma vez, do jeito documentado.** `npm install aether-ds`; importar
+   `aether-ds/css`, `aether-ds/components.css` e `aether-ds` (registra os
+   elementos). São Web Components: use como tags HTML em qualquer framework.
+3. **Escolha uma linguagem por superfície** via
+   `data-aether-language="glass|fun|mdl|minimal"` no `<html>` (ou subárvore):
+   Glass = material premium/impacto; Fun = expressivo (modos
+   cartoon/editorial/geometric/pop via `data-aether-mode`, só no Fun);
+   MDL = familiar/produtividade; Minimal = monocromático/maturidade.
+   Tema (`dark|light`) e densidade (`comfortable|compact`) são eixos
+   ortogonais — linguagem não é tema, e identidade nunca se simula
+   reestilizando componente ou trocando cor na mão.
+4. **Mesmo componente, mesma API nas quatro linguagens.** Para mudar a
+   identidade, mude o atributo de linguagem. Proibido fork de componente por
+   linguagem e proibido "imitar" outra linguagem com CSS local.
+5. **Layout próprio só com token semântico.** `var(--aet-color-surface)`,
+   `var(--aet-color-text-muted)`, `var(--aet-space-4)`, `var(--aet-radius-lg)`.
+   Proibido hex/rgb/raio/sombra/espaço literal onde existe token, e proibido
+   token global de paleta (`blue-500`) em CSS de produto. Escala de espaço é
+   fechada (base 4px; não existe 13px).
+6. **Acessibilidade é contrato, não enfeite.** Contraste WCAG 2.2 AA, foco
+   visível, estado nunca só por cor (cor + ícone + texto), label visível em
+   todo campo (placeholder não é label), essencial nunca escondido em
+   tooltip, `prefers-reduced-motion` respeitado, feedback em 120–200ms.
+7. **Formulário pelo contrato.** Controles são form-associated: `name` +
+   `label`, valor via `FormData` ou `host.value`/`host.checked`, eventos
+   nativos `input`/`change` no host, erro via atributo `error`, ajuda via
+   `hint`.
+8. **Prefira o padrão documentado ao markup customizado.** `<table>` real
+   dentro de `aet-table`, links reais em `aet-nav`/`aet-breadcrumb`,
+   `<option>` reais em `aet-select`, `toast()` para notificação,
+   `aet-dialog` `show()`/`close()` para modal, `aet-empty-state` com ação
+   para lista vazia, `aet-skeleton` + `aria-busy` no pai enquanto carrega.
+   Um botão primário por tela/seção; botão é ação, link é navegação.
+
+## Camada para agentes (manutenção)
+
+A descoberta por IAs é parte do produto, em cinco camadas geradas/mantidas
+juntas: `llms.txt` (índice curto), `llms-full.txt` (docs completas),
+`src/manifest.json` (manifesto legível por máquina), servidor MCP em `mcp/`
+(tools ao vivo via stdio) e `skills/aether-ds/SKILL.md` (skill instalável).
+
+- `src/manifest.json`, `llms.txt` e `llms-full.txt` são **gerados** por
+  `node scripts/build-manifest.mjs` a partir de `src/components/` +
+  `tokens/aether.tokens.json` + curadoria no próprio script. Nunca edite os
+  três à mão; mudou componente/token/versão, rode o gerador e commite junto.
+  `tests/ai-layer.test.mjs` reprova manifesto fora de sincronia com a fonte.
+- O MCP (`mcp/server.mjs`, pacote próprio `aether-ds-mcp`) lê o manifesto e os
+  tokens; não duplique spec de componente dentro dele. Decisão registrada em
+  `mcp/README.md`: `@storybook/addon-mcp` não serve aqui (toolset de docs exige
+  manifesto que só React/Angular-Vite/Vue3-Vite geram; o Storybook é
+  html-vite) — revisitar se o suporte chegar a Web Components.
+- Componente novo só está "pronto" com curadoria no gerador (descrição EN,
+  exemplo copiável, do/don't) e manifesto regenerado.

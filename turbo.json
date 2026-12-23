@@ -12,6 +12,11 @@
       "dependsOn": ["build:tokens"],
       "outputs": ["storybook-static/**"],
       "tags": ["ci"]
+    },
+    "build:site": {
+      "dependsOn": ["build-storybook"],
+      "outputs": ["dist/**"],
+      "tags": ["ci"]
     }
   }
 }
