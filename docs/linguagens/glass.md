@@ -3,9 +3,9 @@
 > _Liquid Glass. Timeless Elegance._
 
 A linguagem que nasceu dos materiais. Premium, sofisticada e contida: superfícies
-translúcidas em camadas, profundidade com propósito, vidro como identidade — mas nem
-tudo transparente. Conquista pelo **impacto**; é a linguagem em que o Leo mais investiu
-no desenho original (26/11/2026).
+**Liquid Glass** — translúcidas, em camadas, com profundidade e adaptação ao fundo —
+vidro como identidade, mas nem tudo transparente. Conquista pelo **impacto**; é a
+linguagem em que o Leo mais investiu no desenho original (26/11/2026).
 
 ## Temperamento
 
@@ -20,8 +20,11 @@ contido, sem exagero estilo Aero/Vista. Sutileza, profundidade com propósito.
 
 Escalas de material desenhadas na origem: Clear / Frosted / Tinted / Diffused, depois
 Clear / Frosted / Liquid / Tinted / Ambient / Adaptive Glass, e a escala de contenção
-Clear / Soft / Frosted / Liquid. Na prática do Core: superfície translúcida com blur,
-opacidade de superfície controlada por token, raios generosos, sombra suave.
+Clear / Soft / Frosted / Liquid. Na prática do Core, a superfície é **Liquid Glass**:
+translúcida com blur, opacidade controlada por token, raios generosos e sombra suave,
+em camadas que se adaptam ao fundo sem perder legibilidade. É o oposto formal do Fun
+(quadrado, de bloco): no Glass a forma é líquida e contínua; a contenção vem da
+disciplina do material, não de achatar a superfície.
 
 ## Quando usar
 
