@@ -3,126 +3,93 @@ import '../src/components.css';
 import '../src/index.js';
 
 /**
- * AETHER — preview global do Storybook.
- *
- * Os quatro eixos do sistema viram controles na toolbar:
- * - language: glass | fun | mdl | minimal  (a filosofia visual)
- * - mode:     cartoon | editorial | geometric | pop  (só afeta o Fun)
- * - theme:    dark | light                 (eixo ortogonal à linguagem)
- * - density:  comfortable | compact        (eixo ortogonal à linguagem)
- *
- * O decorator aplica os atributos data-aether-* num wrapper e pinta o
- * canvas com os tokens semânticos — nenhuma cor literal aqui.
+ * AETHER — Storybook preview.
+ * Axes: language (glass|fun|mdl|minimal), mode (Fun only, contextual
+ * toolbar addon), theme (dark|light), density, locale (en|pt-BR).
+ * The canvas carries a depth backdrop so Glass has something to refract.
  */
-
-/** @type {import('@storybook/html-vite').Preview} */
 const preview = {
   parameters: {
     layout: 'fullscreen',
-    controls: {
-      matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
+    controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
+    docs: { toc: true },
+    a11y: { test: 'todo' },
+    options: {
+      storySort: {
+        order: [
+          'Introduction', 'Languages', 'Tokens', 'Accessibility', 'AI Usage',
+          'Components', ['Actions', 'Forms', 'Feedback', 'Layout', 'Data', 'Navigation'],
+          'Experiment', '*',
+        ],
       },
-    },
-    docs: {
-      toc: true,
-    },
-    a11y: {
-      test: 'todo',
     },
   },
-
   globalTypes: {
     language: {
-      description: 'Linguagem de design AETHER',
+      description: 'AETHER design language',
       toolbar: {
-        title: 'Linguagem',
-        icon: 'paintbrush',
+        title: 'Language', icon: 'paintbrush', dynamicTitle: true,
         items: [
-          { value: 'glass', title: 'Glass — material e profundidade' },
-          { value: 'fun', title: 'Fun — personalidade e expressão' },
-          { value: 'mdl', title: 'MDL — familiaridade e produtividade' },
-          { value: 'minimal', title: 'Minimal — essencialidade e precisão' },
+          { value: 'glass', title: 'Glass — material & depth' },
+          { value: 'fun', title: 'Fun — personality & expression' },
+          { value: 'mdl', title: 'MDL — familiarity & productivity' },
+          { value: 'minimal', title: 'Minimal — essential & precise' },
         ],
-        dynamicTitle: true,
       },
     },
-    mode: {
-      description: 'Modo expressivo do Fun (só afeta language=fun)',
-      toolbar: {
-        title: 'Modo Fun',
-        icon: 'star',
-        items: [
-          { value: 'cartoon', title: 'Cartoon' },
-          { value: 'editorial', title: 'Editorial' },
-          { value: 'geometric', title: 'Geometric' },
-          { value: 'pop', title: 'Pop' },
-        ],
-        dynamicTitle: true,
-      },
-    },
+    mode: { description: 'Fun expressive mode (contextual toolbar, language=fun only)' },
     theme: {
-      description: 'Tema (eixo ortogonal à linguagem)',
+      description: 'Theme (orthogonal axis)',
       toolbar: {
-        title: 'Tema',
-        icon: 'contrast',
-        items: [
-          { value: 'dark', title: 'Dark' },
-          { value: 'light', title: 'Light' },
-        ],
-        dynamicTitle: true,
+        title: 'Theme', icon: 'contrast', dynamicTitle: true,
+        items: [{ value: 'dark', title: 'Dark' }, { value: 'light', title: 'Light' }],
       },
     },
     density: {
-      description: 'Densidade (eixo ortogonal à linguagem)',
+      description: 'Density (orthogonal axis)',
       toolbar: {
-        title: 'Densidade',
-        icon: 'grid',
+        title: 'Density', icon: 'grid', dynamicTitle: true,
         items: [
           { value: 'comfortable', title: 'Comfortable' },
           { value: 'compact', title: 'Compact' },
         ],
-        dynamicTitle: true,
+      },
+    },
+    locale: {
+      description: 'Storybook language',
+      toolbar: {
+        title: 'EN', icon: 'globe', dynamicTitle: true,
+        items: [
+          { value: 'en', title: 'English' },
+          { value: 'pt-BR', title: 'Português (Brasil)' },
+        ],
       },
     },
   },
-
-  initialGlobals: {
-    language: 'glass',
-    mode: 'cartoon',
-    theme: 'dark',
-    density: 'comfortable',
-  },
-
+  initialGlobals: { language: 'glass', mode: 'cartoon', theme: 'dark', density: 'comfortable', locale: 'en' },
   decorators: [
     (story, context) => {
-      const { language, mode, theme, density } = context.globals;
-
+      const { language, mode, theme, density, locale } = context.globals;
       const wrapper = document.createElement('div');
       wrapper.setAttribute('data-aether-language', language);
-      wrapper.setAttribute('data-aether-mode', mode);
+      if (language === 'fun') wrapper.setAttribute('data-aether-mode', mode);
       wrapper.setAttribute('data-aether-theme', theme);
       wrapper.setAttribute('data-aether-density', density);
+      wrapper.lang = locale === 'pt-BR' ? 'pt-BR' : 'en';
       wrapper.style.cssText = [
-        'min-height: 100vh',
-        'box-sizing: border-box',
-        'padding: var(--aet-space-6, 1.5rem)',
-        'background: var(--aet-color-bg, var(--aether-color-bg))',
-        'color: var(--aet-color-text, var(--aether-color-text))',
-        'font-family: var(--aet-font-sans, var(--aether-font-sans, system-ui, sans-serif))',
-        'font-size: var(--aet-size-md, 1rem)',
-        'line-height: var(--aet-leading-normal, 1.55)',
-        'transition: background 200ms ease-out, color 200ms ease-out',
+        'min-height:100vh', 'box-sizing:border-box', 'padding:var(--aet-space-6,1.5rem)',
+        'color:var(--aet-color-text)', 'font-family:var(--aet-font-sans,system-ui,sans-serif)',
+        'font-size:var(--aet-size-md,1rem)', 'line-height:var(--aet-leading-normal,1.55)',
+        'background:',
+        'radial-gradient(60rem 34rem at 12% -8%, color-mix(in srgb, var(--aet-color-accent) 26%, transparent), transparent 62%),',
+        'radial-gradient(52rem 30rem at 92% 4%, color-mix(in srgb, var(--aet-color-info) 20%, transparent), transparent 60%),',
+        'radial-gradient(46rem 28rem at 55% 112%, color-mix(in srgb, var(--aet-color-accent) 14%, transparent), transparent 62%),',
+        'var(--aet-color-bg)',
+        'transition:background 240ms ease-out,color 240ms ease-out',
       ].join(';');
-
       const rendered = story();
-      if (typeof rendered === 'string') {
-        wrapper.innerHTML = rendered;
-      } else if (rendered instanceof Node) {
-        wrapper.appendChild(rendered);
-      }
-
+      if (typeof rendered === 'string') wrapper.innerHTML = rendered;
+      else if (rendered instanceof Node) wrapper.appendChild(rendered);
       return wrapper;
     },
   ],
