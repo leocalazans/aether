@@ -12,7 +12,7 @@ import { AetElement, define, glassSurface } from '../base.js';
 const styles = /* css */ `
   :host { display: block; }
   .card {
-    ${glassSurface}
+    ${glassSurface()}
     border: var(--aet-border-width) solid var(--aet-color-border);
     border-radius: var(--aet-radius-lg);
     box-shadow: var(--aet-shadow-card);
@@ -22,7 +22,7 @@ const styles = /* css */ `
       transform var(--aet-duration-normal) var(--aet-ease-spring);
   }
   :host([elevated]) .card {
-    background: var(--aet-color-surface-raised);
+    ${glassSurface('--aet-color-surface-raised', '--aet-effect-surface-raised-opacity')}
     box-shadow: var(--aet-shadow-md);
   }
   :host([interactive]) .card:hover,
