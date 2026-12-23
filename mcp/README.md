@@ -11,7 +11,7 @@ usage rules — the same data as `src/manifest.json` and
 
 | Tool | What it returns |
 |---|---|
-| `list_components` | The 23 `aet-*` components (tag, name, category, description); optional `category` filter (`actions`, `forms`, `feedback`, `navigation`, `data`, `layout`). |
+| `list_components` | The 83 `aet-*` components (tag, name, category, description); optional `category` filter (`actions`, `forms`, `feedback`, `navigation`, `data`, `layout`). |
 | `get_component` | Full spec of one component: attributes (type/enum values/defaults), properties, methods, events, slots, copyable example, do/don't. Accepts `aet-button`, `button` or `Button`. Unknown names return the real tag list — never invent a component. |
 | `list_languages` | Glass, Fun, MDL, Minimal; the Fun modes (cartoon/editorial/geometric/pop); the orthogonal axes and their `data-aether-*` attributes. |
 | `get_tokens` | Semantic tokens as `--aet-*` CSS variables with values resolved for a `language` × `theme` (optional Fun `mode` overrides, optional `group` filter). |

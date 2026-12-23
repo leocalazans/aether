@@ -1,65 +1,13 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { En, Pt } from './Locale.jsx';
+import Tokens from './pages/Tokens.jsx';
 
 <Meta title="Tokens" />
 
-<En>
-
-# Tokens
-
-The source of truth is `tokens/aether.tokens.json` in **DTCG** format
-(`$value` / `$type` / `$description`). CSS (`tokens/aether.css`) is **generated**
-by `npm run build:tokens` — never edit it by hand; CI rejects divergence.
-
-## Three levels
-
-1. **Global** — shared primitives (scales, base palettes).
-2. **Language** — what each language does with the globals.
-3. **Semantic** — meaningful roles (`color.text-muted`, `color.accent`).
-   Components consume only this level, never raw values.
-
-## Names describe roles, not values
-
-`--aet-color-text-muted` says what it is for; `blue-500` says what it is — and
-blocks themes, languages and rebrands. Primary variables are `--aet-*`;
-`--aether-*` aliases keep 0.1.0 consumers working.
-
-## Scales
-
-- **Space:** 4px base. No 13px, 17px, 22px.
-- **Radius:** each language owns its corner language — Glass soft, Fun square,
-  MDL familiar, Minimal tight. Pill is semantic (badge, switch, avatar).
-- **Effect:** Glass blur/saturation and surface opacity are tokens, with solid
-  fallbacks for reduced transparency and forced colors.
-
-</En>
-<Pt>
-
-# Tokens
-
-A fonte da verdade é `tokens/aether.tokens.json` em formato **DTCG**
-(`$value` / `$type` / `$description`). O CSS (`tokens/aether.css`) é **gerado**
-por `npm run build:tokens` — nunca edite à mão; o CI reprova divergência.
-
-## Três níveis
-
-1. **Global** — primitivos compartilhados (escalas, paletas-base).
-2. **Language** — o que cada linguagem faz com os globais.
-3. **Semantic** — papéis com significado (`color.text-muted`, `color.accent`).
-   Componente consome só este nível, nunca valor cru.
-
-## Nomes descrevem papel, não valor
-
-`--aet-color-text-muted` diz para que serve; `blue-500` diz o que é — e impede
-tema, linguagem e rebranding. Variáveis primárias `--aet-*`; aliases
-`--aether-*` mantêm consumidores da 0.1.0 funcionando.
-
-## Escalas
-
-- **Espaço:** base 4px. Nada de 13px, 17px, 22px.
-- **Radius:** cada linguagem tem seu canto — Glass suave, Fun quadrado, MDL
-  familiar, Minimal justo. Pill é semântico (badge, switch, avatar).
-- **Efeito:** blur/saturação e opacidade do Glass são tokens, com fallback
-  sólido para transparência reduzida e forced colors.
-
-</Pt>
+{/* A página vive em ./pages/Tokens.jsx (+ tokens.css), sobre a casca
+    compartilhada ./pages/DocsShell.jsx: explorador gerado do campo
+    `tokens` de src/manifest.json (tokens semânticos essenciais), com
+    swatches e valores lidos ao vivo na linguagem/tema da toolbar,
+    busca/filtro client-side e os três níveis DTCG explicados. EN padrão
+    e pt-BR pelo parâmetro globals da URL (hooks do preview-api não
+    rodam em MDX). */}
+<Tokens />

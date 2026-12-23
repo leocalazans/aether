@@ -1,0 +1,165 @@
+/*
+ * AETHER — página Tokens (Storybook docs). Prefixo próprio aet-tok-*.
+ * Só tokens semânticos --aet-*, nenhum hex literal: até o swatch de cada
+ * token é pintado pelo próprio token via var() inline (Tokens.jsx), então
+ * o explorador re-veste com a linguagem/tema da toolbar.
+ */
+
+.aet-tok-controls {
+  display: grid; gap: var(--aet-space-4);
+  margin-top: var(--aet-space-6);
+}
+.aet-tok-search { display: grid; gap: var(--aet-space-2); max-width: 34rem; }
+.aet-tok-search > span {
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-text-muted);
+}
+.aet-tok-search input {
+  font: inherit;
+  min-height: var(--aet-control-height-md);
+  padding: var(--aet-space-2) var(--aet-space-3);
+  color: var(--aet-color-text);
+  background: var(--aet-color-input-bg);
+  border: var(--aet-border-width) solid var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-md);
+}
+.aet-tok-search input::placeholder { color: var(--aet-color-text-muted); }
+.aet-tok-filters { display: flex; flex-wrap: wrap; gap: var(--aet-space-2); }
+.aet-tok-filters button {
+  font: inherit; cursor: pointer;
+  padding: var(--aet-space-1) var(--aet-space-3);
+  color: var(--aet-color-text);
+  background: var(--aet-color-surface);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-pill);
+}
+.aet-tok-filters button[aria-pressed="true"] {
+  background: var(--aet-color-accent);
+  color: var(--aet-color-on-accent);
+  border-color: var(--aet-color-accent);
+  font-weight: var(--aet-weight-semibold);
+}
+.aet-tok-count {
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-text-muted);
+}
+.aet-tok-empty {
+  margin-top: var(--aet-space-6);
+  padding: var(--aet-space-4);
+  color: var(--aet-color-text-muted);
+  background: var(--aet-color-surface);
+  border: var(--aet-border-width) dashed var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-lg);
+}
+
+.aet-tok-group { margin-top: var(--aet-space-8); }
+.aet-tok-group > h3 {
+  font-family: var(--aet-font-display);
+  font-size: var(--aet-size-lg);
+  font-weight: var(--aet-type-display-weight);
+  letter-spacing: var(--aet-type-display-tracking);
+  margin-bottom: var(--aet-space-4);
+}
+.aet-tok-group > h3 span {
+  font-size: var(--aet-size-sm);
+  font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-text-muted);
+}
+.aet-tok-grid {
+  display: grid; gap: var(--aet-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+.aet-tok-card {
+  display: flex; flex-direction: column;
+  background: var(--aet-color-surface);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-lg);
+  box-shadow: var(--aet-shadow-card, none);
+  overflow: hidden;
+}
+.aet-tok-specimen {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 4.5rem;
+  padding: var(--aet-space-4);
+  background: var(--aet-color-surface-sunken);
+  border-bottom: var(--aet-border-width) solid var(--aet-color-surface-border);
+}
+.aet-tok-card-body { display: grid; gap: var(--aet-space-2); padding: var(--aet-space-4); }
+.aet-tok-name { font-weight: var(--aet-weight-semibold); overflow-wrap: anywhere; }
+.aet-tok-role { color: var(--aet-color-text-muted); font-size: var(--aet-size-sm); line-height: 1.5; }
+.aet-tok-value-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--aet-space-3); margin-top: var(--aet-space-1);
+}
+.aet-tok-value {
+  font-size: var(--aet-size-sm);
+  color: var(--aet-color-text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.aet-tok-value-row button {
+  font: inherit; font-size: var(--aet-size-sm); cursor: pointer; flex: none;
+  padding: var(--aet-space-1) var(--aet-space-3);
+  color: var(--aet-color-text);
+  background: var(--aet-color-surface-raised);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-md);
+}
+
+/* ---------- espécimes (pintados pelo próprio token) ---------- */
+.aet-tok-swatch {
+  width: 100%; height: 2.75rem;
+  border: var(--aet-border-width) solid var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-md);
+}
+.aet-tok-track {
+  display: flex; align-items: center;
+  width: 100%; min-height: 1.5rem;
+}
+.aet-tok-bar {
+  display: block; height: var(--aet-space-3); max-width: 100%;
+  background: var(--aet-color-accent);
+  border-radius: var(--aet-radius-sm);
+}
+.aet-tok-radius {
+  width: 3.5rem; height: 3.5rem;
+  background: var(--aet-color-accent-soft);
+  border: var(--aet-border-width-strong) solid var(--aet-color-accent);
+}
+.aet-tok-shadow {
+  width: 3.5rem; height: 2.75rem;
+  background: var(--aet-color-surface-raised);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-md);
+}
+.aet-tok-type {
+  font-size: var(--aet-size-xl);
+  line-height: 1.2;
+  color: var(--aet-color-text);
+}
+.aet-tok-dot {
+  display: block; width: 1rem; height: 1rem; flex: none;
+  border-radius: var(--aet-radius-pill);
+  background: var(--aet-color-accent);
+  animation-name: aet-tok-slide;
+  animation-duration: var(--aet-duration-slow);
+  animation-timing-function: var(--aet-ease-out);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes aet-tok-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(7rem); }
+}
+.aet-tok-chip {
+  width: 3.5rem; height: 2.75rem;
+  background: var(--aet-color-accent-soft);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-md);
+}
+
+@media (forced-colors: active) {
+  .aet-tok-card, .aet-tok-specimen, .aet-tok-empty {
+    background: Canvas; color: CanvasText; border-color: CanvasText;
+  }
+  .aet-tok-swatch, .aet-tok-bar, .aet-tok-dot { forced-color-adjust: none; }
+}

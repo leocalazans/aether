@@ -1,85 +1,12 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { En, Pt } from './Locale.jsx';
+import Languages from './pages/Languages.jsx';
 
 <Meta title="Languages" />
 
-<En>
-
-# The four languages
-
-Four visual philosophies, one core. Switching language is not switching theme:
-theme (dark/light) and density are separate axes.
-
-## Glass — material, translucency, depth
-
-> _Liquid Glass. Timeless Elegance._
-
-Real liquid glass: translucent surfaces with backdrop blur and saturation, a
-specular hairline and inner top highlight, deep soft shadows — over a canvas
-with depth to refract. **Glass Restraint**: sophistication without Aero/Vista
-excess. Use for premium SaaS and showcase surfaces. Refuses total transparency,
-purposeless effects, glow and decorative depth.
-
-## Fun — personality and expression
-
-> _Creativity. Identity. Expression._
-
-Expressive, never childish. **Square blocks, not rounded cuteness**: near-zero
-corners, thick borders, hard offset shadows, protagonist color. Four expressive
-modes — **Cartoon, Editorial, Geometric, Pop** — art directions inside the
-language, selectable in the toolbar while Fun is active. Use for education,
-consumer and community products. Refuses infantilizing critical flows.
-
-## MDL — familiarity and productivity
-
-Inspired by today's Material Design language — tonal surfaces, familiar
-patterns, productive density — with AETHER's own identity, never a copy.
-Use for productivity tools and Android-adjacent products.
-
-## Minimal — essential and precise
-
-Monochromatic, typographic, exact. The accent is black or white; color only
-carries meaning. Use for corporate, editorial and long-lived products.
-Refuses decorative color.
-
-</En>
-<Pt>
-
-# As quatro linguagens
-
-Quatro filosofias visuais, um Core só. Trocar de linguagem não é trocar de tema:
-tema (dark/light) e densidade são eixos separados.
-
-## Glass — material, transparência, profundidade
-
-> _Liquid Glass. Timeless Elegance._
-
-Vidro líquido de verdade: superfícies translúcidas com blur e saturação de
-backdrop, hairline especular e highlight interno no topo, sombras suaves e
-profundas — sobre um canvas com profundidade para refratar. **Glass Restraint**:
-sofisticação sem exagero Aero/Vista. Para SaaS premium e vitrine. Recusa
-transparência total, efeito sem propósito, glow e profundidade decorativa.
-
-## Fun — personalidade e expressão
-
-> _Creativity. Identity. Expression._
-
-Expressivo, nunca infantil. **Blocos quadrados, não fofura arredondada**: cantos
-quase zero, bordas grossas, sombras duras deslocadas, cor protagonista. Quatro
-modos expressivos — **Cartoon, Editorial, Geometric, Pop** — direções de arte
-dentro da linguagem, na toolbar enquanto o Fun estiver ativo. Para educação,
-consumo e comunidade. Recusa infantilizar fluxo crítico.
-
-## MDL — familiaridade e produtividade
-
-Inspirado na linguagem atual do Material Design — superfícies tonais, padrões
-familiares, densidade produtiva — com identidade própria do AETHER, nunca
-cópia. Para ferramentas de produtividade e produtos próximos do Android.
-
-## Minimal — essencial e preciso
-
-Monocromático, tipográfico, exato. O accent é preto ou branco; cor só carrega
-significado. Para produtos corporativos, editoriais e longevos. Recusa cor
-decorativa.
-
-</Pt>
+{/* A página vive em ./pages/Languages.jsx (+ languages.css), sobre a casca
+    compartilhada ./pages/DocsShell.jsx: a mesma mini-tela veste as quatro
+    linguagens ao vivo (data-aether-language por espécime), modos do Fun e
+    do Glass como espécimes menores e tema/densidade demonstrados como
+    eixos ortogonais. EN padrão e pt-BR pelo parâmetro globals da URL
+    (hooks do preview-api não rodam em MDX). */}
+<Languages />

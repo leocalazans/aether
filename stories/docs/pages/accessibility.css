@@ -1,0 +1,108 @@
+/*
+ * AETHER — Accessibility (docs). Prefixo próprio aet-a11y-*; só tokens
+ * semânticos --aet-*, nenhum hex. A casca vem de docs.css; aqui só as
+ * demonstrações vivas desta página.
+ */
+
+.aet-a11y-stats {
+  display: grid; gap: var(--aet-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  margin-top: var(--aet-space-6);
+}
+.aet-a11y-stat {
+  padding: var(--aet-space-6);
+  background: var(--aet-color-surface);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-lg);
+  box-shadow: var(--aet-shadow-card, none);
+}
+.aet-a11y-stat-value {
+  font-family: var(--aet-font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: var(--aet-type-display-weight);
+  letter-spacing: var(--aet-type-display-tracking);
+  line-height: 1.05;
+}
+.aet-a11y-stat-label { margin-top: var(--aet-space-2); color: var(--aet-color-text-muted); line-height: 1.5; }
+
+.aet-a11y-table-wrap { overflow-x: auto; margin-top: var(--aet-space-6); }
+.aet-a11y-table {
+  width: 100%; border-collapse: collapse; min-width: 34rem;
+  background: var(--aet-color-surface);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-lg);
+  overflow: hidden;
+}
+.aet-a11y-table th, .aet-a11y-table td {
+  padding: var(--aet-space-3) var(--aet-space-4); text-align: left;
+  border-bottom: var(--aet-border-width) solid var(--aet-color-surface-border);
+  vertical-align: middle;
+}
+.aet-a11y-table thead th {
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  letter-spacing: var(--aet-type-label-tracking); text-transform: uppercase;
+  color: var(--aet-color-text-muted);
+  background: var(--aet-color-surface-sunken);
+}
+.aet-a11y-table tbody tr:last-child td { border-bottom: none; }
+.aet-a11y-swatch {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3.25rem; height: 2.25rem; margin-right: var(--aet-space-3);
+  font-weight: var(--aet-weight-semibold);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-md);
+  vertical-align: middle;
+}
+.aet-a11y-pair { font-family: var(--aet-font-mono); font-size: var(--aet-size-sm); }
+.aet-a11y-ratio { font-family: var(--aet-font-mono); font-weight: var(--aet-weight-semibold); white-space: nowrap; }
+.aet-a11y-source {
+  margin-top: var(--aet-space-4); color: var(--aet-color-text-muted);
+  font-size: var(--aet-size-sm); line-height: 1.55; max-width: 72ch;
+}
+
+.aet-a11y-stage {
+  display: flex; flex-direction: column; gap: var(--aet-space-4);
+  margin-top: var(--aet-space-6); padding: var(--aet-space-6);
+  background: var(--aet-color-surface);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-lg);
+  box-shadow: var(--aet-shadow-card, none);
+}
+.aet-a11y-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aet-space-3) var(--aet-space-6); }
+.aet-a11y-form-grid {
+  display: grid; gap: var(--aet-space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+.aet-a11y-keys { display: flex; flex-wrap: wrap; gap: var(--aet-space-2) var(--aet-space-4); align-items: center; color: var(--aet-color-text-muted); }
+.aet-a11y-keys span { display: inline-flex; align-items: center; gap: var(--aet-space-2); }
+
+/* Demo de movimento: o ponto viaja na curva/duração da linguagem.
+   Com prefers-reduced-motion, docs.css já zera animação na página
+   inteira — exatamente o comportamento que a seção descreve. */
+.aet-a11y-motion-track {
+  position: relative; height: 2.5rem;
+  background: var(--aet-color-surface-sunken);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-pill);
+  overflow: hidden;
+}
+.aet-a11y-motion-dot {
+  position: absolute; top: 50%; left: var(--aet-space-2);
+  width: 1.5rem; height: 1.5rem; margin-top: -0.75rem;
+  border-radius: var(--aet-radius-pill);
+  background: var(--aet-color-accent);
+  animation: aet-a11y-travel calc(var(--aet-duration-slow, 320ms) * 5) var(--aet-ease-out) infinite alternate;
+}
+.aet-a11y-motion-track--still .aet-a11y-motion-dot { animation: none; }
+@keyframes aet-a11y-travel {
+  from { transform: translateX(0); }
+  to { transform: translateX(min(28rem, 62vw)); }
+}
+
+@media (forced-colors: active) {
+  .aet-a11y-stat, .aet-a11y-stage, .aet-a11y-table, .aet-a11y-motion-track {
+    background: Canvas; color: CanvasText; border-color: CanvasText;
+  }
+  .aet-a11y-swatch { border-color: CanvasText; }
+  .aet-a11y-motion-dot { background: Highlight; }
+}

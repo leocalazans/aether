@@ -6,6 +6,13 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
 ### Fixed
 
+- **Storybook**: sidebar expande até os componentes ao abrir, com contagem
+  por categoria no label (Components (83), Forms (27)…) derivada do índice;
+  páginas AI Usage, Accessibility, Languages e Tokens refeitas com design
+  (demos vivas, explorador de tokens, do/don't), no padrão da Introduction.
+  Teste novo executa manager/addons com mocks e pega referência indefinida
+  no registro (regressão do bug `isGlass`).
+
 - **Demo Rust nativo**: renderer wgpu (DX12/Vulkan) primeiro com fallback
   glow (OpenGL), log em `aether-demo.log`, panic hook e feature
   `diagnostico` com console — corrige o exe que não abria janela em GPU

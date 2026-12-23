@@ -1,0 +1,175 @@
+/*
+ * AETHER — páginas de docs do Storybook (AI Usage, Accessibility,
+ * Languages, Tokens). Mesmo contrato da Introduction: só tokens
+ * semânticos --aet-*, nenhum hex literal, tipografia do Storybook Docs
+ * neutralizada, contraste AA (texto --aet-color-text, secundário
+ * --aet-color-text-muted, nunca opacity sobre texto).
+ */
+
+.sbdocs-content:has(.aet-doc) { max-width: 1180px; }
+
+.aet-doc {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: calc(var(--aet-radius-lg) * 1.5);
+  color: var(--aet-color-text);
+  font-family: var(--aet-font-body, var(--aet-font-sans));
+  font-size: var(--aet-size-md);
+  line-height: var(--aet-leading-normal);
+  background: var(--aet-color-bg);
+  transition: background-color var(--aet-duration-slow) var(--aet-ease-out),
+    color var(--aet-duration-slow) var(--aet-ease-out);
+}
+.aet-doc *, .aet-doc *::before, .aet-doc *::after { box-sizing: inherit; }
+.aet-doc[data-aether-language="glass"] {
+  background:
+    radial-gradient(56rem 30rem at 8% -6%,
+      color-mix(in srgb, var(--aet-color-accent) 22%, transparent), transparent 62%),
+    radial-gradient(48rem 28rem at 96% 2%,
+      color-mix(in srgb, var(--aet-color-info) 18%, transparent), transparent 60%),
+    var(--aet-color-bg);
+}
+.aet-doc[data-aether-language="fun"] {
+  background:
+    repeating-linear-gradient(-45deg,
+      color-mix(in srgb, var(--aet-color-accent) 7%, transparent) 0 14px,
+      transparent 14px 28px),
+    var(--aet-color-bg);
+}
+.aet-doc[data-aether-language="mdl"] {
+  background:
+    radial-gradient(56rem 30rem at 8% -6%,
+      color-mix(in srgb, var(--aet-color-accent-soft) 55%, transparent), transparent 62%),
+    var(--aet-color-bg);
+}
+
+.aet-doc h1, .aet-doc h2, .aet-doc h3, .aet-doc h4,
+.aet-doc p, .aet-doc li, .aet-doc span, .aet-doc div,
+.aet-doc a, .aet-doc code, .aet-doc strong, .aet-doc td, .aet-doc th {
+  color: inherit;
+  font-family: inherit;
+}
+.aet-doc h1, .aet-doc h2, .aet-doc h3, .aet-doc h4, .aet-doc p { margin: 0; }
+.aet-doc ul { margin: 0; padding: 0; list-style: none; }
+.aet-doc a { color: var(--aet-color-link); font-weight: var(--aet-weight-semibold); }
+.aet-doc a:hover { text-decoration: underline; }
+.aet-doc :focus-visible {
+  outline: var(--aet-border-focus-width) solid var(--aet-color-focus);
+  outline-offset: var(--aet-border-focus-offset);
+}
+.aet-doc code { font-family: var(--aet-font-mono); font-size: 0.92em; }
+
+/* ---------- hero ---------- */
+.aet-doc-hero { padding: clamp(1rem, 3vw, 2rem) 0 var(--aet-space-8); }
+.aet-doc-kicker {
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  letter-spacing: var(--aet-type-label-tracking);
+  text-transform: uppercase; color: var(--aet-color-text-muted);
+  margin-bottom: var(--aet-space-3);
+}
+.aet-doc-hero h1 {
+  font-family: var(--aet-font-display);
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: var(--aet-type-display-weight);
+  line-height: 1.02;
+  letter-spacing: var(--aet-type-display-tracking);
+  max-width: 18ch;
+}
+.aet-doc-lede {
+  margin-top: var(--aet-space-6);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.55; max-width: 62ch;
+}
+.aet-doc-meta {
+  display: flex; flex-wrap: wrap; gap: var(--aet-space-2) var(--aet-space-4);
+  margin-top: var(--aet-space-6);
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-text-muted);
+}
+.aet-doc-meta li::before {
+  content: ""; display: inline-block; width: 0.45rem; height: 0.45rem;
+  margin-right: var(--aet-space-2); border-radius: var(--aet-radius-pill);
+  background: var(--aet-color-accent); vertical-align: 0.08em;
+}
+
+/* ---------- seções e cards ---------- */
+.aet-doc-section {
+  padding: var(--aet-space-8) 0;
+  border-top: var(--aet-border-width) solid var(--aet-color-surface-border);
+}
+.aet-doc-section > h2 {
+  font-family: var(--aet-font-display);
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: var(--aet-type-display-weight);
+  letter-spacing: var(--aet-type-display-tracking);
+}
+.aet-doc-section-lede {
+  margin-top: var(--aet-space-3); max-width: 68ch;
+  color: var(--aet-color-text-muted); line-height: 1.55;
+}
+.aet-doc-grid {
+  display: grid; gap: var(--aet-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin-top: var(--aet-space-6);
+}
+.aet-doc-card {
+  padding: var(--aet-space-6);
+  background: var(--aet-color-surface);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-lg);
+  box-shadow: var(--aet-shadow-card, none);
+  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+}
+.aet-doc-card h3 {
+  font-size: var(--aet-size-lg); font-weight: var(--aet-weight-semibold);
+  margin-bottom: var(--aet-space-2);
+}
+.aet-doc-card p, .aet-doc-card li { color: var(--aet-color-text-muted); line-height: 1.55; }
+.aet-doc-card strong { color: var(--aet-color-text); }
+.aet-doc-card--do { border-top: calc(var(--aet-border-width-strong) * 2) solid var(--aet-color-success); }
+.aet-doc-card--dont { border-top: calc(var(--aet-border-width-strong) * 2) solid var(--aet-color-danger); }
+
+/* ---------- código ---------- */
+.aet-doc-code {
+  margin-top: var(--aet-space-6);
+  background: var(--aet-color-surface-sunken);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-lg);
+  overflow: hidden;
+}
+.aet-doc-code-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--aet-space-2) var(--aet-space-4);
+  border-bottom: var(--aet-border-width) solid var(--aet-color-surface-border);
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-text-muted);
+}
+.aet-doc-code-head button {
+  font: inherit; cursor: pointer;
+  padding: var(--aet-space-1) var(--aet-space-3);
+  color: var(--aet-color-text);
+  background: var(--aet-color-surface-raised);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-md);
+}
+.aet-doc-code pre {
+  margin: 0; padding: var(--aet-space-4); overflow-x: auto;
+  font-family: var(--aet-font-mono); font-size: var(--aet-size-sm);
+  line-height: 1.6; color: var(--aet-color-text);
+  background: transparent;
+}
+.aet-doc-code pre code { color: inherit; font-family: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aet-doc, .aet-doc * { transition: none !important; animation: none !important; }
+}
+@media (forced-colors: active) {
+  .aet-doc, .aet-doc-card, .aet-doc-code {
+    background: Canvas; color: CanvasText; border-color: CanvasText;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+}

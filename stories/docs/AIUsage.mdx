@@ -1,43 +1,11 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { En, Pt } from './Locale.jsx';
+import AIUsage from './pages/AIUsage.jsx';
 
 <Meta title="AI Usage" />
 
-<En>
-
-# Building with AI
-
-AETHER was designed to be consumed by agents: explicit contracts, semantic
-tokens, verifiable rules. Create by hand or with AI — beautiful, consistent,
-standardized, easy.
-
-1. **Read `AGENTS.md`** — invariants, prohibitions, verification commands.
-2. **Use `aet-*` components**; never recreate button/input/card with divs.
-   Changing language means changing `data-aether-language`, not markup.
-3. **Semantic tokens only** (`--aet-*`). Literal hex where a token exists is a
-   defect; propose the missing token instead of inventing a color.
-4. **Never hand-edit `tokens/aether.css`** — edit the DTCG JSON and regenerate.
-5. **Respect each language's refusals** (`docs/linguagens/*.md`).
-6. **Prove, don't claim:** `npm test` plus a visual pass in all four languages
-   and both themes before calling anything done.
-
-</En>
-<Pt>
-
-# Criando com IA
-
-O AETHER foi desenhado para ser consumido por agentes: contratos explícitos,
-tokens semânticos, regras verificáveis. Criar à mão ou com IA — bonito,
-consistente, padronizado, fácil.
-
-1. **Leia `AGENTS.md`** — invariantes, proibições, comandos de verificação.
-2. **Use os componentes `aet-*`**; nunca recrie botão/input/card com divs.
-   Mudar de linguagem é mudar `data-aether-language`, não o markup.
-3. **Só tokens semânticos** (`--aet-*`). Hex literal onde existe token é defeito;
-   proponha o token que falta em vez de inventar a cor.
-4. **Nunca edite `tokens/aether.css` à mão** — edite o JSON DTCG e regenere.
-5. **Respeite as recusas de cada linguagem** (`docs/linguagens/*.md`).
-6. **Prove, não afirme:** `npm test` e conferência visual nas quatro linguagens
-   e nos dois temas antes de dizer que está pronto.
-
-</Pt>
+{/* A página inteira vive em ./pages/AIUsage.jsx (+ ai-usage.css) sobre a
+    casca compartilhada ./pages/DocsShell.jsx: veste linguagem/tema da
+    toolbar via data-aether-*, EN padrão e pt-BR pelo parâmetro globals
+    da URL (hooks do preview-api não rodam em MDX). O do/don't usa os
+    componentes aet-* de verdade. */}
+<AIUsage />

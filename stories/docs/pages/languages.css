@@ -1,0 +1,213 @@
+/*
+ * AETHER — página Languages (Storybook docs). Prefixo próprio aet-lang-*.
+ * Só tokens semânticos --aet-*, nenhum hex literal. Cada espécime carrega
+ * data-aether-language/mode/theme no contêiner: quem veste é o token da
+ * linguagem, não regra local por linguagem (única exceção: os blobs de
+ * profundidade atrás do Glass, color-mix a 40% com o bg — mesmo teto de
+ * contraste provado na Introduction).
+ */
+
+.aet-lang-grid {
+  display: grid; gap: var(--aet-space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  margin-top: var(--aet-space-6);
+}
+.aet-lang-card {
+  display: flex; flex-direction: column;
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-lg);
+  overflow: hidden;
+  background: var(--aet-color-surface);
+}
+.aet-lang-card-body { padding: var(--aet-space-4); display: grid; gap: var(--aet-space-3); align-content: start; }
+.aet-lang-card-body h3 {
+  font-family: var(--aet-font-display);
+  font-size: var(--aet-size-xl);
+  font-weight: var(--aet-type-display-weight);
+  letter-spacing: var(--aet-type-display-tracking);
+}
+.aet-lang-tagline {
+  font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-text-muted);
+}
+.aet-lang-card-body p { line-height: 1.55; }
+.aet-lang-facts { display: grid; gap: var(--aet-space-2); }
+.aet-lang-facts li { color: var(--aet-color-text-muted); line-height: 1.5; }
+.aet-lang-facts strong { color: var(--aet-color-text); }
+.aet-lang-card-body code, .aet-lang-mode code, .aet-lang-caption code {
+  font-size: var(--aet-size-sm);
+  color: var(--aet-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- espécime ---------- */
+.aet-lang-specimen {
+  position: relative; overflow: hidden;
+  color: var(--aet-color-text);
+  background: var(--aet-color-bg);
+  font-family: var(--aet-font-body, var(--aet-font-sans));
+  transition: background-color var(--aet-duration-slow) var(--aet-ease-out),
+    color var(--aet-duration-slow) var(--aet-ease-out);
+}
+.aet-lang-specimen[data-aether-language="fun"] {
+  background:
+    repeating-linear-gradient(-45deg,
+      color-mix(in srgb, var(--aet-color-accent) 7%, transparent) 0 14px,
+      transparent 14px 28px),
+    var(--aet-color-bg);
+}
+.aet-lang-specimen[data-aether-language="mdl"] {
+  background:
+    radial-gradient(32rem 18rem at 8% -6%,
+      color-mix(in srgb, var(--aet-color-accent-soft) 55%, transparent), transparent 62%),
+    var(--aet-color-bg);
+}
+.aet-lang-blob { position: absolute; pointer-events: none; filter: blur(3rem); border-radius: 50%; }
+.aet-lang-blob--accent {
+  width: 22rem; height: 22rem; top: -10rem; left: -6rem;
+  background: color-mix(in srgb, var(--aet-color-accent) 40%, var(--aet-color-bg));
+}
+.aet-lang-blob--info {
+  width: 18rem; height: 18rem; top: -7rem; right: -5rem;
+  background: color-mix(in srgb, var(--aet-color-info) 40%, var(--aet-color-bg));
+}
+.aet-lang-blob--warning {
+  width: 16rem; height: 16rem; bottom: -9rem; left: 32%;
+  background: color-mix(in srgb, var(--aet-color-warning) 40%, var(--aet-color-bg));
+}
+
+.aet-lang-screen {
+  position: relative;
+  display: flex; flex-direction: column; gap: var(--aet-layout-stack-gap);
+  padding: var(--aet-space-4);
+}
+.aet-lang-screen--small { gap: var(--aet-space-3); }
+
+/* Painel da mini-tela: vidro no Glass, sólido nas outras — decisão do
+   token de efeito (opacidade/blur), igual ao painel da Introduction. */
+.aet-lang-panel {
+  position: relative;
+  background: var(--aet-color-surface);
+  background: color-mix(in srgb, var(--aet-color-surface)
+    calc(var(--aet-effect-surface-opacity, 1) * 100%), transparent);
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
+  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-lg);
+  box-shadow: var(--aet-shadow-card);
+  padding: var(--aet-layout-card-pad-y) var(--aet-layout-card-pad-x);
+}
+.aet-lang-panel::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--aet-color-specular)
+      calc(var(--aet-effect-highlight-opacity, 0) * 100%), transparent),
+    transparent 46%);
+}
+.aet-lang-panel h4, .aet-lang-screen h4 {
+  font-family: var(--aet-font-display);
+  font-size: var(--aet-size-lg);
+  font-weight: var(--aet-type-display-weight);
+  letter-spacing: var(--aet-type-display-tracking);
+  line-height: 1.15;
+}
+.aet-lang-panel p { margin-top: var(--aet-space-1); font-weight: var(--aet-weight-medium); }
+.aet-lang-kpi-label {
+  font-family: var(--aet-font-display);
+  font-size: var(--aet-size-xs); font-weight: var(--aet-type-label-weight);
+  letter-spacing: var(--aet-type-label-tracking);
+  text-transform: var(--aet-type-label-transform);
+}
+.aet-lang-kpi-value {
+  font-family: var(--aet-font-display);
+  font-size: 1.75rem; font-weight: var(--aet-type-display-weight);
+  letter-spacing: var(--aet-type-display-tracking); line-height: 1.1;
+  margin: var(--aet-space-1) 0 var(--aet-space-2);
+}
+.aet-lang-progress { margin-top: var(--aet-space-3); }
+.aet-lang-row {
+  display: flex; align-items: center; gap: var(--aet-space-3); flex-wrap: wrap;
+}
+.aet-lang-row--between { justify-content: space-between; }
+
+/* ---------- modos ---------- */
+.aet-lang-subhead {
+  margin-top: var(--aet-space-8);
+  font-family: var(--aet-font-display);
+  font-size: var(--aet-size-lg);
+  font-weight: var(--aet-type-display-weight);
+  letter-spacing: var(--aet-type-display-tracking);
+}
+.aet-lang-modes {
+  display: grid; gap: var(--aet-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  margin-top: var(--aet-space-4);
+}
+.aet-lang-modes--glass {
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+}
+.aet-lang-mode { display: grid; gap: var(--aet-space-2); align-content: start; }
+.aet-lang-mode .aet-lang-specimen {
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-lg);
+}
+.aet-lang-mode h3 { font-size: var(--aet-size-lg); font-weight: var(--aet-weight-semibold); }
+.aet-lang-mode p { color: var(--aet-color-text-muted); line-height: 1.55; }
+
+/* ---------- eixos ---------- */
+.aet-lang-axis-controls {
+  display: flex; flex-wrap: wrap; gap: var(--aet-space-4) var(--aet-space-8);
+  margin-top: var(--aet-space-6);
+}
+.aet-lang-axis-group { display: flex; align-items: center; gap: var(--aet-space-2); }
+.aet-lang-axis-group > span {
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-text-muted);
+  margin-right: var(--aet-space-1);
+}
+.aet-lang-axis-group button {
+  font: inherit; cursor: pointer;
+  padding: var(--aet-space-1) var(--aet-space-3);
+  color: var(--aet-color-text);
+  background: var(--aet-color-surface);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-pill);
+}
+.aet-lang-axis-group button[aria-pressed="true"] {
+  background: var(--aet-color-accent);
+  color: var(--aet-color-on-accent);
+  border-color: var(--aet-color-accent);
+  font-weight: var(--aet-weight-semibold);
+}
+.aet-lang-specimen--axis {
+  margin-top: var(--aet-space-4);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-lg);
+}
+.aet-lang-caption { margin-top: var(--aet-space-3); }
+.aet-lang-axes-cards {
+  display: grid; gap: var(--aet-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  margin-top: var(--aet-space-6);
+}
+.aet-lang-axes-cards article {
+  padding: var(--aet-space-4);
+  background: var(--aet-color-surface);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-lg);
+  box-shadow: var(--aet-shadow-card, none);
+}
+.aet-lang-axes-cards h3 {
+  font-size: var(--aet-size-lg); font-weight: var(--aet-weight-semibold);
+  margin-bottom: var(--aet-space-2);
+}
+.aet-lang-axes-cards p { color: var(--aet-color-text-muted); line-height: 1.55; overflow-wrap: anywhere; }
+
+@media (forced-colors: active) {
+  .aet-lang-specimen, .aet-lang-panel, .aet-lang-card, .aet-lang-axes-cards article {
+    background: Canvas; color: CanvasText; border-color: CanvasText;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .aet-lang-blob { display: none; }
+}

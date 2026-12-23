@@ -1,0 +1,108 @@
+/*
+ * AETHER — AI Usage (docs). Prefixo próprio aet-ai-*; só tokens
+ * semânticos --aet-*, nenhum hex. A casca (hero/seções/cards/código)
+ * vem de docs.css; aqui só o que é específico desta página.
+ */
+
+.aet-ai-rule-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.75rem; height: 1.75rem; margin-bottom: var(--aet-space-3);
+  font-family: var(--aet-font-mono); font-size: var(--aet-size-sm);
+  font-weight: var(--aet-weight-semibold);
+  color: var(--aet-color-on-accent); background: var(--aet-color-accent);
+  border-radius: var(--aet-radius-pill);
+}
+
+.aet-ai-link-card {
+  display: block; text-decoration: none;
+  transition: transform var(--aet-duration-fast, 120ms) var(--aet-ease-out),
+    border-color var(--aet-duration-fast, 120ms) var(--aet-ease-out);
+}
+.aet-ai-link-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--aet-color-border-strong);
+  text-decoration: none;
+}
+.aet-ai-link-card h3 { font-family: var(--aet-font-mono); font-size: var(--aet-size-md); }
+.aet-ai-link-card .aet-ai-link-arrow { color: var(--aet-color-link); font-weight: var(--aet-weight-semibold); }
+
+.aet-ai-code-grid {
+  display: grid; gap: var(--aet-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  align-items: start;
+}
+.aet-ai-code-grid .aet-doc-code { margin-top: 0; }
+.aet-ai-code-note {
+  margin-top: var(--aet-space-3); color: var(--aet-color-text-muted);
+  font-size: var(--aet-size-sm); line-height: 1.55;
+}
+
+.aet-ai-verdict {
+  display: inline-flex; align-items: center; gap: var(--aet-space-2);
+  margin-bottom: var(--aet-space-4);
+  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  letter-spacing: var(--aet-type-label-tracking); text-transform: uppercase;
+}
+.aet-ai-verdict--do { color: var(--aet-color-success); }
+.aet-ai-verdict--dont { color: var(--aet-color-danger); }
+.aet-ai-stage {
+  display: flex; flex-direction: column; gap: var(--aet-space-4);
+  padding: var(--aet-space-6);
+  background: var(--aet-color-bg);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-md);
+}
+.aet-ai-stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aet-space-3); }
+.aet-ai-why { margin-top: var(--aet-space-4); display: grid; gap: var(--aet-space-2); }
+.aet-ai-why li { padding-left: var(--aet-space-4); position: relative; }
+.aet-ai-why li::before {
+  content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.4rem; height: 0.4rem; border-radius: var(--aet-radius-pill);
+  background: var(--aet-color-accent);
+}
+.aet-doc-card--dont .aet-ai-why li::before { background: var(--aet-color-danger); }
+.aet-doc-card--do .aet-ai-why li::before { background: var(--aet-color-success); }
+
+/* O "don't" é propositalmente um div fingindo ser botão: sem foco, sem
+   papel, sem estado. Tokens só para não quebrar o contrato da página. */
+.aet-ai-fake-button {
+  display: inline-block; padding: var(--aet-space-2) var(--aet-space-4);
+  color: var(--aet-color-text-muted);
+  border: var(--aet-border-width) dashed var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-sm);
+  cursor: pointer; user-select: none;
+}
+.aet-ai-fake-input {
+  font: inherit; width: 100%; max-width: 20rem;
+  padding: var(--aet-space-2) var(--aet-space-3);
+  color: var(--aet-color-text); background: var(--aet-color-input-bg, var(--aet-color-surface));
+  border: var(--aet-border-width) dashed var(--aet-color-border-strong);
+  border-radius: var(--aet-radius-sm);
+}
+.aet-ai-fake-input::placeholder { color: var(--aet-color-text-muted); }
+
+.aet-ai-checklist { display: grid; gap: var(--aet-space-3); margin-top: var(--aet-space-6); }
+.aet-ai-checklist li {
+  display: flex; gap: var(--aet-space-3); align-items: baseline;
+  padding: var(--aet-space-4) var(--aet-space-6);
+  background: var(--aet-color-surface);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-radius-md);
+  color: var(--aet-color-text-muted); line-height: 1.55;
+}
+.aet-ai-checklist strong { color: var(--aet-color-text); }
+.aet-ai-check {
+  flex: none; font-weight: var(--aet-weight-semibold); color: var(--aet-color-success);
+}
+
+.aet-ai-footer {
+  display: flex; flex-wrap: wrap; gap: var(--aet-space-3) var(--aet-space-6);
+  padding-top: var(--aet-space-6);
+  border-top: var(--aet-border-width) solid var(--aet-color-surface-border);
+  font-size: var(--aet-size-sm); color: var(--aet-color-text-muted);
+}
+
+@media (forced-colors: active) {
+  .aet-ai-stage, .aet-ai-checklist li { background: Canvas; color: CanvasText; border-color: CanvasText; }
+  .aet-ai-rule-num { background: Highlight; color: HighlightText; }
+}
