@@ -18,7 +18,7 @@ feedback e identidade conforme a linguagem, sem mudar a API.
 Tema (`dark`/`light`) e densidade (`comfortable`/`compact`) são eixos ortogonais:
 combinam com qualquer linguagem. Trocar de linguagem não é trocar de tema.
 
-📖 **Storybook:** https://leocalazans.github.io/aether/ — inclui o experimento
+📖 **Storybook:** https://aether-storybook.vercel.app/ — inclui o experimento
 "Mesma tela, 4 linguagens": o mesmo dashboard nas quatro linguagens (+ Fun cartoon),
 provando o Core único.
 
@@ -111,7 +111,7 @@ Regra de ouro: **nenhum hex literal onde existe token.**
 | Layout | `aet-card`, `aet-dialog` (`show()`/`close()`), `aet-divider` |
 
 Exemplos vivos de todos, com variantes e estados, no
-[Storybook](https://leocalazans.github.io/aether/).
+[Storybook](https://aether-storybook.vercel.app/).
 
 ## Documentação
 
@@ -131,12 +131,12 @@ npm ci                    # instala exatamente o lockfile
 npm run build:tokens      # regenera tokens/aether.css a partir do JSON DTCG
 npm test                  # contratos dos componentes + contraste AA
 npm run storybook         # http://localhost:6006
-npm run build-storybook   # build estático (publicado no GitHub Pages)
+npm run build-storybook   # build estático (publicado na Vercel)
 ```
 
 CI (`.github/workflows/ci.yml`) roda em push/PR: paridade de tokens
 (`git diff --exit-code tokens/aether.css`), testes e build do Storybook. Push na
-`main` publica o Storybook no GitHub Pages (`.github/workflows/pages.yml`).
+Deploy do Storybook na Vercel a cada push na `main` (`vercel.json`; o build roda os testes antes, então teste vermelho não publica). Os workflows do GitHub Actions ficam manuais enquanto a conta estiver bloqueada por billing.
 
 ## Licença
 
