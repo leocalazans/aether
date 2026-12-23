@@ -1,5 +1,11 @@
 # AETHER
 
+[![npm](https://img.shields.io/npm/v/aether-ds.svg)](https://www.npmjs.com/package/aether-ds) [![license](https://img.shields.io/npm/l/aether-ds.svg)](LICENSE) [![components](https://img.shields.io/badge/components-68-blue.svg)](https://aether-ten-hazel.vercel.app/storybook/) [![WCAG](https://img.shields.io/badge/WCAG-2.2%20AA-green.svg)](https://aether-ten-hazel.vercel.app/storybook/)
+
+```bash
+npm install aether-ds
+```
+
 **One Core. Four design languages.** Build interfaces by hand or with AI and get
 results that are **beautiful, consistent, standardized and easy** — every time.
 
@@ -27,7 +33,7 @@ variant and state, in English (default) and pt-BR, plus the experiment
 
 ## Why AETHER
 
-- **One contract, four identities** — 23 framework-agnostic Web Components
+- **One contract, four identities** — 68 framework-agnostic Web Components
   (`aet-*`) that work in plain HTML, React, Vue, Svelte or anything that renders
   custom elements.
 - **Tokens with roles, not values** — DTCG design tokens (`$value`/`$type`/
@@ -130,16 +136,16 @@ Golden rule: **no literal hex where a token exists.**
 
 ## Components
 
-23 `aet-*` Web Components, one contract across all four languages:
+68 `aet-*` Web Components, one contract across all four languages:
 
 | Category | Components |
 |---|---|
-| Actions | `aet-button` (variant primary/secondary/ghost/danger, size sm/md/lg, disabled, loading) |
-| Forms | `aet-input`, `aet-textarea`, `aet-select`, `aet-checkbox`, `aet-switch`, `aet-radio` (label/name/value/disabled) |
-| Feedback | `aet-alert` (info/success/warning/danger), `aet-badge`, `aet-toast` (+ `toast()` function), `aet-progress` (value/max), `aet-skeleton`, `aet-empty-state`, `aet-tooltip` |
-| Navigation | `aet-nav`, `aet-breadcrumb`, `aet-pagination` (total/current, emits `aet-page-change`), `aet-tabs` + `aet-tab` |
-| Data | `aet-table`, `aet-avatar` (initials/src) |
-| Layout | `aet-card`, `aet-dialog` (`show()`/`close()`), `aet-divider` |
+| Actions | `aet-button`, `aet-icon-button`, `aet-link`, `aet-chip`, `aet-tag`, `aet-segmented-control`, `aet-toggle-group` |
+| Forms | `aet-input`, `aet-textarea`, `aet-select`, `aet-checkbox`, `aet-switch`, `aet-radio`, `aet-slider`, `aet-number-input`, `aet-combobox`, `aet-date-picker`, `aet-time-picker`, `aet-calendar`, `aet-color-picker`, `aet-file-upload`, `aet-rating`, `aet-form-field`, `aet-rich-text`, `aet-signature-pad` |
+| Feedback | `aet-alert`, `aet-banner`, `aet-badge`, `aet-toast`, `aet-progress`, `aet-spinner`, `aet-skeleton`, `aet-empty-state`, `aet-tooltip`, `aet-popover` |
+| Navigation | `aet-nav`, `aet-bottom-navigation`, `aet-breadcrumb`, `aet-pagination`, `aet-tabs`, `aet-menu`, `aet-dropdown-menu`, `aet-context-menu`, `aet-command-palette`, `aet-stepper`, `aet-tree` |
+| Data | `aet-table`, `aet-data-grid`, `aet-list`, `aet-avatar`, `aet-avatar-group`, `aet-stat`, `aet-chart`, `aet-timeline`, `aet-kanban`, `aet-code-block`, `aet-qr-code`, `aet-kbd` |
+| Layout | `aet-card`, `aet-dialog`, `aet-drawer`, `aet-accordion`, `aet-carousel`, `aet-split-pane`, `aet-scroll-area`, `aet-divider`, `aet-image`, `aet-text`, `aet-heading` |
 
 Live examples of all of them, with variants and states, in the
 [Storybook](https://aether-ten-hazel.vercel.app/storybook/).
