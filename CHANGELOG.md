@@ -86,7 +86,7 @@ perderam na tradução entre a conversa de desenho e a de execução (história 
 
 ### Changed
 
-- Pacote renomeado de `@aether/tokens` para **`@aether/design-system`**, com exports
+- Pacote renomeado de `@aether/tokens` para **`aether-ds`**, com exports
   `.` (componentes), `./css` e `./tokens.css` (tokens), `./components.css` e
   `./tokens` (JSON DTCG).
 - Variáveis CSS primárias agora são `--aet-*`, com **aliases `--aether-*`** mantidos

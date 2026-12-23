@@ -6,7 +6,7 @@
  * options.duration: ms até sumir (padrão 5000; 0 = fica até fechar).
  * Retorna o item do toast (com .dismiss()).
  *
- *   import { toast } from '@aether/design-system/toast';
+ *   import { toast } from 'aether-ds/toast';
  *   toast('Ordem salva', 'success');
  *   toast('Ordem salva', { variant: 'success', duration: 3000 });
  */

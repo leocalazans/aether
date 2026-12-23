@@ -48,15 +48,15 @@ variant and state, in English (default) and pt-BR, plus the experiment
 ### npm
 
 ```bash
-npm install @aether/design-system
+npm install aether-ds
 ```
 
 ### CDN (no build step)
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@aether/design-system@1.1.0/tokens/aether.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@aether/design-system@1.1.0/src/components.css" />
-<script type="module" src="https://cdn.jsdelivr.net/npm/@aether/design-system@1.1.0/src/index.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aether-ds@1.1.0/tokens/aether.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aether-ds@1.1.0/src/components.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/aether-ds@1.1.0/src/index.js"></script>
 ```
 
 ## Usage
@@ -64,9 +64,9 @@ npm install @aether/design-system
 ### With npm / a bundler
 
 ```js
-import '@aether/design-system/css';            // tokens (--aet-* + --aether-* aliases)
-import '@aether/design-system/components.css'; // component styles
-import '@aether/design-system';                // registers the aet-* elements
+import 'aether-ds/css';            // tokens (--aet-* + --aether-* aliases)
+import 'aether-ds/components.css'; // component styles
+import 'aether-ds';                // registers the aet-* elements
 ```
 
 ```html
@@ -195,7 +195,7 @@ eixos ortogonais, combináveis com qualquer linguagem via atributos
 `data-aether-*` no `<html>` ou em qualquer subárvore.
 
 São 23 Web Components `aet-*` sem dependências de runtime, utilizáveis com npm
-(`npm install @aether/design-system`), via CDN ou em HTML puro, sem build.
+(`npm install aether-ds`), via CDN ou em HTML puro, sem build.
 Exemplos vivos de todos os componentes — em inglês (padrão) e pt-BR — estão no
 [Storybook](https://aether-ten-hazel.vercel.app/), publicado na Vercel a cada
 push na `main`, com os testes rodando no build. A documentação detalhada
