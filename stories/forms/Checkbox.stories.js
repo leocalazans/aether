@@ -1,25 +1,56 @@
 import { stack, section } from '../_helpers.js';
 
-export default {
-  title: 'Forms/Checkbox',
-  tags: ['autodocs'],
-  argTypes: {
-    label: { control: 'text' },
-    checked: { control: 'boolean' },
-    disabled: { control: 'boolean' },
+// i18n: local copy, English by default, pt-BR via the `locale` global.
+const copy = {
+  en: {
+    label: 'Send estimate via WhatsApp',
+    section: 'Customer notifications',
+    reminder: 'Send service reminder',
+    survey: 'Satisfaction survey (not available on this plan)',
   },
-  args: { label: 'Enviar orçamento por WhatsApp', checked: true, disabled: false },
-  render: ({ label, checked, disabled }) =>
-    `<aet-checkbox label="${label}" name="whatsapp"${checked ? ' checked' : ''}${disabled ? ' disabled' : ''}></aet-checkbox>`,
+  'pt-BR': {
+    label: 'Enviar orçamento por WhatsApp',
+    section: 'Notificações ao cliente',
+    reminder: 'Enviar lembrete de revisão',
+    survey: 'Pesquisa de satisfação (indisponível no plano)',
+  },
+};
+
+const t = (globals) => copy[globals?.locale] ?? copy.en;
+
+export default {
+  title: 'Components/Forms/Checkbox',
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: 'Independent on/off choice that is confirmed later — for immediate effect, use Switch.',
+      },
+    },
+  },
+  argTypes: {
+    label: { control: 'text', description: 'Visible label, always associated with the control. Defaults to the active locale.' },
+    checked: { control: 'boolean', description: 'Whether the option starts selected.' },
+    disabled: { control: 'boolean', description: 'Disables interaction.' },
+  },
+  args: { label: copy.en.label, checked: true, disabled: false },
+  render: ({ label, checked, disabled }, { globals }) => {
+    const c = t(globals);
+    const text = label === copy.en.label ? c.label : label;
+    return `<aet-checkbox label="${text}" name="whatsapp"${checked ? ' checked' : ''}${disabled ? ' disabled' : ''}></aet-checkbox>`;
+  },
 };
 
 export const Playground = {};
 
-export const Grupo = {
-  render: () => stack(
-    section('Notificações ao cliente', stack(`
-      <aet-checkbox label="Enviar orçamento por WhatsApp" name="notif-whatsapp" checked></aet-checkbox>
-      <aet-checkbox label="Enviar lembrete de revisão" name="notif-revisao"></aet-checkbox>
-      <aet-checkbox label="Pesquisa de satisfação (indisponível no plano)" name="notif-pesquisa" disabled></aet-checkbox>`)),
-  ),
+export const Group = {
+  render: (args, { globals }) => {
+    const c = t(globals);
+    return stack(
+      section(c.section, stack(`
+        <aet-checkbox label="${c.label}" name="notif-whatsapp" checked></aet-checkbox>
+        <aet-checkbox label="${c.reminder}" name="notif-reminder"></aet-checkbox>
+        <aet-checkbox label="${c.survey}" name="notif-survey" disabled></aet-checkbox>`)),
+    );
+  },
 };
