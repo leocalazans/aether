@@ -16,7 +16,11 @@ nativo seu a partir dela. Arquitetura e comparação de stacks:
 
 Ou seja: o programa é um executável nativo com janela nativa. Nada de
 Tauri/Electron/WebView simulando web — é o oposto disso. A janela que abre
-é uma janela do Windows de verdade, desenhada pela GPU.
+é uma janela do Windows de verdade, desenhada pela GPU. O demo tenta o
+renderer **wgpu (DX12/Vulkan)** primeiro e cai para **glow (OpenGL)** como
+fallback — driver de vídeo antigo (provado numa Intel HD com driver de
+2012) quebra a criação de contexto OpenGL; `--renderer=glow|wgpu` força um
+deles e tudo é registrado em `aether-demo.log` ao lado do exe.
 
 O modelo do egui é *immediate mode*: a cada quadro, seu código descreve a
 interface ("desenha um botão aqui, um card ali") e a biblioteca resolve

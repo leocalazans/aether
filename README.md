@@ -215,6 +215,26 @@ publishes. Vercel CI (beta, via Turborepo) runs `test`, `build-storybook` and `b
 as CI tasks; the GitHub Actions workflows stay manual while the account is
 billing-blocked.
 
+## Code signing policy
+
+Windows binaries published in
+[GitHub Releases](https://github.com/leocalazans/aether/releases) (currently
+the native Rust demo, `aether-demo.exe`) follow this policy:
+
+- Releases are built from the public source in this repository; the
+  SHA-256 of every published binary is listed on its release page so anyone
+  can verify the download.
+- Only the project maintainer (Leonardo Calazans, [@leocalazans](https://github.com/leocalazans))
+  approves and publishes releases. The maintainer account uses
+  multi-factor authentication (MFA).
+- Free code signing provided by [SignPath.io](https://signpath.io),
+  certificate by [SignPath Foundation](https://signpath.org) —
+  **application in progress**: binaries are **not signed yet**. Until
+  signing is active, Windows may show an "unknown publisher" SmartScreen
+  warning (More info → Run anyway). Never disable your antivirus to run
+  AETHER binaries; if in doubt, build from source instead.
+- Privacy: the demo collects no data and makes no network requests.
+
 ## License
 
 MIT © 2026 Leonardo Calazans. See [`LICENSE`](./LICENSE).

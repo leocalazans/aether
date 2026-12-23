@@ -37,9 +37,19 @@ O demo troca linguagem/tema/densidade e os modos contextuais: Fun
 (cartoon/editorial/geometric/pop) só no Fun, Glass (liquid/aero) só no
 Glass. Explicação completa: [`../../docs/RUST-EXPLICADO.md`](../../docs/RUST-EXPLICADO.md).
 
-Não provado aqui: abrir a janela (ambiente sem display) e o alvo Windows
-(o código é o mesmo; `windows_subsystem = "windows"` já está no demo para
-não abrir console em release). O primeiro `cargo run` no seu PC fecha isso.
+Não provado aqui: abrir a janela (ambiente sem display). No Windows do Leo
+o exe cross-compilado falhou ao criar contexto OpenGL (GPU Intel HD com
+driver de 2012, sem `WGL_EXT_create_context_es2_profile`) e o erro era
+invisível — daí a correção abaixo.
+
+## Renderer: wgpu primeiro, glow como fallback
+
+O demo tenta **wgpu (DX12/Vulkan no Windows)** primeiro e cai para
+**glow (OpenGL)** se falhar — driver antigo costuma quebrar o OpenGL, não
+o DX12. Para forçar um: `cargo run -p aether-demo -- --renderer=glow`
+(ou `--renderer=wgpu`). Toda tentativa/erro/panic vai para
+`aether-demo.log` ao lado do executável. Build de diagnóstico, com console
+visível: `cargo run -p aether-demo --features diagnostico --release`.
 
 ## Estrutura
 

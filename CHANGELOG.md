@@ -2,6 +2,15 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
+## [Unreleased]
+
+### Fixed
+
+- **Demo Rust nativo**: renderer wgpu (DX12/Vulkan) primeiro com fallback
+  glow (OpenGL), log em `aether-demo.log`, panic hook e feature
+  `diagnostico` com console — corrige o exe que não abria janela em GPU
+  com driver antigo (erro Glutin/WGL invisível).
+
 ## [1.6.0] — 2026-12-23
 
 ### Added

@@ -7,8 +7,13 @@
 //!
 //! Rodar: `cargo run -p aether-demo` (ver native/rust/README.md).
 
-// Sem console extra no Windows em build release.
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+// Sem console extra no Windows em build release — exceto no build de
+// diagnostico (feature `diagnostico`), que mantem o console visivel para
+// mostrar por que a janela nao abriu.
+#![cfg_attr(
+    all(not(debug_assertions), not(feature = "diagnostico")),
+    windows_subsystem = "windows"
+)]
 
 use aether_native::tokens::{
     base, fun_mode_theme, glass_mode_theme, theme, FunMode, GlassMode, Language, Theme,
@@ -19,7 +24,33 @@ use aether_native::{
 };
 use egui::{RichText, Vec2};
 
+/// Log de diagnostico: arquivo `aether-demo.log` ao lado do exe + stderr.
+/// Existe porque com `windows_subsystem = "windows"` qualquer erro/panic
+/// some sem deixar rastro — foi assim que o exe "nao abriu" em silencio
+/// (GPU Intel HD com driver de 2012, sem WGL_EXT_create_context_es2_profile).
+fn log_line(msg: &str) {
+    use std::io::Write;
+    let secs = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let line = format!("[{secs}] {msg}");
+    eprintln!("{line}");
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            if let Ok(mut f) = std::fs::OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(dir.join("aether-demo.log"))
+            {
+                let _ = writeln!(f, "{line}");
+            }
+        }
+    }
+}
+
 struct DemoApp {
+    logged_first_frame: bool,
     language: Language,
     dark: bool,
     fun_mode: Option<FunMode>,
@@ -33,6 +64,7 @@ struct DemoApp {
 impl Default for DemoApp {
     fn default() -> Self {
         Self {
+            logged_first_frame: false,
             language: Language::Glass,
             dark: true,
             fun_mode: None,
@@ -57,6 +89,10 @@ impl DemoApp {
 
 impl eframe::App for DemoApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        if !self.logged_first_frame {
+            self.logged_first_frame = true;
+            log_line("primeiro frame desenhado");
+        }
         let theme = self.current_theme();
         let control = if self.compact {
             CONTROL_COMPACT
@@ -251,17 +287,70 @@ impl eframe::App for DemoApp {
     }
 }
 
-fn main() -> eframe::Result {
-    let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default()
-            .with_title("AETHER nativo — Rust/egui (sem webview)")
-            .with_inner_size(Vec2::new(880.0, 640.0))
-            .with_min_inner_size(Vec2::new(560.0, 420.0)),
-        ..Default::default()
+fn main() {
+    // Panic nao pode sumir: registra mensagem + backtrace no log.
+    std::panic::set_hook(Box::new(|info| {
+        log_line(&format!("PANIC: {info}"));
+        log_line(&format!(
+            "backtrace:
+{}",
+            std::backtrace::Backtrace::force_capture()
+        ));
+    }));
+
+    let args: Vec<String> = std::env::args().collect();
+    log_line(&format!(
+        "aether-demo iniciando (args: {:?}, diagnostico: {})",
+        &args[1..],
+        cfg!(feature = "diagnostico")
+    ));
+
+    // Ordem de renderer: wgpu (DX12/Vulkan no Windows) primeiro — o glow
+    // (OpenGL) falha em driver antigo/VM (provado: Intel HD driver 2012,
+    // "extension to create ES context with wgl is not present").
+    // `--renderer=glow|wgpu` forca um so.
+    let forced = args.iter().find_map(|a| a.strip_prefix("--renderer="));
+    let order: &[(&str, eframe::Renderer)] = match forced {
+        Some("glow") => &[("glow (OpenGL)", eframe::Renderer::Glow)],
+        Some("wgpu") => &[("wgpu (DX12/Vulkan)", eframe::Renderer::Wgpu)],
+        _ => &[
+            ("wgpu (DX12/Vulkan)", eframe::Renderer::Wgpu),
+            ("glow (OpenGL)", eframe::Renderer::Glow),
+        ],
     };
-    eframe::run_native(
-        "aether-demo",
-        options,
-        Box::new(|_cc| Ok(Box::new(DemoApp::default()))),
-    )
+
+    let mut last_err = None;
+    for (name, renderer) in order {
+        log_line(&format!("tentando renderer {name}..."));
+        let options = eframe::NativeOptions {
+            renderer: *renderer,
+            viewport: egui::ViewportBuilder::default()
+                .with_title("AETHER nativo — Rust/egui (sem webview)")
+                .with_inner_size(Vec2::new(880.0, 640.0))
+                .with_min_inner_size(Vec2::new(560.0, 420.0)),
+            ..Default::default()
+        };
+        match eframe::run_native(
+            "aether-demo",
+            options,
+            Box::new(|_cc| {
+                log_line("janela criada, app inicializado");
+                Ok(Box::new(DemoApp::default()))
+            }),
+        ) {
+            Ok(()) => {
+                log_line(&format!("encerrado normalmente (renderer {name})"));
+                return;
+            }
+            Err(e) => {
+                log_line(&format!("renderer {name} FALHOU: {e}"));
+                last_err = Some(e);
+            }
+        }
+    }
+    log_line(&format!(
+        "nenhum renderer funcionou; ultimo erro: {:?}",
+        last_err
+    ));
+    std::process::exit(1);
 }
