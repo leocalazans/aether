@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs/Acessibilidade" />
+
+# Acessibilidade
+
+Acessibilidade é requisito do Core — igual nas quatro linguagens, nos dois temas e nas
+duas densidades. Linguagem nenhuma pode "comprar" beleza pagando com exclusão.
+
+## Piso: WCAG 2.2 AA
+
+- **Contraste:** texto normal ≥ **4.5:1**; texto grande (≥ 24px ou ≥ 18.66px bold) e
+  ícones ≥ **3:1**. Os pares de tokens são testados automaticamente em todas as
+  combinações linguagem × tema — tema claro só entra com paridade de contraste provada.
+- **Estado nunca só por cor:** sempre cor + ícone + texto (alertas, badges, validação).
+- **Foco visível:** todo elemento interativo mostra foco perceptível, em qualquer
+  linguagem — inclusive no Minimal monocromático.
+- **Teclado completo:** tabs, dialog (foco preso, Esc fecha, foco volta ao gatilho),
+  pagination, menus — tudo operável sem mouse.
+- **Labels reais:** input, select, checkbox, switch e radio têm label associado;
+  placeholder não é label.
+- **Movimento:** `prefers-reduced-motion` zera as durações — não "reduz para 50ms".
+  Skeleton e microinterações do Fun respeitam a preferência.
+- **Alvos de toque:** densidade compacta aperta o visual, não abaixo do alvo mínimo
+  utilizável.
+
+## Verificação
+
+- Addon **a11y** deste Storybook roda axe em cada story — use o painel Accessibility.
+- Testes automatizados de contraste sobre os tokens (`npm test`).
+- Antes de publicar tela nova: navegue só com Tab, ative reduced-motion e confira a
+  tela nas quatro linguagens e nos dois temas (toolbar acima).

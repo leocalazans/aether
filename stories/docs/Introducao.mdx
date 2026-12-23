@@ -1,0 +1,62 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs/Introdução" />
+
+# AETHER
+
+**Um Core, quatro linguagens de design.** Criar interface à mão ou com IA e o resultado
+sair **bonito, consistente, padronizado e fácil** — esse é o propósito do AETHER, nas
+palavras do Leo, seu autor.
+
+Não são quatro bibliotecas nem quatro temas: são quatro filosofias visuais sobre o mesmo
+Core — mesmos contratos de componente, mesma acessibilidade, mesma semântica, tokens
+compartilhados. O mesmo `<aet-button>` muda de forma, superfície, feedback e identidade
+conforme a linguagem, sem mudar a API.
+
+## As quatro linguagens
+
+| Linguagem | Filosofia | Conquista por | Produto típico |
+|---|---|---|---|
+| **Glass** | Material, transparência, profundidade | Impacto | SaaS premium, vitrine |
+| **Fun** | Personalidade e expressão | Emoção | Educação, consumo, comunidade |
+| **MDL** | Familiaridade e produtividade | Costume | Produtividade, Android |
+| **Minimal** | Essencialidade e precisão | Maturidade | Corporativo, editorial, longevidade |
+
+O Fun tem ainda **quatro modos expressivos** — Cartoon, Editorial, Geometric e Pop:
+direções de arte dentro da linguagem, não novos design systems.
+
+## Eixos ortogonais
+
+Linguagem não é tema. **Tema** (dark/light) e **densidade** (comfortable/compact) são
+eixos separados, combináveis com qualquer linguagem. Use a toolbar acima para trocar
+linguagem, modo do Fun, tema e densidade em qualquer story.
+
+## Como usar
+
+```html
+<html data-aether-language="glass" data-aether-theme="dark" data-aether-density="comfortable">
+  <head>
+    <link rel="stylesheet" href="aether.css" />
+    <link rel="stylesheet" href="components.css" />
+    <script type="module" src="index.js"></script>
+  </head>
+  <body>
+    <aet-button variant="primary">Salvar</aet-button>
+  </body>
+</html>
+```
+
+Ou via npm: `npm install @aether/design-system` e importe
+`@aether/design-system/css`, `@aether/design-system/components.css` e
+`@aether/design-system`.
+
+## A prova
+
+Veja **Experimento → Mesma tela, 4 linguagens**: um dashboard realista renderizado cinco
+vezes com o mesmo HTML. Se continua bonito e usável em todas, o Core único está provado.
+
+## Origem
+
+O desenho completo nasceu em 26/11/2026 e está registrado em `docs/ORIGEM-E-VISAO.md`
+no repositório — incluindo o que se perdeu na tradução para o primeiro repo e foi
+recuperado na versão 1.0.0.

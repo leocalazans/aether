@@ -1,0 +1,157 @@
+/*
+ * AETHER — estilos globais dos hosts e do light DOM.
+ *
+ * Os componentes vivem em shadow DOM (estilos internos próprios). Este
+ * arquivo cobre o que o shadow NÃO alcança:
+ *  1. o próprio host antes/depois do upgrade (display, fonte);
+ *  2. filhos reais em light DOM: <table> dentro de <aet-table>, links de
+ *     <aet-nav>/<aet-breadcrumb> (::slotted só pega o filho direto).
+ *
+ * Só tokens semânticos --aet-*; nenhum hex/rgb literal.
+ * Carregar depois de tokens/aether.css.
+ */
+
+/* ---------- hosts ---------- */
+aet-button, aet-checkbox, aet-switch, aet-radio, aet-badge, aet-avatar,
+aet-tooltip {
+  display: inline-block;
+  font-family: var(--aet-font-sans);
+  color: var(--aet-color-text);
+}
+aet-input, aet-textarea, aet-select, aet-card, aet-alert, aet-tabs,
+aet-table, aet-nav, aet-breadcrumb, aet-pagination, aet-progress,
+aet-skeleton, aet-divider, aet-empty-state {
+  display: block;
+  font-family: var(--aet-font-sans);
+  color: var(--aet-color-text);
+}
+aet-tab { display: block; }
+aet-tab[hidden] { display: none; }
+aet-dialog { display: contents; }
+
+/* Foco visível também nos filhos focáveis do light DOM. */
+aet-nav a:focus-visible,
+aet-breadcrumb a:focus-visible,
+aet-table a:focus-visible,
+aet-card a:focus-visible {
+  outline: 2px solid var(--aet-color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- aet-table: a <table> real do autor ---------- */
+aet-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--aet-size-sm);
+  color: var(--aet-color-text);
+}
+aet-table caption {
+  text-align: left;
+  padding: var(--aet-space-3) var(--aet-space-4);
+  font-weight: var(--aet-weight-semibold);
+  font-family: var(--aet-font-display);
+}
+aet-table th,
+aet-table td {
+  padding: var(--aet-control-padding-y) var(--aet-space-4);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: var(--aet-border-width) solid var(--aet-color-border);
+}
+aet-table thead th {
+  background: var(--aet-color-surface-raised);
+  color: var(--aet-color-text-muted);
+  font-size: var(--aet-size-xs);
+  font-weight: var(--aet-weight-semibold);
+  letter-spacing: var(--aet-tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+aet-table tbody tr {
+  transition: background-color var(--aet-duration-fast) var(--aet-ease-out);
+}
+aet-table tbody tr:hover { background: var(--aet-color-accent-soft); }
+aet-table tbody tr:last-child td { border-bottom: none; }
+aet-table[striped] tbody tr:nth-child(even) {
+  background: var(--aet-color-surface-raised);
+}
+aet-table[striped] tbody tr:nth-child(even):hover {
+  background: var(--aet-color-accent-soft);
+}
+aet-table[compact] th,
+aet-table[compact] td {
+  padding-top: var(--aet-space-1);
+  padding-bottom: var(--aet-space-1);
+}
+aet-table td a { color: var(--aet-color-link); }
+
+/* ---------- aet-nav: links filhos ---------- */
+aet-nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--aet-space-2);
+  padding: var(--aet-control-padding-y) var(--aet-control-padding-x);
+  min-height: var(--aet-control-height-md);
+  border-radius: var(--aet-radius-md);
+  color: var(--aet-color-text-muted);
+  font-weight: var(--aet-weight-medium);
+  text-decoration: none;
+  transition: background-color var(--aet-duration-fast) var(--aet-ease-out),
+    color var(--aet-duration-fast) var(--aet-ease-out);
+}
+aet-nav a:hover {
+  background: var(--aet-color-accent-soft);
+  color: var(--aet-color-text);
+}
+aet-nav a[aria-current="page"] {
+  background: var(--aet-color-accent-soft);
+  color: var(--aet-color-accent);
+  font-weight: var(--aet-weight-semibold);
+  box-shadow: inset calc(var(--aet-border-width) * 3) 0 0 var(--aet-color-accent);
+}
+aet-nav[layout="topbar"] a[aria-current="page"] {
+  box-shadow: inset 0 calc(var(--aet-border-width) * -3) 0 var(--aet-color-accent);
+}
+
+/* ---------- aet-breadcrumb: ol > li > a ---------- */
+aet-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--aet-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+aet-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--aet-space-2);
+}
+/* Separador decorativo: pseudo-elemento fica fora da árvore de acessibilidade. */
+aet-breadcrumb li + li::before {
+  content: "/";
+  color: var(--aet-color-text-muted);
+  user-select: none;
+}
+aet-breadcrumb a {
+  color: var(--aet-color-link);
+  text-decoration: none;
+  border-radius: var(--aet-radius-sm);
+}
+aet-breadcrumb a:hover { text-decoration: underline; }
+aet-breadcrumb a[aria-current="page"] {
+  color: var(--aet-color-text);
+  font-weight: var(--aet-weight-semibold);
+  pointer-events: none;
+}
+
+/* ---------- movimento / cores forçadas ---------- */
+@media (prefers-reduced-motion: reduce) {
+  aet-table tbody tr, aet-nav a { transition: none; }
+}
+@media (forced-colors: active) {
+  aet-table th, aet-table td { border-bottom-color: CanvasText; }
+  aet-nav a[aria-current="page"] { box-shadow: inset 3px 0 0 Highlight; }
+  aet-breadcrumb li + li::before { color: CanvasText; }
+}

@@ -1,0 +1,57 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs/Tokens" />
+
+# Tokens
+
+A fonte da verdade é `tokens/aether.tokens.json`, no formato **DTCG**
+(`$value` / `$type` / `$description`). O CSS (`tokens/aether.css`) é **gerado** por
+`npm run build:tokens` — nunca edite o CSS à mão; o CI reprova divergência.
+
+## Três níveis
+
+1. **Global** — valores primitivos compartilhados (escalas, paletas-base).
+2. **Language** — o que cada linguagem faz com os globais (sua direção visual).
+3. **Semantic** — papéis com significado (`color.text-muted`, `color.accent`).
+   É só isso que componente consome. Componente nunca consome valor cru.
+
+## Nomes: papel, não valor
+
+`--aet-color-text-muted` descreve **para que serve**. `blue-500` descreve o que é — e
+impede tema, impede linguagem, envelhece na primeira rebranding.
+
+- Variáveis primárias: `--aet-*` (ex.: `--aet-color-bg`, `--aet-space-4`,
+  `--aet-radius-lg`).
+- Aliases de compatibilidade: `--aether-*` (ex.: `--aether-color-bg`), para quem já
+  consumia a 0.1.0.
+
+## Escalas
+
+- **Espaço:** base 4px. Não existe 13px, 17px, 22px — se falta um degrau, o layout
+  está errado, não a escala.
+- **Movimento:** 120–200ms, `ease-out`. Acima de 250ms o usuário já percebeu e está
+  esperando. `prefers-reduced-motion` zera as durações.
+- **Contraste:** texto normal ≥ 4.5:1; texto grande e ícones ≥ 3:1 — testado
+  automaticamente em todas as combinações linguagem × tema.
+
+## Consumindo
+
+```css
+.card {
+  background: var(--aet-color-surface);
+  border: 1px solid var(--aet-color-border);
+  border-radius: var(--aet-radius-lg);
+  padding: var(--aet-space-6);
+  color: var(--aet-color-text);
+}
+```
+
+Regra de ouro: **nenhum hex literal onde existe token.** Se o papel que você precisa
+não existe, proponha o token (papel semântico nomeável + uso real), não invente a cor
+no componente.
+
+## Governança
+
+Token órfão é dívida: sem consumidor real, sai no próximo minor. Token novo exige
+papel semântico, uso real, contraste verificado nos temas e entrada no `CHANGELOG.md`.
+Renomear token publicado exige major — é contrato público.

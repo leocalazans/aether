@@ -1,64 +1,1240 @@
 {
-  "$schema": "https://design-tokens.github.io/community-group/format/",
-  "name": "aether",
-  "version": "0.1.0",
-  "color": {
-    "bg": { "value": "#0b0d12", "role": "fundo da aplicação" },
-    "surface": { "value": "#141821", "role": "superfície de card/painel" },
-    "surface-raised": { "value": "#1b2130", "role": "superfície sobre superfície" },
-    "border": { "value": "#232936", "role": "borda padrão" },
-    "border-strong": { "value": "#333c4d", "role": "borda em foco/hover" },
-    "text": { "value": "#e7ecf3", "role": "texto primário" },
-    "text-muted": { "value": "#93a0b5", "role": "texto secundário" },
-    "accent": { "value": "#6ee7b7", "role": "ação primária e destaque" },
-    "accent-contrast": { "value": "#06231a", "role": "texto sobre accent" },
-    "danger": { "value": "#f87171", "role": "erro" },
-    "warning": { "value": "#fbbf24", "role": "atenção" },
-    "success": { "value": "#34d399", "role": "sucesso" }
+  "$schema": "https://www.designtokens.org/TR/2025.10/format/",
+  "$description": "AETHER — 1 Core, 4 linguagens de design (Glass, Fun, MDL, Minimal), eixos ortogonais tema dark/light e densidade confortável/compacta; Fun tem 4 modos (cartoon, editorial, geometric, pop). Fonte da verdade: tokens/aether.css é gerado daqui por scripts/build-tokens.mjs. WCAG AA (>= 4.5:1) nos pares de texto, verificado em tests/tokens.test.mjs.",
+  "global": {
+    "$description": "Primitivos: valores brutos referenciados pelos semânticos.",
+    "color": {
+      "$description": "Primitivos de cor (valor bruto, escala por família). Não consuma direto em componente: use os semânticos de language/mode, que referenciam estes primitivos.",
+      "amber-50": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.9922, 0.9725], "hex": "#fffdf8"}, "$type": "color", "$description": "Primitivo amber-50 (#fffdf8)."},
+      "amber-75": {"$value": {"colorSpace": "srgb", "components": [0.9804, 0.9647, 0.9333], "hex": "#faf6ee"}, "$type": "color", "$description": "Primitivo amber-75 (#faf6ee)."},
+      "amber-100": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.9725, 0.8588], "hex": "#fff8db"}, "$type": "color", "$description": "Primitivo amber-100 (#fff8db)."},
+      "amber-125": {"$value": {"colorSpace": "srgb", "components": [0.9922, 0.9333, 0.7882], "hex": "#fdeec9"}, "$type": "color", "$description": "Primitivo amber-125 (#fdeec9)."},
+      "amber-150": {"$value": {"colorSpace": "srgb", "components": [0.9961, 0.9529, 0.7804], "hex": "#fef3c7"}, "$type": "color", "$description": "Primitivo amber-150 (#fef3c7)."},
+      "amber-275": {"$value": {"colorSpace": "srgb", "components": [0.9765, 0.851, 0.4627], "hex": "#f9d976"}, "$type": "color", "$description": "Primitivo amber-275 (#f9d976)."},
+      "amber-375": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.8314, 0.2314], "hex": "#ffd43b"}, "$type": "color", "$description": "Primitivo amber-375 (#ffd43b)."},
+      "amber-425": {"$value": {"colorSpace": "srgb", "components": [0.9843, 0.749, 0.1412], "hex": "#fbbf24"}, "$type": "color", "$description": "Primitivo amber-425 (#fbbf24)."},
+      "amber-825": {"$value": {"colorSpace": "srgb", "components": [0.2275, 0.1647, 0.0], "hex": "#3a2a00"}, "$type": "color", "$description": "Primitivo amber-825 (#3a2a00)."},
+      "amber-850": {"$value": {"colorSpace": "srgb", "components": [0.2392, 0.1882, 0.0627], "hex": "#3d3010"}, "$type": "color", "$description": "Primitivo amber-850 (#3d3010)."},
+      "amber-875": {"$value": {"colorSpace": "srgb", "components": [0.2196, 0.1882, 0.0588], "hex": "#38300f"}, "$type": "color", "$description": "Primitivo amber-875 (#38300f)."},
+      "amber-900": {"$value": {"colorSpace": "srgb", "components": [0.2196, 0.1647, 0.0549], "hex": "#382a0e"}, "$type": "color", "$description": "Primitivo amber-900 (#382a0e)."},
+      "amber-925": {"$value": {"colorSpace": "srgb", "components": [0.2, 0.1529, 0.0392], "hex": "#33270a"}, "$type": "color", "$description": "Primitivo amber-925 (#33270a)."},
+      "amber-950": {"$value": {"colorSpace": "srgb", "components": [0.1647, 0.1294, 0.0549], "hex": "#2a210e"}, "$type": "color", "$description": "Primitivo amber-950 (#2a210e)."},
+      "black-alpha-10": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "alpha": 0.1, "hex": "#000000"}, "$type": "color", "$description": "Primitivo black-alpha-10 (#000000, alpha 0.1)."},
+      "black-alpha-35": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "alpha": 0.35, "hex": "#000000"}, "$type": "color", "$description": "Primitivo black-alpha-35 (#000000, alpha 0.35)."},
+      "black-alpha-40": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "alpha": 0.4, "hex": "#000000"}, "$type": "color", "$description": "Primitivo black-alpha-40 (#000000, alpha 0.4)."},
+      "black-alpha-42": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "alpha": 0.42, "hex": "#000000"}, "$type": "color", "$description": "Primitivo black-alpha-42 (#000000, alpha 0.42)."},
+      "black-alpha-45": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "alpha": 0.45, "hex": "#000000"}, "$type": "color", "$description": "Primitivo black-alpha-45 (#000000, alpha 0.45)."},
+      "black-alpha-50": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "alpha": 0.5, "hex": "#000000"}, "$type": "color", "$description": "Primitivo black-alpha-50 (#000000, alpha 0.5)."},
+      "black-alpha-55": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "alpha": 0.55, "hex": "#000000"}, "$type": "color", "$description": "Primitivo black-alpha-55 (#000000, alpha 0.55)."},
+      "black-alpha-6": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "alpha": 0.06, "hex": "#000000"}, "$type": "color", "$description": "Primitivo black-alpha-6 (#000000, alpha 0.06)."},
+      "black-alpha-70": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "alpha": 0.7, "hex": "#000000"}, "$type": "color", "$description": "Primitivo black-alpha-70 (#000000, alpha 0.7)."},
+      "black-alpha-8": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "alpha": 0.08, "hex": "#000000"}, "$type": "color", "$description": "Primitivo black-alpha-8 (#000000, alpha 0.08)."},
+      "blue-50": {"$value": {"colorSpace": "srgb", "components": [0.9647, 0.9686, 0.9843], "hex": "#f6f7fb"}, "$type": "color", "$description": "Primitivo blue-50 (#f6f7fb)."},
+      "blue-75": {"$value": {"colorSpace": "srgb", "components": [0.9294, 0.9137, 0.9961], "hex": "#ede9fe"}, "$type": "color", "$description": "Primitivo blue-75 (#ede9fe)."},
+      "blue-100": {"$value": {"colorSpace": "srgb", "components": [0.8784, 0.902, 1.0], "hex": "#e0e6ff"}, "$type": "color", "$description": "Primitivo blue-100 (#e0e6ff)."},
+      "blue-125": {"$value": {"colorSpace": "srgb", "components": [0.8471, 0.8, 1.0], "hex": "#d8ccff"}, "$type": "color", "$description": "Primitivo blue-125 (#d8ccff)."},
+      "blue-150": {"$value": {"colorSpace": "srgb", "components": [0.7686, 0.7098, 0.9922], "hex": "#c4b5fd"}, "$type": "color", "$description": "Primitivo blue-150 (#c4b5fd)."},
+      "blue-400": {"$value": {"colorSpace": "srgb", "components": [0.5529, 0.498, 0.7216], "hex": "#8d7fb8"}, "$type": "color", "$description": "Primitivo blue-400 (#8d7fb8)."},
+      "blue-425": {"$value": {"colorSpace": "srgb", "components": [0.4784, 0.3882, 0.7804], "hex": "#7a63c7"}, "$type": "color", "$description": "Primitivo blue-425 (#7a63c7)."},
+      "blue-475": {"$value": {"colorSpace": "srgb", "components": [0.4902, 0.4784, 0.549], "hex": "#7d7a8c"}, "$type": "color", "$description": "Primitivo blue-475 (#7d7a8c)."},
+      "blue-500": {"$value": {"colorSpace": "srgb", "components": [0.1843, 0.2941, 0.8431], "hex": "#2f4bd7"}, "$type": "color", "$description": "Primitivo blue-500 (#2f4bd7)."},
+      "blue-575": {"$value": {"colorSpace": "srgb", "components": [0.1529, 0.251, 0.7216], "hex": "#2740b8"}, "$type": "color", "$description": "Primitivo blue-575 (#2740b8)."},
+      "blue-650": {"$value": {"colorSpace": "srgb", "components": [0.1176, 0.2039, 0.5882], "hex": "#1e3496"}, "$type": "color", "$description": "Primitivo blue-650 (#1e3496)."},
+      "blue-700": {"$value": {"colorSpace": "srgb", "components": [0.2392, 0.1843, 0.4196], "hex": "#3d2f6b"}, "$type": "color", "$description": "Primitivo blue-700 (#3d2f6b)."},
+      "blue-775": {"$value": {"colorSpace": "srgb", "components": [0.1725, 0.1255, 0.3216], "hex": "#2c2052"}, "$type": "color", "$description": "Primitivo blue-775 (#2c2052)."},
+      "blue-900-alpha-10": {"$value": {"colorSpace": "srgb", "components": [0.0627, 0.0784, 0.1569], "alpha": 0.1, "hex": "#101428"}, "$type": "color", "$description": "Primitivo blue-900-alpha-10 (#101428, alpha 0.1)."},
+      "blue-900-alpha-14": {"$value": {"colorSpace": "srgb", "components": [0.0627, 0.0784, 0.1569], "alpha": 0.14, "hex": "#101428"}, "$type": "color", "$description": "Primitivo blue-900-alpha-14 (#101428, alpha 0.14)."},
+      "blue-900-alpha-16": {"$value": {"colorSpace": "srgb", "components": [0.0627, 0.0784, 0.1569], "alpha": 0.16, "hex": "#101428"}, "$type": "color", "$description": "Primitivo blue-900-alpha-16 (#101428, alpha 0.16)."},
+      "blue-925-alpha-45": {"$value": {"colorSpace": "srgb", "components": [0.0392, 0.0549, 0.1176], "alpha": 0.45, "hex": "#0a0e1e"}, "$type": "color", "$description": "Primitivo blue-925-alpha-45 (#0a0e1e, alpha 0.45)."},
+      "cyan-50": {"$value": {"colorSpace": "srgb", "components": [0.949, 0.9686, 0.9804], "hex": "#f2f7fa"}, "$type": "color", "$description": "Primitivo cyan-50 (#f2f7fa)."},
+      "cyan-75": {"$value": {"colorSpace": "srgb", "components": [0.9176, 0.9529, 0.9725], "hex": "#eaf3f8"}, "$type": "color", "$description": "Primitivo cyan-75 (#eaf3f8)."},
+      "cyan-100": {"$value": {"colorSpace": "srgb", "components": [0.8784, 0.949, 0.9961], "hex": "#e0f2fe"}, "$type": "color", "$description": "Primitivo cyan-100 (#e0f2fe)."},
+      "cyan-175": {"$value": {"colorSpace": "srgb", "components": [0.7647, 0.851, 0.898], "hex": "#c3d9e5"}, "$type": "color", "$description": "Primitivo cyan-175 (#c3d9e5)."},
+      "cyan-250": {"$value": {"colorSpace": "srgb", "components": [0.5608, 0.8275, 0.9569], "hex": "#8fd3f4"}, "$type": "color", "$description": "Primitivo cyan-250 (#8fd3f4)."},
+      "cyan-275": {"$value": {"colorSpace": "srgb", "components": [0.4902, 0.8275, 0.9882], "hex": "#7dd3fc"}, "$type": "color", "$description": "Primitivo cyan-275 (#7dd3fc)."},
+      "cyan-500": {"$value": {"colorSpace": "srgb", "components": [0.3569, 0.5176, 0.6275], "hex": "#5b84a0"}, "$type": "color", "$description": "Primitivo cyan-500 (#5b84a0)."},
+      "cyan-600": {"$value": {"colorSpace": "srgb", "components": [0.2392, 0.4157, 0.5412], "hex": "#3d6a8a"}, "$type": "color", "$description": "Primitivo cyan-600 (#3d6a8a)."},
+      "cyan-675": {"$value": {"colorSpace": "srgb", "components": [0.0118, 0.4118, 0.6314], "hex": "#0369a1"}, "$type": "color", "$description": "Primitivo cyan-675 (#0369a1)."},
+      "cyan-700": {"$value": {"colorSpace": "srgb", "components": [0.0078, 0.4157, 0.6353], "hex": "#026aa2"}, "$type": "color", "$description": "Primitivo cyan-700 (#026aa2)."},
+      "cyan-725": {"$value": {"colorSpace": "srgb", "components": [0.0549, 0.4549, 0.5647], "hex": "#0e7490"}, "$type": "color", "$description": "Primitivo cyan-725 (#0e7490)."},
+      "cyan-725-alpha-35": {"$value": {"colorSpace": "srgb", "components": [0.0549, 0.4549, 0.5647], "alpha": 0.35, "hex": "#0e7490"}, "$type": "color", "$description": "Primitivo cyan-725-alpha-35 (#0e7490, alpha 0.35)."},
+      "cyan-750": {"$value": {"colorSpace": "srgb", "components": [0.0824, 0.3686, 0.4588], "hex": "#155e75"}, "$type": "color", "$description": "Primitivo cyan-750 (#155e75)."},
+      "cyan-775": {"$value": {"colorSpace": "srgb", "components": [0.0863, 0.3059, 0.3882], "hex": "#164e63"}, "$type": "color", "$description": "Primitivo cyan-775 (#164e63)."},
+      "cyan-800": {"$value": {"colorSpace": "srgb", "components": [0.0549, 0.1647, 0.2275], "hex": "#0e2a3a"}, "$type": "color", "$description": "Primitivo cyan-800 (#0e2a3a)."},
+      "cyan-825": {"$value": {"colorSpace": "srgb", "components": [0.0863, 0.1882, 0.2392], "hex": "#16303d"}, "$type": "color", "$description": "Primitivo cyan-825 (#16303d)."},
+      "cyan-850": {"$value": {"colorSpace": "srgb", "components": [0.0549, 0.1843, 0.2392], "hex": "#0e2f3d"}, "$type": "color", "$description": "Primitivo cyan-850 (#0e2f3d)."},
+      "cyan-875": {"$value": {"colorSpace": "srgb", "components": [0.0627, 0.2, 0.2275], "hex": "#10333a"}, "$type": "color", "$description": "Primitivo cyan-875 (#10333a)."},
+      "cyan-900": {"$value": {"colorSpace": "srgb", "components": [0.0392, 0.1804, 0.2471], "hex": "#0a2e3f"}, "$type": "color", "$description": "Primitivo cyan-900 (#0a2e3f)."},
+      "cyan-925": {"$value": {"colorSpace": "srgb", "components": [0.0314, 0.1843, 0.2471], "hex": "#082f3f"}, "$type": "color", "$description": "Primitivo cyan-925 (#082f3f)."},
+      "cyan-950": {"$value": {"colorSpace": "srgb", "components": [0.0235, 0.1882, 0.2275], "hex": "#06303a"}, "$type": "color", "$description": "Primitivo cyan-950 (#06303a)."},
+      "cyan-975": {"$value": {"colorSpace": "srgb", "components": [0.0706, 0.1412, 0.1804], "hex": "#12242e"}, "$type": "color", "$description": "Primitivo cyan-975 (#12242e)."},
+      "green-75": {"$value": {"colorSpace": "srgb", "components": [0.8627, 0.9882, 0.9059], "hex": "#dcfce7"}, "$type": "color", "$description": "Primitivo green-75 (#dcfce7)."},
+      "green-100": {"$value": {"colorSpace": "srgb", "components": [0.8275, 0.9765, 0.8471], "hex": "#d3f9d8"}, "$type": "color", "$description": "Primitivo green-100 (#d3f9d8)."},
+      "green-125": {"$value": {"colorSpace": "srgb", "components": [0.8196, 0.9804, 0.898], "hex": "#d1fae5"}, "$type": "color", "$description": "Primitivo green-125 (#d1fae5)."},
+      "green-150": {"$value": {"colorSpace": "srgb", "components": [0.851, 0.949, 0.8784], "hex": "#d9f2e0"}, "$type": "color", "$description": "Primitivo green-150 (#d9f2e0)."},
+      "green-325": {"$value": {"colorSpace": "srgb", "components": [0.498, 0.8471, 0.6431], "hex": "#7fd8a4"}, "$type": "color", "$description": "Primitivo green-325 (#7fd8a4)."},
+      "green-375": {"$value": {"colorSpace": "srgb", "components": [0.4118, 0.8588, 0.4863], "hex": "#69db7c"}, "$type": "color", "$description": "Primitivo green-375 (#69db7c)."},
+      "green-425": {"$value": {"colorSpace": "srgb", "components": [0.2902, 0.8706, 0.502], "hex": "#4ade80"}, "$type": "color", "$description": "Primitivo green-425 (#4ade80)."},
+      "green-700": {"$value": {"colorSpace": "srgb", "components": [0.1216, 0.4784, 0.2], "hex": "#1f7a33"}, "$type": "color", "$description": "Primitivo green-700 (#1f7a33)."},
+      "green-750": {"$value": {"colorSpace": "srgb", "components": [0.0784, 0.4235, 0.1804], "hex": "#146c2e"}, "$type": "color", "$description": "Primitivo green-750 (#146c2e)."},
+      "green-775": {"$value": {"colorSpace": "srgb", "components": [0.0863, 0.3961, 0.2039], "hex": "#166534"}, "$type": "color", "$description": "Primitivo green-775 (#166534)."},
+      "green-850": {"$value": {"colorSpace": "srgb", "components": [0.0902, 0.2078, 0.1216], "hex": "#17351f"}, "$type": "color", "$description": "Primitivo green-850 (#17351f)."},
+      "green-875": {"$value": {"colorSpace": "srgb", "components": [0.0902, 0.2, 0.1412], "hex": "#173324"}, "$type": "color", "$description": "Primitivo green-875 (#173324)."},
+      "green-900": {"$value": {"colorSpace": "srgb", "components": [0.0784, 0.149, 0.102], "hex": "#14261a"}, "$type": "color", "$description": "Primitivo green-900 (#14261a)."},
+      "green-925": {"$value": {"colorSpace": "srgb", "components": [0.0431, 0.1804, 0.102], "hex": "#0b2e1a"}, "$type": "color", "$description": "Primitivo green-925 (#0b2e1a)."},
+      "green-950": {"$value": {"colorSpace": "srgb", "components": [0.0471, 0.1686, 0.0784], "hex": "#0c2b14"}, "$type": "color", "$description": "Primitivo green-950 (#0c2b14)."},
+      "green-975": {"$value": {"colorSpace": "srgb", "components": [0.0392, 0.1412, 0.0745], "hex": "#0a2413"}, "$type": "color", "$description": "Primitivo green-975 (#0a2413)."},
+      "lime-100": {"$value": {"colorSpace": "srgb", "components": [0.9255, 0.9882, 0.7961], "hex": "#ecfccb"}, "$type": "color", "$description": "Primitivo lime-100 (#ecfccb)."},
+      "lime-450": {"$value": {"colorSpace": "srgb", "components": [0.6392, 0.902, 0.2078], "hex": "#a3e635"}, "$type": "color", "$description": "Primitivo lime-450 (#a3e635)."},
+      "lime-775": {"$value": {"colorSpace": "srgb", "components": [0.2471, 0.3843, 0.0706], "hex": "#3f6212"}, "$type": "color", "$description": "Primitivo lime-775 (#3f6212)."},
+      "lime-875": {"$value": {"colorSpace": "srgb", "components": [0.149, 0.2078, 0.0588], "hex": "#26350f"}, "$type": "color", "$description": "Primitivo lime-875 (#26350f)."},
+      "lime-900": {"$value": {"colorSpace": "srgb", "components": [0.102, 0.1804, 0.0196], "hex": "#1a2e05"}, "$type": "color", "$description": "Primitivo lime-900 (#1a2e05)."},
+      "magenta-50": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.9686, 0.9843], "hex": "#fff7fb"}, "$type": "color", "$description": "Primitivo magenta-50 (#fff7fb)."},
+      "magenta-75": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.9412, 0.9686], "hex": "#fff0f7"}, "$type": "color", "$description": "Primitivo magenta-75 (#fff0f7)."},
+      "magenta-100": {"$value": {"colorSpace": "srgb", "components": [0.9882, 0.9059, 0.9529], "hex": "#fce7f3"}, "$type": "color", "$description": "Primitivo magenta-100 (#fce7f3)."},
+      "magenta-125": {"$value": {"colorSpace": "srgb", "components": [0.9843, 0.8118, 0.9098], "hex": "#fbcfe8"}, "$type": "color", "$description": "Primitivo magenta-125 (#fbcfe8)."},
+      "magenta-175": {"$value": {"colorSpace": "srgb", "components": [0.9765, 0.6588, 0.8314], "hex": "#f9a8d4"}, "$type": "color", "$description": "Primitivo magenta-175 (#f9a8d4)."},
+      "magenta-300": {"$value": {"colorSpace": "srgb", "components": [0.9569, 0.4471, 0.7137], "hex": "#f472b6"}, "$type": "color", "$description": "Primitivo magenta-300 (#f472b6)."},
+      "magenta-300-alpha-55": {"$value": {"colorSpace": "srgb", "components": [0.9569, 0.4471, 0.7137], "alpha": 0.55, "hex": "#f472b6"}, "$type": "color", "$description": "Primitivo magenta-300-alpha-55 (#f472b6, alpha 0.55)."},
+      "magenta-300-alpha-60": {"$value": {"colorSpace": "srgb", "components": [0.9569, 0.4471, 0.7137], "alpha": 0.6, "hex": "#f472b6"}, "$type": "color", "$description": "Primitivo magenta-300-alpha-60 (#f472b6, alpha 0.6)."},
+      "magenta-300-alpha-70": {"$value": {"colorSpace": "srgb", "components": [0.9569, 0.4471, 0.7137], "alpha": 0.7, "hex": "#f472b6"}, "$type": "color", "$description": "Primitivo magenta-300-alpha-70 (#f472b6, alpha 0.7)."},
+      "magenta-400": {"$value": {"colorSpace": "srgb", "components": [0.9255, 0.2824, 0.6], "hex": "#ec4899"}, "$type": "color", "$description": "Primitivo magenta-400 (#ec4899)."},
+      "magenta-500": {"$value": {"colorSpace": "srgb", "components": [0.8588, 0.1529, 0.4667], "hex": "#db2777"}, "$type": "color", "$description": "Primitivo magenta-500 (#db2777)."},
+      "magenta-850": {"$value": {"colorSpace": "srgb", "components": [0.2392, 0.0627, 0.1882], "hex": "#3d1030"}, "$type": "color", "$description": "Primitivo magenta-850 (#3d1030)."},
+      "magenta-875": {"$value": {"colorSpace": "srgb", "components": [0.2196, 0.0314, 0.1216], "hex": "#38081f"}, "$type": "color", "$description": "Primitivo magenta-875 (#38081f)."},
+      "mint-250": {"$value": {"colorSpace": "srgb", "components": [0.5608, 0.9412, 0.7843], "hex": "#8ff0c8"}, "$type": "color", "$description": "Primitivo mint-250 (#8ff0c8)."},
+      "mint-325": {"$value": {"colorSpace": "srgb", "components": [0.4314, 0.9059, 0.7176], "hex": "#6ee7b7"}, "$type": "color", "$description": "Primitivo mint-325 (#6ee7b7)."},
+      "mint-475": {"$value": {"colorSpace": "srgb", "components": [0.2039, 0.8275, 0.6], "hex": "#34d399"}, "$type": "color", "$description": "Primitivo mint-475 (#34d399)."},
+      "mint-750": {"$value": {"colorSpace": "srgb", "components": [0.0157, 0.4706, 0.3412], "hex": "#047857"}, "$type": "color", "$description": "Primitivo mint-750 (#047857)."},
+      "mint-800": {"$value": {"colorSpace": "srgb", "components": [0.0235, 0.3725, 0.2745], "hex": "#065f46"}, "$type": "color", "$description": "Primitivo mint-800 (#065f46)."},
+      "mint-825": {"$value": {"colorSpace": "srgb", "components": [0.0235, 0.3059, 0.2314], "hex": "#064e3b"}, "$type": "color", "$description": "Primitivo mint-825 (#064e3b)."},
+      "mint-875": {"$value": {"colorSpace": "srgb", "components": [0.0627, 0.2078, 0.1569], "hex": "#103528"}, "$type": "color", "$description": "Primitivo mint-875 (#103528)."},
+      "mint-925": {"$value": {"colorSpace": "srgb", "components": [0.0235, 0.1373, 0.102], "hex": "#06231a"}, "$type": "color", "$description": "Primitivo mint-925 (#06231a)."},
+      "neutral-50": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}, "$type": "color", "$description": "Primitivo neutral-50 (#ffffff)."},
+      "neutral-75": {"$value": {"colorSpace": "srgb", "components": [0.9804, 0.9804, 0.9804], "hex": "#fafafa"}, "$type": "color", "$description": "Primitivo neutral-75 (#fafafa)."},
+      "neutral-100": {"$value": {"colorSpace": "srgb", "components": [0.9412, 0.9412, 0.9412], "hex": "#f0f0f0"}, "$type": "color", "$description": "Primitivo neutral-100 (#f0f0f0)."},
+      "neutral-125": {"$value": {"colorSpace": "srgb", "components": [0.898, 0.898, 0.898], "hex": "#e5e5e5"}, "$type": "color", "$description": "Primitivo neutral-125 (#e5e5e5)."},
+      "neutral-175": {"$value": {"colorSpace": "srgb", "components": [0.8314, 0.8314, 0.8314], "hex": "#d4d4d4"}, "$type": "color", "$description": "Primitivo neutral-175 (#d4d4d4)."},
+      "neutral-350": {"$value": {"colorSpace": "srgb", "components": [0.6392, 0.6392, 0.6392], "hex": "#a3a3a3"}, "$type": "color", "$description": "Primitivo neutral-350 (#a3a3a3)."},
+      "neutral-450": {"$value": {"colorSpace": "srgb", "components": [0.5412, 0.5412, 0.5412], "hex": "#8a8a8a"}, "$type": "color", "$description": "Primitivo neutral-450 (#8a8a8a)."},
+      "neutral-550": {"$value": {"colorSpace": "srgb", "components": [0.451, 0.451, 0.451], "hex": "#737373"}, "$type": "color", "$description": "Primitivo neutral-550 (#737373)."},
+      "neutral-675": {"$value": {"colorSpace": "srgb", "components": [0.3216, 0.3216, 0.3216], "hex": "#525252"}, "$type": "color", "$description": "Primitivo neutral-675 (#525252)."},
+      "neutral-750": {"$value": {"colorSpace": "srgb", "components": [0.251, 0.251, 0.251], "hex": "#404040"}, "$type": "color", "$description": "Primitivo neutral-750 (#404040)."},
+      "neutral-850": {"$value": {"colorSpace": "srgb", "components": [0.149, 0.149, 0.149], "hex": "#262626"}, "$type": "color", "$description": "Primitivo neutral-850 (#262626)."},
+      "neutral-875": {"$value": {"colorSpace": "srgb", "components": [0.1216, 0.1216, 0.1216], "hex": "#1f1f1f"}, "$type": "color", "$description": "Primitivo neutral-875 (#1f1f1f)."},
+      "neutral-900": {"$value": {"colorSpace": "srgb", "components": [0.1137, 0.1137, 0.1137], "hex": "#1d1d1d"}, "$type": "color", "$description": "Primitivo neutral-900 (#1d1d1d)."},
+      "neutral-925": {"$value": {"colorSpace": "srgb", "components": [0.0784, 0.0784, 0.0784], "hex": "#141414"}, "$type": "color", "$description": "Primitivo neutral-925 (#141414)."},
+      "neutral-950": {"$value": {"colorSpace": "srgb", "components": [0.0667, 0.0667, 0.0667], "hex": "#111111"}, "$type": "color", "$description": "Primitivo neutral-950 (#111111)."},
+      "neutral-975": {"$value": {"colorSpace": "srgb", "components": [0.0392, 0.0392, 0.0392], "hex": "#0a0a0a"}, "$type": "color", "$description": "Primitivo neutral-975 (#0a0a0a)."},
+      "orange-50": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.9804, 0.9412], "hex": "#fffaf0"}, "$type": "color", "$description": "Primitivo orange-50 (#fffaf0)."},
+      "orange-75": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.9569, 0.898], "hex": "#fff4e5"}, "$type": "color", "$description": "Primitivo orange-75 (#fff4e5)."},
+      "orange-100": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.9569, 0.8784], "hex": "#fff4e0"}, "$type": "color", "$description": "Primitivo orange-100 (#fff4e0)."},
+      "orange-175": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.8471, 0.6588], "hex": "#ffd8a8"}, "$type": "color", "$description": "Primitivo orange-175 (#ffd8a8)."},
+      "orange-275": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.7529, 0.4706], "hex": "#ffc078"}, "$type": "color", "$description": "Primitivo orange-275 (#ffc078)."},
+      "orange-350": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.6627, 0.302], "hex": "#ffa94d"}, "$type": "color", "$description": "Primitivo orange-350 (#ffa94d)."},
+      "orange-475": {"$value": {"colorSpace": "srgb", "components": [0.9922, 0.4941, 0.0784], "hex": "#fd7e14"}, "$type": "color", "$description": "Primitivo orange-475 (#fd7e14)."},
+      "orange-525": {"$value": {"colorSpace": "srgb", "components": [0.5412, 0.4784, 0.4], "hex": "#8a7a66"}, "$type": "color", "$description": "Primitivo orange-525 (#8a7a66)."},
+      "orange-600": {"$value": {"colorSpace": "srgb", "components": [0.7608, 0.2549, 0.0471], "hex": "#c2410c"}, "$type": "color", "$description": "Primitivo orange-600 (#c2410c)."},
+      "orange-625": {"$value": {"colorSpace": "srgb", "components": [0.7059, 0.3255, 0.0353], "hex": "#b45309"}, "$type": "color", "$description": "Primitivo orange-625 (#b45309)."},
+      "orange-675": {"$value": {"colorSpace": "srgb", "components": [0.6039, 0.2039, 0.0706], "hex": "#9a3412"}, "$type": "color", "$description": "Primitivo orange-675 (#9a3412)."},
+      "orange-700": {"$value": {"colorSpace": "srgb", "components": [0.5725, 0.251, 0.0549], "hex": "#92400e"}, "$type": "color", "$description": "Primitivo orange-700 (#92400e)."},
+      "orange-725": {"$value": {"colorSpace": "srgb", "components": [0.4863, 0.1765, 0.0706], "hex": "#7c2d12"}, "$type": "color", "$description": "Primitivo orange-725 (#7c2d12)."},
+      "orange-750": {"$value": {"colorSpace": "srgb", "components": [0.5412, 0.3529, 0.0], "hex": "#8a5a00"}, "$type": "color", "$description": "Primitivo orange-750 (#8a5a00)."},
+      "orange-850": {"$value": {"colorSpace": "srgb", "components": [0.2392, 0.1569, 0.0627], "hex": "#3d2810"}, "$type": "color", "$description": "Primitivo orange-850 (#3d2810)."},
+      "orange-875": {"$value": {"colorSpace": "srgb", "components": [0.1686, 0.0863, 0.0314], "hex": "#2b1608"}, "$type": "color", "$description": "Primitivo orange-875 (#2b1608)."},
+      "orange-900": {"$value": {"colorSpace": "srgb", "components": [0.2, 0.102, 0.0], "hex": "#331a00"}, "$type": "color", "$description": "Primitivo orange-900 (#331a00)."},
+      "orange-925": {"$value": {"colorSpace": "srgb", "components": [0.1804, 0.1216, 0.0078], "hex": "#2e1f02"}, "$type": "color", "$description": "Primitivo orange-925 (#2e1f02)."},
+      "red-50": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.8902, 0.8902], "hex": "#ffe3e3"}, "$type": "color", "$description": "Primitivo red-50 (#ffe3e3)."},
+      "red-75": {"$value": {"colorSpace": "srgb", "components": [0.9961, 0.8863, 0.8863], "hex": "#fee2e2"}, "$type": "color", "$description": "Primitivo red-75 (#fee2e2)."},
+      "red-100": {"$value": {"colorSpace": "srgb", "components": [0.9765, 0.8706, 0.8627], "hex": "#f9dedc"}, "$type": "color", "$description": "Primitivo red-100 (#f9dedc)."},
+      "red-175": {"$value": {"colorSpace": "srgb", "components": [0.949, 0.7216, 0.7098], "hex": "#f2b8b5"}, "$type": "color", "$description": "Primitivo red-175 (#f2b8b5)."},
+      "red-200": {"$value": {"colorSpace": "srgb", "components": [0.9176, 0.7255, 0.6745], "hex": "#eab9ac"}, "$type": "color", "$description": "Primitivo red-200 (#eab9ac)."},
+      "red-225": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.5294, 0.5294], "hex": "#ff8787"}, "$type": "color", "$description": "Primitivo red-225 (#ff8787)."},
+      "red-250": {"$value": {"colorSpace": "srgb", "components": [0.8784, 0.6588, 0.6], "hex": "#e0a899"}, "$type": "color", "$description": "Primitivo red-250 (#e0a899)."},
+      "red-300": {"$value": {"colorSpace": "srgb", "components": [0.9725, 0.4431, 0.4431], "hex": "#f87171"}, "$type": "color", "$description": "Primitivo red-300 (#f87171)."},
+      "red-350": {"$value": {"colorSpace": "srgb", "components": [0.8196, 0.5412, 0.4627], "hex": "#d18a76"}, "$type": "color", "$description": "Primitivo red-350 (#d18a76)."},
+      "red-525": {"$value": {"colorSpace": "srgb", "components": [0.7882, 0.1647, 0.1647], "hex": "#c92a2a"}, "$type": "color", "$description": "Primitivo red-525 (#c92a2a)."},
+      "red-575": {"$value": {"colorSpace": "srgb", "components": [0.7255, 0.1098, 0.1098], "hex": "#b91c1c"}, "$type": "color", "$description": "Primitivo red-575 (#b91c1c)."},
+      "red-600": {"$value": {"colorSpace": "srgb", "components": [0.702, 0.149, 0.1176], "hex": "#b3261e"}, "$type": "color", "$description": "Primitivo red-600 (#b3261e)."},
+      "red-775": {"$value": {"colorSpace": "srgb", "components": [0.3765, 0.0784, 0.0627], "hex": "#601410"}, "$type": "color", "$description": "Primitivo red-775 (#601410)."},
+      "red-825": {"$value": {"colorSpace": "srgb", "components": [0.2, 0.1255, 0.1059], "hex": "#33201b"}, "$type": "color", "$description": "Primitivo red-825 (#33201b)."},
+      "red-850": {"$value": {"colorSpace": "srgb", "components": [0.2275, 0.0902, 0.098], "hex": "#3a1719"}, "$type": "color", "$description": "Primitivo red-850 (#3a1719)."},
+      "red-875": {"$value": {"colorSpace": "srgb", "components": [0.2, 0.0824, 0.0588], "hex": "#33150f"}, "$type": "color", "$description": "Primitivo red-875 (#33150f)."},
+      "red-900": {"$value": {"colorSpace": "srgb", "components": [0.2, 0.051, 0.051], "hex": "#330d0d"}, "$type": "color", "$description": "Primitivo red-900 (#330d0d)."},
+      "red-925": {"$value": {"colorSpace": "srgb", "components": [0.1647, 0.0824, 0.0824], "hex": "#2a1515"}, "$type": "color", "$description": "Primitivo red-925 (#2a1515)."},
+      "red-950": {"$value": {"colorSpace": "srgb", "components": [0.1686, 0.051, 0.051], "hex": "#2b0d0d"}, "$type": "color", "$description": "Primitivo red-950 (#2b0d0d)."},
+      "rose-75": {"$value": {"colorSpace": "srgb", "components": [0.9608, 0.8784, 0.8902], "hex": "#f5e0e3"}, "$type": "color", "$description": "Primitivo rose-75 (#f5e0e3)."},
+      "rose-575": {"$value": {"colorSpace": "srgb", "components": [0.7451, 0.0941, 0.3647], "hex": "#be185d"}, "$type": "color", "$description": "Primitivo rose-575 (#be185d)."},
+      "rose-650": {"$value": {"colorSpace": "srgb", "components": [0.6157, 0.0902, 0.302], "hex": "#9d174d"}, "$type": "color", "$description": "Primitivo rose-650 (#9d174d)."},
+      "rose-675": {"$value": {"colorSpace": "srgb", "components": [0.5137, 0.0941, 0.2627], "hex": "#831843"}, "$type": "color", "$description": "Primitivo rose-675 (#831843)."},
+      "rose-700": {"$value": {"colorSpace": "srgb", "components": [0.498, 0.1137, 0.1765], "hex": "#7f1d2d"}, "$type": "color", "$description": "Primitivo rose-700 (#7f1d2d)."},
+      "rose-775": {"$value": {"colorSpace": "srgb", "components": [0.3882, 0.0863, 0.1412], "hex": "#631624"}, "$type": "color", "$description": "Primitivo rose-775 (#631624)."},
+      "rose-800": {"$value": {"colorSpace": "srgb", "components": [0.251, 0.1255, 0.1647], "hex": "#40202a"}, "$type": "color", "$description": "Primitivo rose-800 (#40202a)."},
+      "rose-825": {"$value": {"colorSpace": "srgb", "components": [0.2275, 0.1333, 0.149], "hex": "#3a2226"}, "$type": "color", "$description": "Primitivo rose-825 (#3a2226)."},
+      "rose-850": {"$value": {"colorSpace": "srgb", "components": [0.298, 0.0627, 0.1098], "hex": "#4c101c"}, "$type": "color", "$description": "Primitivo rose-850 (#4c101c)."},
+      "sky-50": {"$value": {"colorSpace": "srgb", "components": [0.9686, 0.9765, 0.9882], "hex": "#f7f9fc"}, "$type": "color", "$description": "Primitivo sky-50 (#f7f9fc)."},
+      "sky-75": {"$value": {"colorSpace": "srgb", "components": [0.9333, 0.9451, 0.9725], "hex": "#eef1f8"}, "$type": "color", "$description": "Primitivo sky-75 (#eef1f8)."},
+      "sky-125": {"$value": {"colorSpace": "srgb", "components": [0.7608, 0.8431, 0.9843], "hex": "#c2d7fb"}, "$type": "color", "$description": "Primitivo sky-125 (#c2d7fb)."},
+      "sky-175": {"$value": {"colorSpace": "srgb", "components": [0.6588, 0.7804, 0.9804], "hex": "#a8c7fa"}, "$type": "color", "$description": "Primitivo sky-175 (#a8c7fa)."},
+      "sky-225": {"$value": {"colorSpace": "srgb", "components": [0.5765, 0.7725, 0.9922], "hex": "#93c5fd"}, "$type": "color", "$description": "Primitivo sky-225 (#93c5fd)."},
+      "sky-250": {"$value": {"colorSpace": "srgb", "components": [0.5412, 0.7059, 0.9725], "hex": "#8ab4f8"}, "$type": "color", "$description": "Primitivo sky-250 (#8ab4f8)."},
+      "sky-275": {"$value": {"colorSpace": "srgb", "components": [0.4549, 0.7529, 0.9882], "hex": "#74c0fc"}, "$type": "color", "$description": "Primitivo sky-275 (#74c0fc)."},
+      "sky-325": {"$value": {"colorSpace": "srgb", "components": [0.6039, 0.6549, 0.7373], "hex": "#9aa7bc"}, "$type": "color", "$description": "Primitivo sky-325 (#9aa7bc)."},
+      "sky-425": {"$value": {"colorSpace": "srgb", "components": [0.5255, 0.5529, 0.6314], "hex": "#868da1"}, "$type": "color", "$description": "Primitivo sky-425 (#868da1)."},
+      "sky-450": {"$value": {"colorSpace": "srgb", "components": [0.4863, 0.5412, 0.6275], "hex": "#7c8aa0"}, "$type": "color", "$description": "Primitivo sky-450 (#7c8aa0)."},
+      "sky-475": {"$value": {"colorSpace": "srgb", "components": [0.4863, 0.5294, 0.5961], "hex": "#7c8798"}, "$type": "color", "$description": "Primitivo sky-475 (#7c8798)."},
+      "sky-500": {"$value": {"colorSpace": "srgb", "components": [0.4627, 0.498, 0.5882], "hex": "#767f96"}, "$type": "color", "$description": "Primitivo sky-500 (#767f96)."},
+      "sky-525": {"$value": {"colorSpace": "srgb", "components": [0.1137, 0.3059, 0.8471], "hex": "#1d4ed8"}, "$type": "color", "$description": "Primitivo sky-525 (#1d4ed8)."},
+      "sky-550": {"$value": {"colorSpace": "srgb", "components": [0.4196, 0.4627, 0.5333], "hex": "#6b7688"}, "$type": "color", "$description": "Primitivo sky-550 (#6b7688)."},
+      "sky-575": {"$value": {"colorSpace": "srgb", "components": [0.098, 0.4431, 0.7608], "hex": "#1971c2"}, "$type": "color", "$description": "Primitivo sky-575 (#1971c2)."},
+      "sky-750-alpha-64": {"$value": {"colorSpace": "srgb", "components": [0.0118, 0.0196, 0.0353], "alpha": 0.64, "hex": "#030509"}, "$type": "color", "$description": "Primitivo sky-750-alpha-64 (#030509, alpha 0.64)."},
+      "sky-775": {"$value": {"colorSpace": "srgb", "components": [0.1176, 0.2275, 0.3098], "hex": "#1e3a4f"}, "$type": "color", "$description": "Primitivo sky-775 (#1e3a4f)."},
+      "sky-800": {"$value": {"colorSpace": "srgb", "components": [0.1176, 0.1725, 0.2902], "hex": "#1e2c4a"}, "$type": "color", "$description": "Primitivo sky-800 (#1e2c4a)."},
+      "sky-825": {"$value": {"colorSpace": "srgb", "components": [0.0392, 0.1647, 0.3686], "hex": "#0a2a5e"}, "$type": "color", "$description": "Primitivo sky-825 (#0a2a5e)."},
+      "sky-850": {"$value": {"colorSpace": "srgb", "components": [0.0941, 0.1647, 0.2392], "hex": "#182a3d"}, "$type": "color", "$description": "Primitivo sky-850 (#182a3d)."},
+      "sky-875": {"$value": {"colorSpace": "srgb", "components": [0.0706, 0.1255, 0.1843], "hex": "#12202f"}, "$type": "color", "$description": "Primitivo sky-875 (#12202f)."},
+      "sky-900-alpha-18": {"$value": {"colorSpace": "srgb", "components": [0.0431, 0.1333, 0.2], "alpha": 0.18, "hex": "#0b2233"}, "$type": "color", "$description": "Primitivo sky-900-alpha-18 (#0b2233, alpha 0.18)."},
+      "sky-925-alpha-12": {"$value": {"colorSpace": "srgb", "components": [0.0588, 0.0902, 0.1647], "alpha": 0.12, "hex": "#0f172a"}, "$type": "color", "$description": "Primitivo sky-925-alpha-12 (#0f172a, alpha 0.12)."},
+      "sky-925-alpha-14": {"$value": {"colorSpace": "srgb", "components": [0.0588, 0.0902, 0.1647], "alpha": 0.14, "hex": "#0f172a"}, "$type": "color", "$description": "Primitivo sky-925-alpha-14 (#0f172a, alpha 0.14)."},
+      "sky-925-alpha-45": {"$value": {"colorSpace": "srgb", "components": [0.0588, 0.0902, 0.1647], "alpha": 0.45, "hex": "#0f172a"}, "$type": "color", "$description": "Primitivo sky-925-alpha-45 (#0f172a, alpha 0.45)."},
+      "sky-925-alpha-8": {"$value": {"colorSpace": "srgb", "components": [0.0588, 0.0902, 0.1647], "alpha": 0.08, "hex": "#0f172a"}, "$type": "color", "$description": "Primitivo sky-925-alpha-8 (#0f172a, alpha 0.08)."},
+      "sky-950": {"$value": {"colorSpace": "srgb", "components": [0.0588, 0.1059, 0.1608], "hex": "#0f1b29"}, "$type": "color", "$description": "Primitivo sky-950 (#0f1b29)."},
+      "sky-975": {"$value": {"colorSpace": "srgb", "components": [0.0471, 0.0784, 0.1255], "hex": "#0c1420"}, "$type": "color", "$description": "Primitivo sky-975 (#0c1420)."},
+      "slate-50": {"$value": {"colorSpace": "srgb", "components": [0.9333, 0.9451, 0.9647], "hex": "#eef1f6"}, "$type": "color", "$description": "Primitivo slate-50 (#eef1f6)."},
+      "slate-75": {"$value": {"colorSpace": "srgb", "components": [0.9059, 0.9255, 0.9529], "hex": "#e7ecf3"}, "$type": "color", "$description": "Primitivo slate-75 (#e7ecf3)."},
+      "slate-100": {"$value": {"colorSpace": "srgb", "components": [0.8902, 0.902, 0.9373], "hex": "#e3e6ef"}, "$type": "color", "$description": "Primitivo slate-100 (#e3e6ef)."},
+      "slate-125": {"$value": {"colorSpace": "srgb", "components": [0.8863, 0.9098, 0.9412], "hex": "#e2e8f0"}, "$type": "color", "$description": "Primitivo slate-125 (#e2e8f0)."},
+      "slate-150": {"$value": {"colorSpace": "srgb", "components": [0.902, 0.8824, 0.9412], "hex": "#e6e1f0"}, "$type": "color", "$description": "Primitivo slate-150 (#e6e1f0)."},
+      "slate-175": {"$value": {"colorSpace": "srgb", "components": [0.8471, 0.8627, 0.9098], "hex": "#d8dce8"}, "$type": "color", "$description": "Primitivo slate-175 (#d8dce8)."},
+      "slate-200": {"$value": {"colorSpace": "srgb", "components": [0.8314, 0.8588, 0.902], "hex": "#d4dbe6"}, "$type": "color", "$description": "Primitivo slate-200 (#d4dbe6)."},
+      "slate-225": {"$value": {"colorSpace": "srgb", "components": [0.7412, 0.7137, 0.8118], "hex": "#bdb6cf"}, "$type": "color", "$description": "Primitivo slate-225 (#bdb6cf)."},
+      "slate-475-alpha-64": {"$value": {"colorSpace": "srgb", "components": [0.0196, 0.0196, 0.0392], "alpha": 0.64, "hex": "#05050a"}, "$type": "color", "$description": "Primitivo slate-475-alpha-64 (#05050a, alpha 0.64)."},
+      "slate-500": {"$value": {"colorSpace": "srgb", "components": [0.0431, 0.051, 0.0706], "hex": "#0b0d12"}, "$type": "color", "$description": "Primitivo slate-500 (#0b0d12)."},
+      "slate-525": {"$value": {"colorSpace": "srgb", "components": [0.0706, 0.0706, 0.0941], "hex": "#121218"}, "$type": "color", "$description": "Primitivo slate-525 (#121218)."},
+      "slate-550": {"$value": {"colorSpace": "srgb", "components": [0.0588, 0.0745, 0.1098], "hex": "#0f131c"}, "$type": "color", "$description": "Primitivo slate-550 (#0f131c)."},
+      "slate-575": {"$value": {"colorSpace": "srgb", "components": [0.3725, 0.2941, 0.5451], "hex": "#5f4b8b"}, "$type": "color", "$description": "Primitivo slate-575 (#5f4b8b)."},
+      "slate-600": {"$value": {"colorSpace": "srgb", "components": [0.3765, 0.3608, 0.451], "hex": "#605c73"}, "$type": "color", "$description": "Primitivo slate-600 (#605c73)."},
+      "slate-625": {"$value": {"colorSpace": "srgb", "components": [0.302, 0.3294, 0.4078], "hex": "#4d5468"}, "$type": "color", "$description": "Primitivo slate-625 (#4d5468)."},
+      "slate-650": {"$value": {"colorSpace": "srgb", "components": [0.3333, 0.2353, 0.4784], "hex": "#553c7a"}, "$type": "color", "$description": "Primitivo slate-650 (#553c7a)."},
+      "slate-675": {"$value": {"colorSpace": "srgb", "components": [0.2784, 0.3255, 0.4157], "hex": "#47536a"}, "$type": "color", "$description": "Primitivo slate-675 (#47536a)."},
+      "slate-700": {"$value": {"colorSpace": "srgb", "components": [0.2275, 0.2667, 0.349], "hex": "#3a4459"}, "$type": "color", "$description": "Primitivo slate-700 (#3a4459)."},
+      "slate-725": {"$value": {"colorSpace": "srgb", "components": [0.0784, 0.0941, 0.1294], "hex": "#141821"}, "$type": "color", "$description": "Primitivo slate-725 (#141821)."},
+      "slate-750": {"$value": {"colorSpace": "srgb", "components": [0.0745, 0.098, 0.149], "hex": "#131926"}, "$type": "color", "$description": "Primitivo slate-750 (#131926)."},
+      "slate-775": {"$value": {"colorSpace": "srgb", "components": [0.2039, 0.1961, 0.2471], "hex": "#34323f"}, "$type": "color", "$description": "Primitivo slate-775 (#34323f)."},
+      "slate-800": {"$value": {"colorSpace": "srgb", "components": [0.098, 0.1098, 0.1412], "hex": "#191c24"}, "$type": "color", "$description": "Primitivo slate-800 (#191c24)."},
+      "slate-825": {"$value": {"colorSpace": "srgb", "components": [0.1373, 0.1608, 0.2118], "hex": "#232936"}, "$type": "color", "$description": "Primitivo slate-825 (#232936)."},
+      "slate-850": {"$value": {"colorSpace": "srgb", "components": [0.149, 0.1412, 0.1843], "hex": "#26242f"}, "$type": "color", "$description": "Primitivo slate-850 (#26242f)."},
+      "slate-875": {"$value": {"colorSpace": "srgb", "components": [0.1412, 0.1333, 0.1804], "hex": "#24222e"}, "$type": "color", "$description": "Primitivo slate-875 (#24222e)."},
+      "slate-900": {"$value": {"colorSpace": "srgb", "components": [0.1059, 0.1294, 0.1882], "hex": "#1b2130"}, "$type": "color", "$description": "Primitivo slate-900 (#1b2130)."},
+      "slate-925": {"$value": {"colorSpace": "srgb", "components": [0.102, 0.1216, 0.1647], "hex": "#1a1f2a"}, "$type": "color", "$description": "Primitivo slate-925 (#1a1f2a)."},
+      "slate-950": {"$value": {"colorSpace": "srgb", "components": [0.1098, 0.1059, 0.1412], "hex": "#1c1b24"}, "$type": "color", "$description": "Primitivo slate-950 (#1c1b24)."},
+      "slate-975": {"$value": {"colorSpace": "srgb", "components": [0.102, 0.098, 0.1333], "hex": "#1a1922"}, "$type": "color", "$description": "Primitivo slate-975 (#1a1922)."},
+      "stone-150": {"$value": {"colorSpace": "srgb", "components": [0.9059, 0.8667, 0.8157], "hex": "#e7ddd0"}, "$type": "color", "$description": "Primitivo stone-150 (#e7ddd0)."},
+      "stone-625": {"$value": {"colorSpace": "srgb", "components": [0.4353, 0.3843, 0.3216], "hex": "#6f6252"}, "$type": "color", "$description": "Primitivo stone-625 (#6f6252)."},
+      "stone-800": {"$value": {"colorSpace": "srgb", "components": [0.2196, 0.1922, 0.1647], "hex": "#38312a"}, "$type": "color", "$description": "Primitivo stone-800 (#38312a)."},
+      "stone-875": {"$value": {"colorSpace": "srgb", "components": [0.1529, 0.1373, 0.1137], "hex": "#27231d"}, "$type": "color", "$description": "Primitivo stone-875 (#27231d)."},
+      "stone-900": {"$value": {"colorSpace": "srgb", "components": [0.1176, 0.1059, 0.0902], "hex": "#1e1b17"}, "$type": "color", "$description": "Primitivo stone-900 (#1e1b17)."},
+      "stone-925-alpha-12": {"$value": {"colorSpace": "srgb", "components": [0.1098, 0.098, 0.0902], "alpha": 0.12, "hex": "#1c1917"}, "$type": "color", "$description": "Primitivo stone-925-alpha-12 (#1c1917, alpha 0.12)."},
+      "stone-950": {"$value": {"colorSpace": "srgb", "components": [0.098, 0.0863, 0.0706], "hex": "#191612"}, "$type": "color", "$description": "Primitivo stone-950 (#191612)."},
+      "stone-975": {"$value": {"colorSpace": "srgb", "components": [0.0784, 0.0706, 0.0627], "hex": "#141210"}, "$type": "color", "$description": "Primitivo stone-975 (#141210)."},
+      "teal-50": {"$value": {"colorSpace": "srgb", "components": [0.8902, 0.9804, 0.9882], "hex": "#e3fafc"}, "$type": "color", "$description": "Primitivo teal-50 (#e3fafc)."},
+      "teal-100": {"$value": {"colorSpace": "srgb", "components": [0.8118, 0.9804, 0.9961], "hex": "#cffafe"}, "$type": "color", "$description": "Primitivo teal-100 (#cffafe)."},
+      "teal-300": {"$value": {"colorSpace": "srgb", "components": [0.4039, 0.9098, 0.9765], "hex": "#67e8f9"}, "$type": "color", "$description": "Primitivo teal-300 (#67e8f9)."},
+      "teal-400": {"$value": {"colorSpace": "srgb", "components": [0.302, 0.8471, 0.902], "hex": "#4dd8e6"}, "$type": "color", "$description": "Primitivo teal-400 (#4dd8e6)."},
+      "teal-475": {"$value": {"colorSpace": "srgb", "components": [0.1333, 0.8275, 0.9333], "hex": "#22d3ee"}, "$type": "color", "$description": "Primitivo teal-475 (#22d3ee)."},
+      "teal-575": {"$value": {"colorSpace": "srgb", "components": [0.0235, 0.7137, 0.8314], "hex": "#06b6d4"}, "$type": "color", "$description": "Primitivo teal-575 (#06b6d4)."},
+      "teal-575-alpha-35": {"$value": {"colorSpace": "srgb", "components": [0.0235, 0.7137, 0.8314], "alpha": 0.35, "hex": "#06b6d4"}, "$type": "color", "$description": "Primitivo teal-575-alpha-35 (#06b6d4, alpha 0.35)."},
+      "teal-725": {"$value": {"colorSpace": "srgb", "components": [0.0431, 0.4471, 0.5216], "hex": "#0b7285"}, "$type": "color", "$description": "Primitivo teal-725 (#0b7285)."},
+      "teal-900": {"$value": {"colorSpace": "srgb", "components": [0.0235, 0.1647, 0.1882], "hex": "#062a30"}, "$type": "color", "$description": "Primitivo teal-900 (#062a30)."},
+      "violet-50": {"$value": {"colorSpace": "srgb", "components": [0.9804, 0.9608, 1.0], "hex": "#faf5ff"}, "$type": "color", "$description": "Primitivo violet-50 (#faf5ff)."},
+      "violet-75": {"$value": {"colorSpace": "srgb", "components": [0.9608, 0.9412, 1.0], "hex": "#f5f0ff"}, "$type": "color", "$description": "Primitivo violet-75 (#f5f0ff)."},
+      "violet-100": {"$value": {"colorSpace": "srgb", "components": [0.9529, 0.9176, 1.0], "hex": "#f3eaff"}, "$type": "color", "$description": "Primitivo violet-100 (#f3eaff)."},
+      "violet-125": {"$value": {"colorSpace": "srgb", "components": [0.9137, 0.8863, 0.9608], "hex": "#e9e2f5"}, "$type": "color", "$description": "Primitivo violet-125 (#e9e2f5)."},
+      "violet-150": {"$value": {"colorSpace": "srgb", "components": [0.9137, 0.8353, 1.0], "hex": "#e9d5ff"}, "$type": "color", "$description": "Primitivo violet-150 (#e9d5ff)."},
+      "violet-175": {"$value": {"colorSpace": "srgb", "components": [0.7882, 0.7216, 0.949], "hex": "#c9b8f2"}, "$type": "color", "$description": "Primitivo violet-175 (#c9b8f2)."},
+      "violet-225": {"$value": {"colorSpace": "srgb", "components": [0.6549, 0.5451, 0.9804], "hex": "#a78bfa"}, "$type": "color", "$description": "Primitivo violet-225 (#a78bfa)."},
+      "violet-275": {"$value": {"colorSpace": "srgb", "components": [0.5922, 0.4588, 0.9804], "hex": "#9775fa"}, "$type": "color", "$description": "Primitivo violet-275 (#9775fa)."},
+      "violet-375": {"$value": {"colorSpace": "srgb", "components": [0.5922, 0.5333, 0.7216], "hex": "#9788b8"}, "$type": "color", "$description": "Primitivo violet-375 (#9788b8)."},
+      "violet-400-alpha-66": {"$value": {"colorSpace": "srgb", "components": [0.0392, 0.0196, 0.0941], "alpha": 0.66, "hex": "#0a0518"}, "$type": "color", "$description": "Primitivo violet-400-alpha-66 (#0a0518, alpha 0.66)."},
+      "violet-425": {"$value": {"colorSpace": "srgb", "components": [0.4863, 0.2275, 0.9294], "hex": "#7c3aed"}, "$type": "color", "$description": "Primitivo violet-425 (#7c3aed)."},
+      "violet-425-alpha-65": {"$value": {"colorSpace": "srgb", "components": [0.4863, 0.2275, 0.9294], "alpha": 0.65, "hex": "#7c3aed"}, "$type": "color", "$description": "Primitivo violet-425-alpha-65 (#7c3aed, alpha 0.65)."},
+      "violet-450": {"$value": {"colorSpace": "srgb", "components": [0.0863, 0.0392, 0.1412], "hex": "#160a24"}, "$type": "color", "$description": "Primitivo violet-450 (#160a24)."},
+      "violet-475": {"$value": {"colorSpace": "srgb", "components": [0.5451, 0.3098, 0.7529], "hex": "#8b4fc0"}, "$type": "color", "$description": "Primitivo violet-475 (#8b4fc0)."},
+      "violet-500": {"$value": {"colorSpace": "srgb", "components": [0.4275, 0.1569, 0.851], "hex": "#6d28d9"}, "$type": "color", "$description": "Primitivo violet-500 (#6d28d9)."},
+      "violet-525-alpha-45": {"$value": {"colorSpace": "srgb", "components": [0.0784, 0.0314, 0.1961], "alpha": 0.45, "hex": "#140832"}, "$type": "color", "$description": "Primitivo violet-525-alpha-45 (#140832, alpha 0.45)."},
+      "violet-550": {"$value": {"colorSpace": "srgb", "components": [0.0902, 0.0627, 0.1686], "hex": "#17102b"}, "$type": "color", "$description": "Primitivo violet-550 (#17102b)."},
+      "violet-575": {"$value": {"colorSpace": "srgb", "components": [0.3569, 0.1294, 0.7137], "hex": "#5b21b6"}, "$type": "color", "$description": "Primitivo violet-575 (#5b21b6)."},
+      "violet-600": {"$value": {"colorSpace": "srgb", "components": [0.1098, 0.051, 0.1922], "hex": "#1c0d31"}, "$type": "color", "$description": "Primitivo violet-600 (#1c0d31)."},
+      "violet-625": {"$value": {"colorSpace": "srgb", "components": [0.1137, 0.0706, 0.1882], "hex": "#1d1230"}, "$type": "color", "$description": "Primitivo violet-625 (#1d1230)."},
+      "violet-650": {"$value": {"colorSpace": "srgb", "components": [0.298, 0.1137, 0.5843], "hex": "#4c1d95"}, "$type": "color", "$description": "Primitivo violet-650 (#4c1d95)."},
+      "violet-650-alpha-14": {"$value": {"colorSpace": "srgb", "components": [0.298, 0.1137, 0.5843], "alpha": 0.14, "hex": "#4c1d95"}, "$type": "color", "$description": "Primitivo violet-650-alpha-14 (#4c1d95, alpha 0.14)."},
+      "violet-650-alpha-16": {"$value": {"colorSpace": "srgb", "components": [0.298, 0.1137, 0.5843], "alpha": 0.16, "hex": "#4c1d95"}, "$type": "color", "$description": "Primitivo violet-650-alpha-16 (#4c1d95, alpha 0.16)."},
+      "violet-650-alpha-18": {"$value": {"colorSpace": "srgb", "components": [0.298, 0.1137, 0.5843], "alpha": 0.18, "hex": "#4c1d95"}, "$type": "color", "$description": "Primitivo violet-650-alpha-18 (#4c1d95, alpha 0.18)."},
+      "violet-675": {"$value": {"colorSpace": "srgb", "components": [0.1137, 0.0784, 0.2118], "hex": "#1d1436"}, "$type": "color", "$description": "Primitivo violet-675 (#1d1436)."},
+      "violet-700": {"$value": {"colorSpace": "srgb", "components": [0.1333, 0.0627, 0.2275], "hex": "#22103a"}, "$type": "color", "$description": "Primitivo violet-700 (#22103a)."},
+      "violet-725": {"$value": {"colorSpace": "srgb", "components": [0.2745, 0.1412, 0.4196], "hex": "#46246b"}, "$type": "color", "$description": "Primitivo violet-725 (#46246b)."},
+      "violet-750-alpha-45": {"$value": {"colorSpace": "srgb", "components": [0.1804, 0.0627, 0.3961], "alpha": 0.45, "hex": "#2e1065"}, "$type": "color", "$description": "Primitivo violet-750-alpha-45 (#2e1065, alpha 0.45)."},
+      "violet-775": {"$value": {"colorSpace": "srgb", "components": [0.1804, 0.1216, 0.3412], "hex": "#2e1f57"}, "$type": "color", "$description": "Primitivo violet-775 (#2e1f57)."},
+      "violet-800": {"$value": {"colorSpace": "srgb", "components": [0.2078, 0.1333, 0.3216], "hex": "#352252"}, "$type": "color", "$description": "Primitivo violet-800 (#352252)."},
+      "violet-825": {"$value": {"colorSpace": "srgb", "components": [0.1922, 0.0745, 0.3686], "hex": "#31135e"}, "$type": "color", "$description": "Primitivo violet-825 (#31135e)."},
+      "violet-850": {"$value": {"colorSpace": "srgb", "components": [0.1765, 0.0902, 0.3137], "hex": "#2d1750"}, "$type": "color", "$description": "Primitivo violet-850 (#2d1750)."},
+      "violet-875": {"$value": {"colorSpace": "srgb", "components": [0.1647, 0.1294, 0.2706], "hex": "#2a2145"}, "$type": "color", "$description": "Primitivo violet-875 (#2a2145)."},
+      "violet-900": {"$value": {"colorSpace": "srgb", "components": [0.1647, 0.102, 0.2588], "hex": "#2a1a42"}, "$type": "color", "$description": "Primitivo violet-900 (#2a1a42)."},
+      "violet-925": {"$value": {"colorSpace": "srgb", "components": [0.1333, 0.0941, 0.251], "hex": "#221840"}, "$type": "color", "$description": "Primitivo violet-925 (#221840)."},
+      "violet-950": {"$value": {"colorSpace": "srgb", "components": [0.1412, 0.0627, 0.2784], "hex": "#241047"}, "$type": "color", "$description": "Primitivo violet-950 (#241047)."},
+      "violet-975": {"$value": {"colorSpace": "srgb", "components": [0.1412, 0.0863, 0.2275], "hex": "#24163a"}, "$type": "color", "$description": "Primitivo violet-975 (#24163a)."},
+      "white-alpha-6": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "alpha": 0.06, "hex": "#ffffff"}, "$type": "color", "$description": "Primitivo white-alpha-6 (#ffffff, alpha 0.06)."},
+      "white-alpha-70": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "alpha": 0.7, "hex": "#ffffff"}, "$type": "color", "$description": "Primitivo white-alpha-70 (#ffffff, alpha 0.7)."}
+    }
   },
-  "typography": {
-    "font-sans": { "value": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" },
-    "font-mono": { "value": "ui-monospace, 'Cascadia Code', Menlo, monospace" },
-    "size-xs": { "value": "0.75rem" },
-    "size-sm": { "value": "0.875rem" },
-    "size-md": { "value": "1rem" },
-    "size-lg": { "value": "1.25rem" },
-    "size-xl": { "value": "1.75rem" },
-    "size-display": { "value": "clamp(2rem, 5vw, 2.8rem)" },
-    "leading-tight": { "value": "1.25" },
-    "leading-normal": { "value": "1.55" },
-    "tracking-wide": { "value": "0.16em" }
+  "base": {
+    "$description": "Base compartilhada por todas as linguagens: tipografia, espaço, motion, z-index, breakpoints e controles.",
+    "font": {
+      "$description": "Famílias de texto e código.",
+      "sans": {"$value": ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"], "$type": "fontFamily", "$description": "Família de texto padrão (stack do sistema, sem webfont)."},
+      "mono": {"$value": ["ui-monospace", "Cascadia Code", "Menlo", "monospace"], "$type": "fontFamily", "$description": "Família monoespaçada (código, números tabulares)."}
+    },
+    "size": {
+      "$description": "Escala tipográfica.",
+      "xs": {"$value": {"value": 0.75, "unit": "rem"}, "$type": "dimension", "$description": "Texto miúdo (legenda, badge)."},
+      "sm": {"$value": {"value": 0.875, "unit": "rem"}, "$type": "dimension", "$description": "Texto secundário e controles."},
+      "md": {"$value": {"value": 1, "unit": "rem"}, "$type": "dimension", "$description": "Texto padrão."},
+      "lg": {"$value": {"value": 1.25, "unit": "rem"}, "$type": "dimension", "$description": "Subtítulo."},
+      "xl": {"$value": {"value": 1.75, "unit": "rem"}, "$type": "dimension", "$description": "Título de seção."},
+      "display": {"$value": "clamp(2rem, 5vw, 2.8rem)", "$type": "dimension", "$description": "Título display fluido (clamp; único tamanho não fixo da escala)."}
+    },
+    "weight": {
+      "$description": "Pesos tipográficos.",
+      "normal": {"$value": 400, "$type": "fontWeight", "$description": "Peso padrão."},
+      "medium": {"$value": 500, "$type": "fontWeight", "$description": "Ênfase leve, labels."},
+      "semibold": {"$value": 600, "$type": "fontWeight", "$description": "Títulos e botões."},
+      "bold": {"$value": 700, "$type": "fontWeight", "$description": "Ênfase forte."}
+    },
+    "leading": {
+      "$description": "Altura de linha (sem unidade).",
+      "tight": {"$value": 1.25, "$type": "number", "$description": "Títulos."},
+      "normal": {"$value": 1.55, "$type": "number", "$description": "Texto corrido."}
+    },
+    "tracking": {
+      "$description": "Espaçamento entre letras.",
+      "wide": {"$value": {"value": 0.16, "unit": "em"}, "$type": "dimension", "$description": "Labels em caixa alta (eyebrow)."}
+    },
+    "space": {
+      "$description": "Escala de espaço, base 4px. Sem degraus fora da escala.",
+      "1": {"$value": {"value": 0.25, "unit": "rem"}, "$type": "dimension", "$description": "Espaço 1 (4px)."},
+      "2": {"$value": {"value": 0.5, "unit": "rem"}, "$type": "dimension", "$description": "Espaço 2 (8px)."},
+      "3": {"$value": {"value": 0.75, "unit": "rem"}, "$type": "dimension", "$description": "Espaço 3 (12px)."},
+      "4": {"$value": {"value": 1, "unit": "rem"}, "$type": "dimension", "$description": "Espaço 4 (16px)."},
+      "6": {"$value": {"value": 1.5, "unit": "rem"}, "$type": "dimension", "$description": "Espaço 6 (24px)."},
+      "8": {"$value": {"value": 2, "unit": "rem"}, "$type": "dimension", "$description": "Espaço 8 (32px)."},
+      "12": {"$value": {"value": 3, "unit": "rem"}, "$type": "dimension", "$description": "Espaço 12 (48px)."},
+      "16": {"$value": {"value": 4, "unit": "rem"}, "$type": "dimension", "$description": "Espaço 16 (64px)."}
+    },
+    "motion": {
+      "$description": "Movimento curto e funcional; prefers-reduced-motion zera as durações.",
+      "duration-fast": {"$value": {"value": 120, "unit": "ms"}, "$type": "duration", "$description": "Microinteração (hover, foco)."},
+      "duration-normal": {"$value": {"value": 200, "unit": "ms"}, "$type": "duration", "$description": "Transição padrão (abrir/fechar)."},
+      "duration-slow": {"$value": {"value": 320, "unit": "ms"}, "$type": "duration", "$description": "Transição ampla (drawer, página)."},
+      "ease-out": {"$value": [0.2, 0.8, 0.2, 1], "$type": "cubicBezier", "$description": "Curva padrão de saída."},
+      "ease-spring": {"$value": [0.34, 1.56, 0.64, 1], "$type": "cubicBezier", "$description": "Curva elástica sutil (Fun/pop); não usar em fluxo crítico."}
+    },
+    "opacity": {
+      "$description": "Opacidades compartilhadas.",
+      "disabled": {"$value": 0.5, "$type": "number", "$description": "Opacidade de controle desabilitado."}
+    },
+    "z": {
+      "$description": "Camadas (z-index).",
+      "dropdown": {"$value": 100, "$type": "number", "$description": "Menu suspenso."},
+      "sticky": {"$value": 200, "$type": "number", "$description": "Barra fixa (header)."},
+      "overlay": {"$value": 300, "$type": "number", "$description": "Véu de modal/drawer."},
+      "modal": {"$value": 400, "$type": "number", "$description": "Modal/drawer sobre o véu."},
+      "toast": {"$value": 500, "$type": "number", "$description": "Notificação sobre tudo."}
+    },
+    "breakpoint": {
+      "$description": "Breakpoints (referência para media queries; custom property não entra em @media).",
+      "sm": {"$value": {"value": 640, "unit": "px"}, "$type": "dimension", "$description": "Celular grande / paisagem."},
+      "md": {"$value": {"value": 768, "unit": "px"}, "$type": "dimension", "$description": "Tablet."},
+      "lg": {"$value": {"value": 1024, "unit": "px"}, "$type": "dimension", "$description": "Desktop."},
+      "xl": {"$value": {"value": 1280, "unit": "px"}, "$type": "dimension", "$description": "Desktop largo."}
+    },
+    "control": {
+      "$description": "Dimensões de controle na densidade confortável (padrão); density sobrescreve.",
+      "height-sm": {"$value": {"value": 32, "unit": "px"}, "$type": "dimension", "$description": "Altura de controle pequeno."},
+      "height-md": {"$value": {"value": 40, "unit": "px"}, "$type": "dimension", "$description": "Altura de controle padrão."},
+      "height-lg": {"$value": {"value": 48, "unit": "px"}, "$type": "dimension", "$description": "Altura de controle grande."},
+      "padding-x": {"$value": {"value": 16, "unit": "px"}, "$type": "dimension", "$description": "Padding horizontal interno de controle."},
+      "padding-y": {"$value": {"value": 8, "unit": "px"}, "$type": "dimension", "$description": "Padding vertical interno de controle."}
+    }
   },
-  "space": {
-    "1": { "value": "0.25rem" },
-    "2": { "value": "0.5rem" },
-    "3": { "value": "0.75rem" },
-    "4": { "value": "1rem" },
-    "6": { "value": "1.5rem" },
-    "8": { "value": "2rem" },
-    "12": { "value": "3rem" },
-    "16": { "value": "4rem" }
+  "language": {
+    "$description": "Semânticos por linguagem × tema. 1 Core, 4 linguagens: Glass, Fun, MDL, Minimal. Tema dark/light é eixo ortogonal.",
+    "glass": {
+      "$description": "Glass — translúcido, espacial, premium.",
+      "dark": {
+        "$description": "Glass — translúcido, espacial, premium · tema dark.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.slate-500}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.slate-725}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.slate-900}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.slate-550}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.slate-825}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.slate-700}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "text": {"$value": "{global.color.slate-75}", "$type": "color", "$description": "texto primário."},
+          "text-muted": {"$value": "{global.color.sky-325}", "$type": "color", "$description": "texto secundário."},
+          "accent": {"$value": "{global.color.mint-325}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.mint-250}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.mint-475}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.mint-925}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.mint-875}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "danger": {"$value": "{global.color.red-300}", "$type": "color", "$description": "erro e ação destrutiva."},
+          "danger-soft": {"$value": "{global.color.red-850}", "$type": "color", "$description": "fundo suave de erro."},
+          "on-danger": {"$value": "{global.color.red-950}", "$type": "color", "$description": "texto/ícone sobre danger."},
+          "warning": {"$value": "{global.color.amber-425}", "$type": "color", "$description": "atenção."},
+          "warning-soft": {"$value": "{global.color.amber-900}", "$type": "color", "$description": "fundo suave de atenção."},
+          "on-warning": {"$value": "{global.color.orange-925}", "$type": "color", "$description": "texto/ícone sobre warning."},
+          "success": {"$value": "{global.color.lime-450}", "$type": "color", "$description": "sucesso/confirmação."},
+          "success-soft": {"$value": "{global.color.lime-875}", "$type": "color", "$description": "fundo suave de sucesso."},
+          "on-success": {"$value": "{global.color.lime-900}", "$type": "color", "$description": "texto/ícone sobre success."},
+          "info": {"$value": "{global.color.cyan-275}", "$type": "color", "$description": "informação neutra."},
+          "info-soft": {"$value": "{global.color.cyan-800}", "$type": "color", "$description": "fundo suave de informação."},
+          "on-info": {"$value": "{global.color.cyan-925}", "$type": "color", "$description": "texto/ícone sobre info."},
+          "link": {"$value": "{global.color.sky-225}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.mint-325}", "$type": "color", "$description": "anel de foco (focus-visible)."},
+          "overlay": {"$value": "{global.color.sky-750-alpha-64}", "$type": "color", "$description": "véu sobre o conteúdo (modal, drawer)."},
+          "disabled-bg": {"$value": "{global.color.slate-925}", "$type": "color", "$description": "fundo de controle desabilitado."},
+          "disabled-text": {"$value": "{global.color.sky-550}", "$type": "color", "$description": "texto de controle desabilitado."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 8, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 12, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 14, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.black-alpha-35}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 2, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.black-alpha-35}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 8, "unit": "px"}, "blur": {"value": 24, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.black-alpha-42}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 12, "unit": "px"}, "blur": {"value": 32, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}, {"color": "{global.color.white-alpha-6}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "effect": {
+          "$description": "Efeito de superfície (blur só no Glass).",
+          "blur": {"$value": {"value": 12, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
+          "surface-opacity": {"$value": 0.88, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      },
+      "light": {
+        "$description": "Glass — translúcido, espacial, premium · tema light.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.slate-50}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.sky-50}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.slate-200}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.sky-450}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "text": {"$value": "{global.color.slate-750}", "$type": "color", "$description": "texto primário."},
+          "text-muted": {"$value": "{global.color.slate-675}", "$type": "color", "$description": "texto secundário."},
+          "accent": {"$value": "{global.color.mint-750}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.mint-800}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.mint-825}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.green-125}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "danger": {"$value": "{global.color.red-575}", "$type": "color", "$description": "erro e ação destrutiva."},
+          "danger-soft": {"$value": "{global.color.red-75}", "$type": "color", "$description": "fundo suave de erro."},
+          "on-danger": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre danger."},
+          "warning": {"$value": "{global.color.orange-700}", "$type": "color", "$description": "atenção."},
+          "warning-soft": {"$value": "{global.color.amber-150}", "$type": "color", "$description": "fundo suave de atenção."},
+          "on-warning": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre warning."},
+          "success": {"$value": "{global.color.lime-775}", "$type": "color", "$description": "sucesso/confirmação."},
+          "success-soft": {"$value": "{global.color.lime-100}", "$type": "color", "$description": "fundo suave de sucesso."},
+          "on-success": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre success."},
+          "info": {"$value": "{global.color.cyan-675}", "$type": "color", "$description": "informação neutra."},
+          "info-soft": {"$value": "{global.color.cyan-100}", "$type": "color", "$description": "fundo suave de informação."},
+          "on-info": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre info."},
+          "link": {"$value": "{global.color.sky-525}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.mint-750}", "$type": "color", "$description": "anel de foco (focus-visible)."},
+          "overlay": {"$value": "{global.color.sky-925-alpha-45}", "$type": "color", "$description": "véu sobre o conteúdo (modal, drawer)."},
+          "disabled-bg": {"$value": "{global.color.slate-125}", "$type": "color", "$description": "fundo de controle desabilitado."},
+          "disabled-text": {"$value": "{global.color.sky-475}", "$type": "color", "$description": "texto de controle desabilitado."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 8, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 12, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 14, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.sky-925-alpha-8}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 2, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.sky-925-alpha-12}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 8, "unit": "px"}, "blur": {"value": 24, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.sky-925-alpha-14}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 12, "unit": "px"}, "blur": {"value": 32, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}, {"color": "{global.color.white-alpha-70}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "effect": {
+          "$description": "Efeito de superfície (blur só no Glass).",
+          "blur": {"$value": {"value": 16, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
+          "surface-opacity": {"$value": 0.72, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      }
+    },
+    "fun": {
+      "$description": "Fun — expressivo sem ser infantil.",
+      "dark": {
+        "$description": "Fun — expressivo sem ser infantil · tema dark.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.violet-550}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.violet-925}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.blue-775}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.violet-675}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.blue-700}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.blue-425}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "text": {"$value": "{global.color.violet-75}", "$type": "color", "$description": "texto primário."},
+          "text-muted": {"$value": "{global.color.violet-175}", "$type": "color", "$description": "texto secundário."},
+          "accent": {"$value": "{global.color.blue-150}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.blue-125}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.violet-225}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.violet-950}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.violet-775}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "danger": {"$value": "{global.color.red-225}", "$type": "color", "$description": "erro e ação destrutiva."},
+          "danger-soft": {"$value": "{global.color.rose-800}", "$type": "color", "$description": "fundo suave de erro."},
+          "on-danger": {"$value": "{global.color.red-900}", "$type": "color", "$description": "texto/ícone sobre danger."},
+          "warning": {"$value": "{global.color.amber-375}", "$type": "color", "$description": "atenção."},
+          "warning-soft": {"$value": "{global.color.amber-850}", "$type": "color", "$description": "fundo suave de atenção."},
+          "on-warning": {"$value": "{global.color.amber-925}", "$type": "color", "$description": "texto/ícone sobre warning."},
+          "success": {"$value": "{global.color.green-375}", "$type": "color", "$description": "sucesso/confirmação."},
+          "success-soft": {"$value": "{global.color.green-850}", "$type": "color", "$description": "fundo suave de sucesso."},
+          "on-success": {"$value": "{global.color.green-950}", "$type": "color", "$description": "texto/ícone sobre success."},
+          "info": {"$value": "{global.color.teal-400}", "$type": "color", "$description": "informação neutra."},
+          "info-soft": {"$value": "{global.color.cyan-875}", "$type": "color", "$description": "fundo suave de informação."},
+          "on-info": {"$value": "{global.color.teal-900}", "$type": "color", "$description": "texto/ícone sobre info."},
+          "link": {"$value": "{global.color.sky-275}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.blue-150}", "$type": "color", "$description": "anel de foco (focus-visible)."},
+          "overlay": {"$value": "{global.color.violet-400-alpha-66}", "$type": "color", "$description": "véu sobre o conteúdo (modal, drawer)."},
+          "disabled-bg": {"$value": "{global.color.violet-875}", "$type": "color", "$description": "fundo de controle desabilitado."},
+          "disabled-text": {"$value": "{global.color.blue-400}", "$type": "color", "$description": "texto de controle desabilitado."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 10, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 16, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 24, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.black-alpha-35}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 2, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.black-alpha-35}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 6, "unit": "px"}, "blur": {"value": 16, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.violet-525-alpha-45}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 10, "unit": "px"}, "blur": {"value": 24, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 1.5, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "effect": {
+          "$description": "Efeito de superfície (blur só no Glass).",
+          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
+          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["ui-rounded", "SF Pro Rounded", "Segoe UI", "system-ui", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      },
+      "light": {
+        "$description": "Fun — expressivo sem ser infantil · tema light.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.violet-50}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.violet-100}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.violet-150}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.violet-225}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "text": {"$value": "{global.color.violet-825}", "$type": "color", "$description": "texto primário."},
+          "text-muted": {"$value": "{global.color.slate-575}", "$type": "color", "$description": "texto secundário."},
+          "accent": {"$value": "{global.color.violet-500}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.violet-575}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.violet-650}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.blue-75}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "danger": {"$value": "{global.color.red-525}", "$type": "color", "$description": "erro e ação destrutiva."},
+          "danger-soft": {"$value": "{global.color.red-50}", "$type": "color", "$description": "fundo suave de erro."},
+          "on-danger": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre danger."},
+          "warning": {"$value": "{global.color.orange-625}", "$type": "color", "$description": "atenção."},
+          "warning-soft": {"$value": "{global.color.amber-100}", "$type": "color", "$description": "fundo suave de atenção."},
+          "on-warning": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre warning."},
+          "success": {"$value": "{global.color.green-700}", "$type": "color", "$description": "sucesso/confirmação."},
+          "success-soft": {"$value": "{global.color.green-100}", "$type": "color", "$description": "fundo suave de sucesso."},
+          "on-success": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre success."},
+          "info": {"$value": "{global.color.teal-725}", "$type": "color", "$description": "informação neutra."},
+          "info-soft": {"$value": "{global.color.teal-50}", "$type": "color", "$description": "fundo suave de informação."},
+          "on-info": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre info."},
+          "link": {"$value": "{global.color.sky-575}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.violet-500}", "$type": "color", "$description": "anel de foco (focus-visible)."},
+          "overlay": {"$value": "{global.color.violet-750-alpha-45}", "$type": "color", "$description": "véu sobre o conteúdo (modal, drawer)."},
+          "disabled-bg": {"$value": "{global.color.violet-125}", "$type": "color", "$description": "fundo de controle desabilitado."},
+          "disabled-text": {"$value": "{global.color.violet-375}", "$type": "color", "$description": "texto de controle desabilitado."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 10, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 16, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 24, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.violet-650-alpha-14}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 2, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.violet-650-alpha-16}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 6, "unit": "px"}, "blur": {"value": 16, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.violet-650-alpha-18}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 10, "unit": "px"}, "blur": {"value": 24, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 1.5, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "effect": {
+          "$description": "Efeito de superfície (blur só no Glass).",
+          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
+          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["ui-rounded", "SF Pro Rounded", "Segoe UI", "system-ui", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      }
+    },
+    "mdl": {
+      "$description": "MDL — familiar e produtivo, tonal (inspirado no Material vigente, sem copiar).",
+      "dark": {
+        "$description": "MDL — familiar e produtivo, tonal (inspirado no Material vigente, sem copiar) · tema dark.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.slate-525}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.slate-950}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.slate-850}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.slate-975}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.slate-775}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.slate-600}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "text": {"$value": "{global.color.slate-150}", "$type": "color", "$description": "texto primário."},
+          "text-muted": {"$value": "{global.color.slate-225}", "$type": "color", "$description": "texto secundário."},
+          "accent": {"$value": "{global.color.sky-175}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.sky-125}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.sky-250}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.sky-825}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.sky-800}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "danger": {"$value": "{global.color.red-175}", "$type": "color", "$description": "erro e ação destrutiva."},
+          "danger-soft": {"$value": "{global.color.rose-825}", "$type": "color", "$description": "fundo suave de erro."},
+          "on-danger": {"$value": "{global.color.red-775}", "$type": "color", "$description": "texto/ícone sobre danger."},
+          "warning": {"$value": "{global.color.amber-275}", "$type": "color", "$description": "atenção."},
+          "warning-soft": {"$value": "{global.color.amber-875}", "$type": "color", "$description": "fundo suave de atenção."},
+          "on-warning": {"$value": "{global.color.amber-825}", "$type": "color", "$description": "texto/ícone sobre warning."},
+          "success": {"$value": "{global.color.green-325}", "$type": "color", "$description": "sucesso/confirmação."},
+          "success-soft": {"$value": "{global.color.green-875}", "$type": "color", "$description": "fundo suave de sucesso."},
+          "on-success": {"$value": "{global.color.green-925}", "$type": "color", "$description": "texto/ícone sobre success."},
+          "info": {"$value": "{global.color.cyan-250}", "$type": "color", "$description": "informação neutra."},
+          "info-soft": {"$value": "{global.color.cyan-825}", "$type": "color", "$description": "fundo suave de informação."},
+          "on-info": {"$value": "{global.color.cyan-900}", "$type": "color", "$description": "texto/ícone sobre info."},
+          "link": {"$value": "{global.color.sky-175}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.sky-175}", "$type": "color", "$description": "anel de foco (focus-visible)."},
+          "overlay": {"$value": "{global.color.slate-475-alpha-64}", "$type": "color", "$description": "véu sobre o conteúdo (modal, drawer)."},
+          "disabled-bg": {"$value": "{global.color.slate-875}", "$type": "color", "$description": "fundo de controle desabilitado."},
+          "disabled-text": {"$value": "{global.color.blue-475}", "$type": "color", "$description": "texto de controle desabilitado."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 8, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 12, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 20, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.black-alpha-40}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 3, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.black-alpha-40}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 4, "unit": "px"}, "blur": {"value": 12, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.black-alpha-45}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 6, "unit": "px"}, "blur": {"value": 20, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "effect": {
+          "$description": "Efeito de superfície (blur só no Glass).",
+          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
+          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["Roboto", "Segoe UI", "system-ui", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      },
+      "light": {
+        "$description": "MDL — familiar e produtivo, tonal (inspirado no Material vigente, sem copiar) · tema light.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.blue-50}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.sky-75}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.sky-75}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.slate-175}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.sky-500}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "text": {"$value": "{global.color.slate-800}", "$type": "color", "$description": "texto primário."},
+          "text-muted": {"$value": "{global.color.slate-625}", "$type": "color", "$description": "texto secundário."},
+          "accent": {"$value": "{global.color.blue-500}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.blue-575}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.blue-650}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.blue-100}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "danger": {"$value": "{global.color.red-600}", "$type": "color", "$description": "erro e ação destrutiva."},
+          "danger-soft": {"$value": "{global.color.red-100}", "$type": "color", "$description": "fundo suave de erro."},
+          "on-danger": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre danger."},
+          "warning": {"$value": "{global.color.orange-750}", "$type": "color", "$description": "atenção."},
+          "warning-soft": {"$value": "{global.color.amber-125}", "$type": "color", "$description": "fundo suave de atenção."},
+          "on-warning": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre warning."},
+          "success": {"$value": "{global.color.green-750}", "$type": "color", "$description": "sucesso/confirmação."},
+          "success-soft": {"$value": "{global.color.green-150}", "$type": "color", "$description": "fundo suave de sucesso."},
+          "on-success": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre success."},
+          "info": {"$value": "{global.color.cyan-700}", "$type": "color", "$description": "informação neutra."},
+          "info-soft": {"$value": "{global.color.cyan-100}", "$type": "color", "$description": "fundo suave de informação."},
+          "on-info": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre info."},
+          "link": {"$value": "{global.color.blue-500}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.blue-500}", "$type": "color", "$description": "anel de foco (focus-visible)."},
+          "overlay": {"$value": "{global.color.blue-925-alpha-45}", "$type": "color", "$description": "véu sobre o conteúdo (modal, drawer)."},
+          "disabled-bg": {"$value": "{global.color.slate-100}", "$type": "color", "$description": "fundo de controle desabilitado."},
+          "disabled-text": {"$value": "{global.color.sky-425}", "$type": "color", "$description": "texto de controle desabilitado."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 8, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 12, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 20, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.blue-900-alpha-10}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 3, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.blue-900-alpha-14}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 4, "unit": "px"}, "blur": {"value": 12, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.blue-900-alpha-16}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 6, "unit": "px"}, "blur": {"value": 20, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "effect": {
+          "$description": "Efeito de superfície (blur só no Glass).",
+          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
+          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["Roboto", "Segoe UI", "system-ui", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      }
+    },
+    "minimal": {
+      "$description": "Minimal — monocromático essencial.",
+      "dark": {
+        "$description": "Minimal — monocromático essencial · tema dark.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.neutral-975}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.neutral-925}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.neutral-900}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.neutral-950}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.neutral-850}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.neutral-675}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "text": {"$value": "{global.color.neutral-75}", "$type": "color", "$description": "texto primário."},
+          "text-muted": {"$value": "{global.color.neutral-350}", "$type": "color", "$description": "texto secundário."},
+          "accent": {"$value": "{global.color.neutral-75}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.neutral-125}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.neutral-175}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.neutral-975}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.neutral-850}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "danger": {"$value": "{global.color.red-300}", "$type": "color", "$description": "erro e ação destrutiva."},
+          "danger-soft": {"$value": "{global.color.red-925}", "$type": "color", "$description": "fundo suave de erro."},
+          "on-danger": {"$value": "{global.color.red-950}", "$type": "color", "$description": "texto/ícone sobre danger."},
+          "warning": {"$value": "{global.color.amber-425}", "$type": "color", "$description": "atenção."},
+          "warning-soft": {"$value": "{global.color.amber-950}", "$type": "color", "$description": "fundo suave de atenção."},
+          "on-warning": {"$value": "{global.color.orange-925}", "$type": "color", "$description": "texto/ícone sobre warning."},
+          "success": {"$value": "{global.color.green-425}", "$type": "color", "$description": "sucesso/confirmação."},
+          "success-soft": {"$value": "{global.color.green-900}", "$type": "color", "$description": "fundo suave de sucesso."},
+          "on-success": {"$value": "{global.color.green-975}", "$type": "color", "$description": "texto/ícone sobre success."},
+          "info": {"$value": "{global.color.cyan-275}", "$type": "color", "$description": "informação neutra."},
+          "info-soft": {"$value": "{global.color.cyan-975}", "$type": "color", "$description": "fundo suave de informação."},
+          "on-info": {"$value": "{global.color.cyan-925}", "$type": "color", "$description": "texto/ícone sobre info."},
+          "link": {"$value": "{global.color.neutral-75}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.neutral-75}", "$type": "color", "$description": "anel de foco (focus-visible)."},
+          "overlay": {"$value": "{global.color.black-alpha-70}", "$type": "color", "$description": "véu sobre o conteúdo (modal, drawer)."},
+          "disabled-bg": {"$value": "{global.color.neutral-875}", "$type": "color", "$description": "fundo de controle desabilitado."},
+          "disabled-text": {"$value": "{global.color.neutral-550}", "$type": "color", "$description": "texto de controle desabilitado."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 6, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 8, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.black-alpha-50}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 2, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.black-alpha-50}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 4, "unit": "px"}, "blur": {"value": 12, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.black-alpha-55}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 8, "unit": "px"}, "blur": {"value": 24, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "effect": {
+          "$description": "Efeito de superfície (blur só no Glass).",
+          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
+          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["ui-sans-serif", "system-ui", "Helvetica Neue", "Arial", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      },
+      "light": {
+        "$description": "Minimal — monocromático essencial · tema light.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.neutral-75}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.neutral-125}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.neutral-550}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "text": {"$value": "{global.color.neutral-975}", "$type": "color", "$description": "texto primário."},
+          "text-muted": {"$value": "{global.color.neutral-675}", "$type": "color", "$description": "texto secundário."},
+          "accent": {"$value": "{global.color.neutral-975}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.neutral-850}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.neutral-750}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.neutral-100}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "danger": {"$value": "{global.color.red-575}", "$type": "color", "$description": "erro e ação destrutiva."},
+          "danger-soft": {"$value": "{global.color.red-75}", "$type": "color", "$description": "fundo suave de erro."},
+          "on-danger": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre danger."},
+          "warning": {"$value": "{global.color.orange-700}", "$type": "color", "$description": "atenção."},
+          "warning-soft": {"$value": "{global.color.amber-150}", "$type": "color", "$description": "fundo suave de atenção."},
+          "on-warning": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre warning."},
+          "success": {"$value": "{global.color.green-775}", "$type": "color", "$description": "sucesso/confirmação."},
+          "success-soft": {"$value": "{global.color.green-75}", "$type": "color", "$description": "fundo suave de sucesso."},
+          "on-success": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre success."},
+          "info": {"$value": "{global.color.cyan-675}", "$type": "color", "$description": "informação neutra."},
+          "info-soft": {"$value": "{global.color.cyan-100}", "$type": "color", "$description": "fundo suave de informação."},
+          "on-info": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre info."},
+          "link": {"$value": "{global.color.neutral-975}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.neutral-975}", "$type": "color", "$description": "anel de foco (focus-visible)."},
+          "overlay": {"$value": "{global.color.black-alpha-50}", "$type": "color", "$description": "véu sobre o conteúdo (modal, drawer)."},
+          "disabled-bg": {"$value": "{global.color.neutral-100}", "$type": "color", "$description": "fundo de controle desabilitado."},
+          "disabled-text": {"$value": "{global.color.neutral-450}", "$type": "color", "$description": "texto de controle desabilitado."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 6, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 8, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.black-alpha-6}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 2, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.black-alpha-8}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 4, "unit": "px"}, "blur": {"value": 12, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.black-alpha-10}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 8, "unit": "px"}, "blur": {"value": 24, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "effect": {
+          "$description": "Efeito de superfície (blur só no Glass).",
+          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
+          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["ui-sans-serif", "system-ui", "Helvetica Neue", "Arial", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      }
+    }
   },
-  "radius": {
-    "sm": { "value": "8px" },
-    "md": { "value": "12px" },
-    "lg": { "value": "14px" },
-    "pill": { "value": "999px" }
+  "mode": {
+    "$description": "Overrides dos modos do Fun (cartoon/editorial/geometric/pop) por tema. Aplicam sobre language.fun do mesmo tema; o que não está aqui é herdado do Fun.",
+    "cartoon": {
+      "$description": "Fun/cartoon — raio grande, borda grossa, sombra dura offset, accent quente.",
+      "dark": {
+        "$description": "Fun/cartoon — raio grande, borda grossa, sombra dura offset, accent quente · tema dark.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.violet-625}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.violet-900}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.violet-800}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.violet-975}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.slate-650}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.violet-275}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "accent": {"$value": "{global.color.orange-350}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.orange-275}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.orange-475}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.orange-900}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.orange-850}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "link": {"$value": "{global.color.orange-175}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.orange-350}", "$type": "color", "$description": "anel de foco (focus-visible)."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 14, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 20, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 28, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.black-alpha-55}", "offsetX": {"value": 2, "unit": "px"}, "offsetY": {"value": 2, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.black-alpha-55}", "offsetX": {"value": 4, "unit": "px"}, "offsetY": {"value": 4, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.black-alpha-55}", "offsetX": {"value": 6, "unit": "px"}, "offsetY": {"value": 6, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 2.5, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["Baloo 2", "ui-rounded", "SF Pro Rounded", "Segoe UI", "system-ui", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      },
+      "light": {
+        "$description": "Fun/cartoon — raio grande, borda grossa, sombra dura offset, accent quente · tema light.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.orange-100}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.orange-50}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.orange-875}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.orange-875}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "accent": {"$value": "{global.color.orange-600}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.orange-675}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.orange-725}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.orange-75}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "link": {"$value": "{global.color.orange-600}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.orange-600}", "$type": "color", "$description": "anel de foco (focus-visible)."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 14, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 20, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 28, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.orange-875}", "offsetX": {"value": 2, "unit": "px"}, "offsetY": {"value": 2, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.orange-875}", "offsetX": {"value": 4, "unit": "px"}, "offsetY": {"value": 4, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.orange-875}", "offsetX": {"value": 6, "unit": "px"}, "offsetY": {"value": 6, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 2.5, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["Baloo 2", "ui-rounded", "SF Pro Rounded", "Segoe UI", "system-ui", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      }
+    },
+    "editorial": {
+      "$description": "Fun/editorial — serifa display, raio pequeno, accent sóbrio.",
+      "dark": {
+        "$description": "Fun/editorial — serifa display, raio pequeno, accent sóbrio · tema dark.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.stone-975}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.stone-900}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.stone-875}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.stone-950}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.stone-800}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.stone-625}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "accent": {"$value": "{global.color.red-250}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.red-200}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.red-350}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.red-875}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.red-825}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "link": {"$value": "{global.color.red-250}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.red-250}", "$type": "color", "$description": "anel de foco (focus-visible)."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 6, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.black-alpha-50}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.black-alpha-40}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 4, "unit": "px"}, "blur": {"value": 12, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.black-alpha-50}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["Georgia", "Times New Roman", "serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      },
+      "light": {
+        "$description": "Fun/editorial — serifa display, raio pequeno, accent sóbrio · tema light.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.amber-75}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.amber-50}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.amber-50}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.stone-150}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.orange-525}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "accent": {"$value": "{global.color.rose-700}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.rose-775}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.rose-850}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.rose-75}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "link": {"$value": "{global.color.rose-700}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.rose-700}", "$type": "color", "$description": "anel de foco (focus-visible)."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 6, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.stone-925-alpha-12}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.stone-925-alpha-12}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 4, "unit": "px"}, "blur": {"value": 12, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.stone-925-alpha-12}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["Georgia", "Times New Roman", "serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      }
+    },
+    "geometric": {
+      "$description": "Fun/geometric — raio 0/pequeno, accent geométrico frio.",
+      "dark": {
+        "$description": "Fun/geometric — raio 0/pequeno, accent geométrico frio · tema dark.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.sky-975}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.sky-875}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.sky-850}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.sky-950}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.sky-775}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.cyan-600}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "accent": {"$value": "{global.color.teal-475}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.teal-300}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.teal-575}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.cyan-950}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.cyan-850}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "link": {"$value": "{global.color.teal-300}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.teal-475}", "$type": "color", "$description": "anel de foco (focus-visible)."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.black-alpha-40}", "offsetX": {"value": 2, "unit": "px"}, "offsetY": {"value": 2, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.black-alpha-40}", "offsetX": {"value": 4, "unit": "px"}, "offsetY": {"value": 4, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.teal-575-alpha-35}", "offsetX": {"value": 6, "unit": "px"}, "offsetY": {"value": 6, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 1.5, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["Futura", "Century Gothic", "ui-sans-serif", "system-ui", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      },
+      "light": {
+        "$description": "Fun/geometric — raio 0/pequeno, accent geométrico frio · tema light.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.cyan-50}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.cyan-75}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.cyan-175}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.cyan-500}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "accent": {"$value": "{global.color.cyan-725}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.cyan-750}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.cyan-775}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.teal-100}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "link": {"$value": "{global.color.cyan-725}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.cyan-725}", "$type": "color", "$description": "anel de foco (focus-visible)."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.sky-900-alpha-18}", "offsetX": {"value": 2, "unit": "px"}, "offsetY": {"value": 2, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.sky-900-alpha-18}", "offsetX": {"value": 4, "unit": "px"}, "offsetY": {"value": 4, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.cyan-725-alpha-35}", "offsetX": {"value": 6, "unit": "px"}, "offsetY": {"value": 6, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 1.5, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["Futura", "Century Gothic", "ui-sans-serif", "system-ui", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      }
+    },
+    "pop": {
+      "$description": "Fun/pop — accent vibrante, raio pill, sombra offset colorida.",
+      "dark": {
+        "$description": "Fun/pop — accent vibrante, raio pill, sombra offset colorida · tema dark.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.violet-450}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.violet-700}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.violet-850}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.violet-600}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.violet-725}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.violet-475}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "accent": {"$value": "{global.color.magenta-300}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.magenta-175}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.magenta-400}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.magenta-875}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.magenta-850}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "link": {"$value": "{global.color.magenta-175}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.magenta-300}", "$type": "color", "$description": "anel de foco (focus-visible)."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 16, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 24, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 32, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.magenta-300-alpha-55}", "offsetX": {"value": 3, "unit": "px"}, "offsetY": {"value": 3, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.violet-425-alpha-65}", "offsetX": {"value": 5, "unit": "px"}, "offsetY": {"value": 5, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.violet-425}", "offsetX": {"value": 6, "unit": "px"}, "offsetY": {"value": 6, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["Archivo", "Montserrat", "ui-sans-serif", "system-ui", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      },
+      "light": {
+        "$description": "Fun/pop — accent vibrante, raio pill, sombra offset colorida · tema light.",
+        "color": {
+          "$description": "Cores semânticas (papel, não valor).",
+          "bg": {"$value": "{global.color.magenta-75}", "$type": "color", "$description": "fundo da aplicação."},
+          "surface": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "superfície de card/painel."},
+          "surface-raised": {"$value": "{global.color.magenta-50}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
+          "input-bg": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "fundo de campo de entrada."},
+          "border": {"$value": "{global.color.magenta-125}", "$type": "color", "$description": "borda padrão."},
+          "border-strong": {"$value": "{global.color.magenta-500}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "accent": {"$value": "{global.color.rose-575}", "$type": "color", "$description": "ação primária e destaque."},
+          "accent-hover": {"$value": "{global.color.rose-650}", "$type": "color", "$description": "accent em hover."},
+          "accent-active": {"$value": "{global.color.rose-675}", "$type": "color", "$description": "accent pressionado/ativo."},
+          "on-accent": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "texto/ícone sobre accent."},
+          "accent-soft": {"$value": "{global.color.magenta-100}", "$type": "color", "$description": "fundo suave de destaque (badge, seleção, alerta de marca)."},
+          "link": {"$value": "{global.color.rose-575}", "$type": "color", "$description": "link de texto."},
+          "focus": {"$value": "{global.color.rose-575}", "$type": "color", "$description": "anel de foco (focus-visible)."}
+        },
+        "radius": {
+          "$description": "Raios de canto da linguagem.",
+          "sm": {"$value": {"value": 16, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
+          "md": {"$value": {"value": 24, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
+          "lg": {"$value": {"value": 32, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+        },
+        "shadow": {
+          "$description": "Sombras da linguagem.",
+          "sm": {"$value": [{"color": "{global.color.magenta-300-alpha-60}", "offsetX": {"value": 3, "unit": "px"}, "offsetY": {"value": 3, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
+          "md": {"$value": [{"color": "{global.color.magenta-300-alpha-70}", "offsetX": {"value": 5, "unit": "px"}, "offsetY": {"value": 5, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
+          "card": {"$value": [{"color": "{global.color.magenta-300}", "offsetX": {"value": 6, "unit": "px"}, "offsetY": {"value": 6, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra card."}
+        },
+        "border": {
+          "$description": "Borda da linguagem.",
+          "width": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
+        },
+        "font": {
+          "$description": "Tipografia display da linguagem.",
+          "display": {"$value": ["Archivo", "Montserrat", "ui-sans-serif", "system-ui", "sans-serif"], "$type": "fontFamily", "$description": "Família display (títulos)."}
+        }
+      }
+    }
   },
-  "shadow": {
-    "sm": { "value": "0 1px 2px rgba(0,0,0,.35)" },
-    "md": { "value": "0 8px 24px rgba(0,0,0,.35)" }
-  },
-  "blur": {
-    "glass": { "value": "12px" }
-  },
-  "opacity": {
-    "glass-surface": { "value": "0.88" },
-    "disabled": { "value": "0.5" }
-  },
-  "motion": {
-    "duration-fast": { "value": "120ms" },
-    "duration-normal": { "value": "200ms" },
-    "ease-out": { "value": "cubic-bezier(.2,.8,.2,1)" }
+  "density": {
+    "$description": "Densidade (eixo ortogonal): sobrescreve só os tokens de controle.",
+    "comfortable": {
+      "$description": "Densidade confortável (padrão, = base.control).",
+      "control": {
+        "$description": "Controles na densidade confortável.",
+        "height-sm": {"$value": {"value": 32, "unit": "px"}, "$type": "dimension", "$description": "Altura de controle pequeno."},
+        "height-md": {"$value": {"value": 40, "unit": "px"}, "$type": "dimension", "$description": "Altura de controle padrão."},
+        "height-lg": {"$value": {"value": 48, "unit": "px"}, "$type": "dimension", "$description": "Altura de controle grande."},
+        "padding-x": {"$value": {"value": 16, "unit": "px"}, "$type": "dimension", "$description": "Padding horizontal interno de controle."},
+        "padding-y": {"$value": {"value": 8, "unit": "px"}, "$type": "dimension", "$description": "Padding vertical interno de controle."}
+      }
+    },
+    "compact": {
+      "$description": "Densidade compacta (tabelas, painéis densos).",
+      "control": {
+        "$description": "Controles na densidade compacta.",
+        "height-sm": {"$value": {"value": 28, "unit": "px"}, "$type": "dimension", "$description": "Altura de controle pequeno."},
+        "height-md": {"$value": {"value": 32, "unit": "px"}, "$type": "dimension", "$description": "Altura de controle padrão."},
+        "height-lg": {"$value": {"value": 40, "unit": "px"}, "$type": "dimension", "$description": "Altura de controle grande."},
+        "padding-x": {"$value": {"value": 12, "unit": "px"}, "$type": "dimension", "$description": "Padding horizontal interno de controle."},
+        "padding-y": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Padding vertical interno de controle."}
+      }
+    }
   }
 }
