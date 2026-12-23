@@ -1112,6 +1112,7 @@ const ESSENTIAL_TOKENS = [
   ['--aet-nav-indicator-width', 'Current-item side indicator width (0 except Minimal/Editorial: 2px rule).'],
   ['--aet-effect-blur', 'Backdrop blur (Glass only; 0 elsewhere).'],
   ['--aet-effect-surface-opacity', 'Surface opacity (translucent in Glass, 1 elsewhere).'],
+  ['--aet-effect-accent-opacity', 'Accent opacity for primary actions (translucent glass in Glass — Aero more than Liquid — 1 elsewhere).'],
   ['--aet-control-height-md', 'Default control height (density-aware).'],
 ];
 

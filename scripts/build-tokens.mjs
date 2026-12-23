@@ -47,7 +47,7 @@ const SEMANTIC_GROUPS = [
   ['border', ['width', 'width-strong', 'focus-width', 'focus-offset']],
   ['effect', [
     'blur', 'saturate', 'brightness', 'surface-opacity', 'surface-raised-opacity',
-    'input-opacity', 'nav-opacity', 'chrome-opacity',
+    'input-opacity', 'nav-opacity', 'chrome-opacity', 'accent-opacity',
     'highlight-opacity', 'highlight-hover-opacity',
   ]],
   ['font', ['display', 'body']],
@@ -441,6 +441,7 @@ export function buildCss(tokens) {
     --aet-effect-input-opacity: 1;
     --aet-effect-nav-opacity: 1;
     --aet-effect-chrome-opacity: 1;
+    --aet-effect-accent-opacity: 1;
     --aet-effect-highlight-opacity: 0;
     --aet-effect-highlight-hover-opacity: 0;
   }`;
@@ -448,7 +449,9 @@ export function buildCss(tokens) {
   [data-aether-language],
   [data-aether-language][data-aether-theme],
   [data-aether-language="fun"][data-aether-mode],
-  [data-aether-language="fun"][data-aether-mode][data-aether-theme]`;
+  [data-aether-language="fun"][data-aether-mode][data-aether-theme],
+  [data-aether-language="glass"][data-aether-mode],
+  [data-aether-language="glass"][data-aether-mode][data-aether-theme]`;
   blocks.push(`/* Sem backdrop-filter: vidro vira superfície sólida (nada translúcido sem blur). */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
 ${solidSelectors} ${solidGlass}
@@ -477,7 +480,9 @@ ${solidSelectors} {
   [data-aether-language],
   [data-aether-language][data-aether-theme],
   [data-aether-language="fun"][data-aether-mode],
-  [data-aether-language="fun"][data-aether-mode][data-aether-theme] {
+  [data-aether-language="fun"][data-aether-mode][data-aether-theme],
+  [data-aether-language="glass"][data-aether-mode],
+  [data-aether-language="glass"][data-aether-mode][data-aether-theme] {
     --aet-color-border: CanvasText;
     --aet-color-border-strong: CanvasText;
     --aet-color-focus: Highlight;
@@ -490,6 +495,7 @@ ${solidSelectors} {
     --aet-effect-input-opacity: 1;
     --aet-effect-nav-opacity: 1;
     --aet-effect-chrome-opacity: 1;
+    --aet-effect-accent-opacity: 1;
     --aet-effect-highlight-opacity: 0;
     --aet-effect-highlight-hover-opacity: 0;
   }

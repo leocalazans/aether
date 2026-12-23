@@ -255,6 +255,7 @@ public sealed record AetherTheme(
     double EffectSurfaceOpacity,
     double EffectSurfaceRaisedOpacity,
     double EffectInputOpacity,
+    double EffectAccentOpacity,
     string[] FontDisplay);
 
 public static class AetherThemes
@@ -331,6 +332,7 @@ public static class AetherThemes
         0.52,
         0.64,
         0.42,
+        0.92,
         new[] { "Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif" });
     public static readonly AetherTheme GlassLight = new(
         "glass-light",
@@ -404,6 +406,7 @@ public static class AetherThemes
         0.55,
         0.7,
         0.5,
+        0.95,
         new[] { "Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif" });
     public static readonly AetherTheme FunDark = new(
         "fun-dark",
@@ -473,6 +476,7 @@ public static class AetherThemes
         BoxShadows.Parse("inset 3 3 0 0 #40000000"),
         2,
         0,
+        1,
         1,
         1,
         1,
@@ -550,6 +554,7 @@ public static class AetherThemes
         1,
         1,
         1,
+        1,
         new[] { "ui-rounded", "SF Pro Rounded", "Segoe UI", "system-ui", "sans-serif" });
     public static readonly AetherTheme MdlDark = new(
         "mdl-dark",
@@ -619,6 +624,7 @@ public static class AetherThemes
         BoxShadows.Parse("inset 0 1 3 0 #2E000000"),
         1,
         0,
+        1,
         1,
         1,
         1,
@@ -696,6 +702,7 @@ public static class AetherThemes
         1,
         1,
         1,
+        1,
         new[] { "Roboto", "Segoe UI", "system-ui", "sans-serif" });
     public static readonly AetherTheme MinimalDark = new(
         "minimal-dark",
@@ -765,6 +772,7 @@ public static class AetherThemes
         BoxShadows.Parse("0 0 0 0 #00000000"),
         1,
         0,
+        1,
         1,
         1,
         1,
@@ -842,6 +850,7 @@ public static class AetherThemes
         1,
         1,
         1,
+        1,
         new[] { "ui-sans-serif", "system-ui", "Helvetica Neue", "Arial", "sans-serif" });
     public static readonly AetherTheme FunCartoonDark = new(
         "fun-cartoon-dark",
@@ -911,6 +920,7 @@ public static class AetherThemes
         BoxShadows.Parse("inset 3 3 0 0 #40000000"),
         3,
         0,
+        1,
         1,
         1,
         1,
@@ -988,6 +998,7 @@ public static class AetherThemes
         1,
         1,
         1,
+        1,
         new[] { "Baloo 2", "ui-rounded", "SF Pro Rounded", "Segoe UI", "system-ui", "sans-serif" });
     public static readonly AetherTheme FunEditorialDark = new(
         "fun-editorial-dark",
@@ -1057,6 +1068,7 @@ public static class AetherThemes
         BoxShadows.Parse("0 0 0 0 #00000000"),
         1,
         0,
+        1,
         1,
         1,
         1,
@@ -1134,6 +1146,7 @@ public static class AetherThemes
         1,
         1,
         1,
+        1,
         new[] { "Georgia", "Times New Roman", "serif" });
     public static readonly AetherTheme FunGeometricDark = new(
         "fun-geometric-dark",
@@ -1203,6 +1216,7 @@ public static class AetherThemes
         BoxShadows.Parse("inset 3 3 0 0 #40000000"),
         2,
         0,
+        1,
         1,
         1,
         1,
@@ -1280,6 +1294,7 @@ public static class AetherThemes
         1,
         1,
         1,
+        1,
         new[] { "Futura", "Century Gothic", "ui-sans-serif", "system-ui", "sans-serif" });
     public static readonly AetherTheme FunPopDark = new(
         "fun-pop-dark",
@@ -1349,6 +1364,7 @@ public static class AetherThemes
         BoxShadows.Parse("inset 3 3 0 0 #40000000"),
         2.5,
         0,
+        1,
         1,
         1,
         1,
@@ -1426,6 +1442,7 @@ public static class AetherThemes
         1,
         1,
         1,
+        1,
         new[] { "Archivo", "Montserrat", "ui-sans-serif", "system-ui", "sans-serif" });
     public static readonly AetherTheme GlassLiquidDark = new(
         "glass-liquid-dark",
@@ -1499,6 +1516,7 @@ public static class AetherThemes
         0.52,
         0.64,
         0.42,
+        0.92,
         new[] { "Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif" });
     public static readonly AetherTheme GlassLiquidLight = new(
         "glass-liquid-light",
@@ -1572,6 +1590,7 @@ public static class AetherThemes
         0.55,
         0.7,
         0.5,
+        0.95,
         new[] { "Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif" });
     public static readonly AetherTheme GlassAeroDark = new(
         "glass-aero-dark",
@@ -1585,11 +1604,11 @@ public static class AetherThemes
         Color.FromArgb(140, 255, 255, 255),
         Color.FromArgb(255, 231, 236, 243),
         Color.FromArgb(255, 168, 199, 250),
-        Color.FromArgb(255, 110, 231, 183),
-        Color.FromArgb(255, 143, 240, 200),
-        Color.FromArgb(255, 52, 211, 153),
-        Color.FromArgb(255, 6, 35, 26),
-        Color.FromArgb(255, 16, 53, 40),
+        Color.FromArgb(255, 143, 211, 244),
+        Color.FromArgb(255, 103, 232, 249),
+        Color.FromArgb(255, 125, 211, 252),
+        Color.FromArgb(255, 8, 47, 63),
+        Color.FromArgb(255, 22, 48, 61),
         Color.FromArgb(255, 248, 113, 113),
         Color.FromArgb(255, 58, 23, 25),
         Color.FromArgb(255, 43, 13, 13),
@@ -1603,7 +1622,7 @@ public static class AetherThemes
         Color.FromArgb(255, 14, 42, 58),
         Color.FromArgb(255, 8, 47, 63),
         Color.FromArgb(255, 147, 197, 253),
-        Color.FromArgb(255, 110, 231, 183),
+        Color.FromArgb(255, 143, 211, 244),
         Color.FromArgb(163, 3, 5, 9),
         Color.FromArgb(255, 26, 31, 42),
         Color.FromArgb(255, 107, 118, 136),
@@ -1645,6 +1664,7 @@ public static class AetherThemes
         0.34,
         0.46,
         0.3,
+        0.74,
         new[] { "Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif" });
     public static readonly AetherTheme GlassAeroLight = new(
         "glass-aero-light",
@@ -1658,11 +1678,11 @@ public static class AetherThemes
         Color.FromArgb(217, 255, 255, 255),
         Color.FromArgb(255, 19, 25, 38),
         Color.FromArgb(255, 71, 83, 106),
-        Color.FromArgb(255, 4, 120, 87),
-        Color.FromArgb(255, 6, 95, 70),
-        Color.FromArgb(255, 6, 78, 59),
+        Color.FromArgb(255, 18, 92, 163),
+        Color.FromArgb(255, 21, 94, 117),
+        Color.FromArgb(255, 30, 52, 150),
         Color.FromArgb(255, 255, 255, 255),
-        Color.FromArgb(255, 209, 250, 229),
+        Color.FromArgb(255, 224, 230, 255),
         Color.FromArgb(255, 185, 28, 28),
         Color.FromArgb(255, 254, 226, 226),
         Color.FromArgb(255, 255, 255, 255),
@@ -1676,7 +1696,7 @@ public static class AetherThemes
         Color.FromArgb(255, 224, 242, 254),
         Color.FromArgb(255, 255, 255, 255),
         Color.FromArgb(255, 29, 78, 216),
-        Color.FromArgb(255, 4, 120, 87),
+        Color.FromArgb(255, 18, 92, 163),
         Color.FromArgb(115, 15, 23, 42),
         Color.FromArgb(255, 226, 232, 240),
         Color.FromArgb(255, 124, 135, 152),
@@ -1718,6 +1738,7 @@ public static class AetherThemes
         0.38,
         0.52,
         0.36,
+        0.88,
         new[] { "Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif" });
 
     public static readonly IReadOnlyList<AetherTheme> All = new[]

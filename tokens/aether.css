@@ -167,6 +167,7 @@
   --aet-effect-input-opacity: 0.42;
   --aet-effect-nav-opacity: 0.5;
   --aet-effect-chrome-opacity: 0.78;
+  --aet-effect-accent-opacity: 0.92;
   --aet-effect-highlight-opacity: 0.16;
   --aet-effect-highlight-hover-opacity: 0.3;
 
@@ -306,6 +307,7 @@
   --aet-effect-input-opacity: 0.42;
   --aet-effect-nav-opacity: 0.5;
   --aet-effect-chrome-opacity: 0.78;
+  --aet-effect-accent-opacity: 0.92;
   --aet-effect-highlight-opacity: 0.16;
   --aet-effect-highlight-hover-opacity: 0.3;
 
@@ -445,6 +447,7 @@
   --aet-effect-input-opacity: 1;
   --aet-effect-nav-opacity: 1;
   --aet-effect-chrome-opacity: 1;
+  --aet-effect-accent-opacity: 1;
   --aet-effect-highlight-opacity: 0;
   --aet-effect-highlight-hover-opacity: 0;
 
@@ -584,6 +587,7 @@
   --aet-effect-input-opacity: 1;
   --aet-effect-nav-opacity: 1;
   --aet-effect-chrome-opacity: 1;
+  --aet-effect-accent-opacity: 1;
   --aet-effect-highlight-opacity: 0;
   --aet-effect-highlight-hover-opacity: 0;
 
@@ -723,6 +727,7 @@
   --aet-effect-input-opacity: 1;
   --aet-effect-nav-opacity: 1;
   --aet-effect-chrome-opacity: 1;
+  --aet-effect-accent-opacity: 1;
   --aet-effect-highlight-opacity: 0;
   --aet-effect-highlight-hover-opacity: 0;
 
@@ -862,6 +867,7 @@
   --aet-effect-input-opacity: 0.5;
   --aet-effect-nav-opacity: 0.55;
   --aet-effect-chrome-opacity: 0.8;
+  --aet-effect-accent-opacity: 0.95;
   --aet-effect-highlight-opacity: 0.4;
   --aet-effect-highlight-hover-opacity: 0.55;
 
@@ -1001,6 +1007,7 @@
   --aet-effect-input-opacity: 1;
   --aet-effect-nav-opacity: 1;
   --aet-effect-chrome-opacity: 1;
+  --aet-effect-accent-opacity: 1;
   --aet-effect-highlight-opacity: 0;
   --aet-effect-highlight-hover-opacity: 0;
 
@@ -1140,6 +1147,7 @@
   --aet-effect-input-opacity: 1;
   --aet-effect-nav-opacity: 1;
   --aet-effect-chrome-opacity: 1;
+  --aet-effect-accent-opacity: 1;
   --aet-effect-highlight-opacity: 0;
   --aet-effect-highlight-hover-opacity: 0;
 
@@ -1279,6 +1287,7 @@
   --aet-effect-input-opacity: 1;
   --aet-effect-nav-opacity: 1;
   --aet-effect-chrome-opacity: 1;
+  --aet-effect-accent-opacity: 1;
   --aet-effect-highlight-opacity: 0;
   --aet-effect-highlight-hover-opacity: 0;
 
@@ -2224,6 +2233,7 @@
   --aet-effect-input-opacity: 0.42;
   --aet-effect-nav-opacity: 0.5;
   --aet-effect-chrome-opacity: 0.78;
+  --aet-effect-accent-opacity: 0.92;
   --aet-effect-highlight-opacity: 0.16;
   --aet-effect-highlight-hover-opacity: 0.3;
 }
@@ -2239,6 +2249,12 @@
   --aet-color-surface-border: rgba(255, 255, 255, 0.4);
   --aet-color-button-border: rgba(255, 255, 255, 0.55);
   --aet-color-text-muted: #a8c7fa;
+  --aet-color-accent: #8fd3f4;
+  --aet-color-accent-hover: #67e8f9;
+  --aet-color-accent-active: #7dd3fc;
+  --aet-color-on-accent: #082f3f;
+  --aet-color-accent-soft: #16303d;
+  --aet-color-focus: #8fd3f4;
   --aet-color-state-hover: rgba(255, 255, 255, 0.12);
   --aet-color-state-pressed: rgba(255, 255, 255, 0.16);
   --aet-color-state-selected: rgba(255, 255, 255, 0.12);
@@ -2269,6 +2285,7 @@
   --aet-effect-input-opacity: 0.3;
   --aet-effect-nav-opacity: 0.36;
   --aet-effect-chrome-opacity: 0.62;
+  --aet-effect-accent-opacity: 0.74;
   --aet-effect-highlight-opacity: 0.38;
   --aet-effect-highlight-hover-opacity: 0.55;
 }
@@ -2284,6 +2301,7 @@
   --aet-effect-input-opacity: 0.5;
   --aet-effect-nav-opacity: 0.55;
   --aet-effect-chrome-opacity: 0.8;
+  --aet-effect-accent-opacity: 0.95;
   --aet-effect-highlight-opacity: 0.4;
   --aet-effect-highlight-hover-opacity: 0.55;
 }
@@ -2299,6 +2317,12 @@
   --aet-color-surface-border: rgba(255, 255, 255, 0.7);
   --aet-color-button-border: rgba(255, 255, 255, 0.85);
   --aet-color-text-muted: #47536a;
+  --aet-color-accent: #125ca3;
+  --aet-color-accent-hover: #155e75;
+  --aet-color-accent-active: #1e3496;
+  --aet-color-on-accent: #ffffff;
+  --aet-color-accent-soft: #e0e6ff;
+  --aet-color-focus: #125ca3;
   --aet-color-state-hover: rgba(15, 23, 42, 0.08);
   --aet-color-state-pressed: rgba(15, 23, 42, 0.12);
   --aet-color-state-selected: rgba(255, 255, 255, 0.55);
@@ -2329,6 +2353,7 @@
   --aet-effect-input-opacity: 0.36;
   --aet-effect-nav-opacity: 0.42;
   --aet-effect-chrome-opacity: 0.68;
+  --aet-effect-accent-opacity: 0.88;
   --aet-effect-highlight-opacity: 0.65;
   --aet-effect-highlight-hover-opacity: 0.85;
 }
@@ -2430,7 +2455,9 @@
   [data-aether-language],
   [data-aether-language][data-aether-theme],
   [data-aether-language="fun"][data-aether-mode],
-  [data-aether-language="fun"][data-aether-mode][data-aether-theme] {
+  [data-aether-language="fun"][data-aether-mode][data-aether-theme],
+  [data-aether-language="glass"][data-aether-mode],
+  [data-aether-language="glass"][data-aether-mode][data-aether-theme] {
     --aet-effect-blur: 0px;
     --aet-effect-saturate: 1;
     --aet-effect-brightness: 1;
@@ -2439,6 +2466,7 @@
     --aet-effect-input-opacity: 1;
     --aet-effect-nav-opacity: 1;
     --aet-effect-chrome-opacity: 1;
+    --aet-effect-accent-opacity: 1;
     --aet-effect-highlight-opacity: 0;
     --aet-effect-highlight-hover-opacity: 0;
   }
@@ -2450,7 +2478,9 @@
   [data-aether-language],
   [data-aether-language][data-aether-theme],
   [data-aether-language="fun"][data-aether-mode],
-  [data-aether-language="fun"][data-aether-mode][data-aether-theme] {
+  [data-aether-language="fun"][data-aether-mode][data-aether-theme],
+  [data-aether-language="glass"][data-aether-mode],
+  [data-aether-language="glass"][data-aether-mode][data-aether-theme] {
     --aet-effect-blur: 0px;
     --aet-effect-saturate: 1;
     --aet-effect-brightness: 1;
@@ -2459,6 +2489,7 @@
     --aet-effect-input-opacity: 1;
     --aet-effect-nav-opacity: 1;
     --aet-effect-chrome-opacity: 1;
+    --aet-effect-accent-opacity: 1;
     --aet-effect-highlight-opacity: 0;
     --aet-effect-highlight-hover-opacity: 0;
   }
@@ -2472,7 +2503,9 @@
   [data-aether-language],
   [data-aether-language][data-aether-theme],
   [data-aether-language="fun"][data-aether-mode],
-  [data-aether-language="fun"][data-aether-mode][data-aether-theme] {
+  [data-aether-language="fun"][data-aether-mode][data-aether-theme],
+  [data-aether-language="glass"][data-aether-mode],
+  [data-aether-language="glass"][data-aether-mode][data-aether-theme] {
     --aet-duration-fast: 0ms;
     --aet-duration-normal: 0ms;
     --aet-duration-slow: 0ms;
@@ -2485,7 +2518,9 @@
   [data-aether-language],
   [data-aether-language][data-aether-theme],
   [data-aether-language="fun"][data-aether-mode],
-  [data-aether-language="fun"][data-aether-mode][data-aether-theme] {
+  [data-aether-language="fun"][data-aether-mode][data-aether-theme],
+  [data-aether-language="glass"][data-aether-mode],
+  [data-aether-language="glass"][data-aether-mode][data-aether-theme] {
     --aet-color-border: CanvasText;
     --aet-color-border-strong: CanvasText;
     --aet-color-focus: Highlight;
@@ -2498,6 +2533,7 @@
     --aet-effect-input-opacity: 1;
     --aet-effect-nav-opacity: 1;
     --aet-effect-chrome-opacity: 1;
+    --aet-effect-accent-opacity: 1;
     --aet-effect-highlight-opacity: 0;
     --aet-effect-highlight-hover-opacity: 0;
   }

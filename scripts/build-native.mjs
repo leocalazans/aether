@@ -388,6 +388,7 @@ function buildRust(base, variants) {
     '    pub effect_surface_opacity: f32,',
     '    pub effect_surface_raised_opacity: f32,',
     '    pub effect_input_opacity: f32,',
+    '    pub effect_accent_opacity: f32,',
     "    pub font_display: &'static [&'static str],",
     '}',
     '',
@@ -439,6 +440,7 @@ function buildRust(base, variants) {
       `    effect_surface_opacity: ${f32(variant.effect['surface-opacity'])},`,
       `    effect_surface_raised_opacity: ${f32(variant.effect['surface-raised-opacity'])},`,
       `    effect_input_opacity: ${f32(variant.effect['input-opacity'])},`,
+      `    effect_accent_opacity: ${f32(variant.effect['accent-opacity'])},`,
       `    font_display: &[${variant.fontDisplay.map((f) => JSON.stringify(f)).join(', ')}],`,
       '};',
       '',
@@ -593,6 +595,7 @@ function xamlDictionary(base, variant, { includeBase }) {
   entry(`<Double x:Key="AetEffectSurfaceOpacity">${csDouble(variant.effect['surface-opacity'])}</Double>`);
   entry(`<Double x:Key="AetEffectSurfaceRaisedOpacity">${csDouble(variant.effect['surface-raised-opacity'])}</Double>`);
   entry(`<Double x:Key="AetEffectInputOpacity">${csDouble(variant.effect['input-opacity'])}</Double>`);
+  entry(`<Double x:Key="AetEffectAccentOpacity">${csDouble(variant.effect['accent-opacity'])}</Double>`);
   entry('<!-- sombra -->');
   for (const [name, layers] of variant.shadows) {
     entry(`<BoxShadows x:Key="AetShadow${pascal(name)}">${boxShadowsValue(layers)}</BoxShadows>`);
@@ -740,6 +743,7 @@ function buildCSharp(base, variants) {
     ['double', 'EffectSurfaceOpacity'],
     ['double', 'EffectSurfaceRaisedOpacity'],
     ['double', 'EffectInputOpacity'],
+    ['double', 'EffectAccentOpacity'],
     ['string[]', 'FontDisplay'],
   ];
   lines.push(
@@ -764,6 +768,7 @@ function buildCSharp(base, variants) {
       csDouble(variant.effect['surface-opacity']),
       csDouble(variant.effect['surface-raised-opacity']),
       csDouble(variant.effect['input-opacity']),
+      csDouble(variant.effect['accent-opacity']),
       `new[] { ${variant.fontDisplay.map((f) => JSON.stringify(f)).join(', ')} }`,
     ];
     lines.push(

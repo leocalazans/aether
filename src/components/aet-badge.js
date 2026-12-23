@@ -4,7 +4,7 @@
  * </aet-badge>
  * O significado vai no texto — a cor é só reforço (nunca o único sinal).
  */
-import { AetElement, define } from '../base.js';
+import { AetElement, define, glassSurface } from '../base.js';
 
 const styles = /* css */ `
   :host { display: inline-block; }
@@ -13,7 +13,9 @@ const styles = /* css */ `
     padding: var(--aet-space-1) var(--aet-space-2);
     border: var(--aet-border-width) solid var(--aet-color-border-strong);
     border-radius: var(--aet-radius-sm);
-    background: var(--aet-color-surface-raised);
+    /* Superfície material: vidro translúcido no Glass (Aero mais que
+       Liquid), sólido nas demais — badge também veste o modo. */
+    ${glassSurface('--aet-color-surface-raised', '--aet-effect-surface-raised-opacity')}
     box-shadow: var(--aet-shadow-sm);
     color: var(--aet-color-text);
     font-family: var(--aet-font-display);
@@ -28,23 +30,23 @@ const styles = /* css */ `
   }
   :host([dot]) .dot { display: inline-block; }
   :host([variant="accent"]) .badge {
-    background: var(--aet-color-accent-soft); color: var(--aet-color-accent);
+    ${glassSurface('--aet-color-accent-soft', '--aet-effect-surface-opacity')} color: var(--aet-color-accent);
     border-color: var(--aet-color-accent);
   }
   :host([variant="success"]) .badge {
-    background: var(--aet-color-success-soft); color: var(--aet-color-success);
+    ${glassSurface('--aet-color-success-soft', '--aet-effect-surface-opacity')} color: var(--aet-color-success);
     border-color: var(--aet-color-success);
   }
   :host([variant="warning"]) .badge {
-    background: var(--aet-color-warning-soft); color: var(--aet-color-warning);
+    ${glassSurface('--aet-color-warning-soft', '--aet-effect-surface-opacity')} color: var(--aet-color-warning);
     border-color: var(--aet-color-warning);
   }
   :host([variant="danger"]) .badge {
-    background: var(--aet-color-danger-soft); color: var(--aet-color-danger);
+    ${glassSurface('--aet-color-danger-soft', '--aet-effect-surface-opacity')} color: var(--aet-color-danger);
     border-color: var(--aet-color-danger);
   }
   :host([variant="info"]) .badge {
-    background: var(--aet-color-info-soft); color: var(--aet-color-info);
+    ${glassSurface('--aet-color-info-soft', '--aet-effect-surface-opacity')} color: var(--aet-color-info);
     border-color: var(--aet-color-info);
   }
   @media (forced-colors: active) {

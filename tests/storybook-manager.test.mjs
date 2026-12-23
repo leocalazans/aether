@@ -237,6 +237,33 @@ test('globals de modo declarados com defaultValue no preview', async () => {
   assert.match(preview, /glassMode: \{ defaultValue: 'liquid'/);
 });
 
+test('todos os globals da toolbar têm defaultValue (senão o preview ignora a troca)', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const preview = await readFile(new URL('../.storybook/preview.js', import.meta.url), 'utf8');
+  // Sem defaultValue o global não entra no contexto do preview: trocar
+  // tema/linguagem na toolbar não re-vestia o componente (Fun/Pop idêntico
+  // em dark/light). Todo eixo precisa declarar o padrão.
+  for (const [name, value] of [['language', 'glass'], ['theme', 'dark'],
+    ['density', 'comfortable'], ['locale', 'en']]) {
+    assert.match(preview, new RegExp(`${name}: \\{\\s*defaultValue: '${value}'`),
+      `global ${name} sem defaultValue '${value}' no preview`);
+  }
+});
+
+test('fundo do preview é uma declaração background válida com os tokens vigentes', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const preview = await readFile(new URL('../.storybook/preview.js', import.meta.url), 'utf8');
+  // Regressão: cssText montado com join(';') sobre fragmentos do background
+  // gerava `background:;radial-gradient(...),;...` — declaração inválida,
+  // fundo do canvas nunca pintava (Light continuava quase preto).
+  assert.doesNotMatch(preview, /'background:',\s*\n\s*'radial-gradient/,
+    'background fragmentado com ; dentro do valor invalida a declaração');
+  assert.match(preview, /'background:'\s*\n?\s*\+ 'radial-gradient/,
+    'background deveria ser uma declaração só, concatenada');
+  assert.match(preview, /var\(--aet-color-bg\)/,
+    'canvas deveria pintar com --aet-color-bg da linguagem/tema atuais');
+});
+
 test('docs leem globals da URL do manager (pai), não do iframe congelado', async () => {
   const { readGlobals } = await import('../stories/docs/globals.js');
   const iframe = { location: { search: '?globals=language:fun;mode:cartoon;theme:dark' } };

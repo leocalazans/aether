@@ -24,15 +24,15 @@
   <SolidColorBrush x:Key="AetColorTextBrush" Color="{StaticResource AetColorText}" />
   <Color x:Key="AetColorTextMuted">#FF47536A</Color>
   <SolidColorBrush x:Key="AetColorTextMutedBrush" Color="{StaticResource AetColorTextMuted}" />
-  <Color x:Key="AetColorAccent">#FF047857</Color>
+  <Color x:Key="AetColorAccent">#FF125CA3</Color>
   <SolidColorBrush x:Key="AetColorAccentBrush" Color="{StaticResource AetColorAccent}" />
-  <Color x:Key="AetColorAccentHover">#FF065F46</Color>
+  <Color x:Key="AetColorAccentHover">#FF155E75</Color>
   <SolidColorBrush x:Key="AetColorAccentHoverBrush" Color="{StaticResource AetColorAccentHover}" />
-  <Color x:Key="AetColorAccentActive">#FF064E3B</Color>
+  <Color x:Key="AetColorAccentActive">#FF1E3496</Color>
   <SolidColorBrush x:Key="AetColorAccentActiveBrush" Color="{StaticResource AetColorAccentActive}" />
   <Color x:Key="AetColorOnAccent">#FFFFFFFF</Color>
   <SolidColorBrush x:Key="AetColorOnAccentBrush" Color="{StaticResource AetColorOnAccent}" />
-  <Color x:Key="AetColorAccentSoft">#FFD1FAE5</Color>
+  <Color x:Key="AetColorAccentSoft">#FFE0E6FF</Color>
   <SolidColorBrush x:Key="AetColorAccentSoftBrush" Color="{StaticResource AetColorAccentSoft}" />
   <Color x:Key="AetColorDanger">#FFB91C1C</Color>
   <SolidColorBrush x:Key="AetColorDangerBrush" Color="{StaticResource AetColorDanger}" />
@@ -60,7 +60,7 @@
   <SolidColorBrush x:Key="AetColorOnInfoBrush" Color="{StaticResource AetColorOnInfo}" />
   <Color x:Key="AetColorLink">#FF1D4ED8</Color>
   <SolidColorBrush x:Key="AetColorLinkBrush" Color="{StaticResource AetColorLink}" />
-  <Color x:Key="AetColorFocus">#FF047857</Color>
+  <Color x:Key="AetColorFocus">#FF125CA3</Color>
   <SolidColorBrush x:Key="AetColorFocusBrush" Color="{StaticResource AetColorFocus}" />
   <Color x:Key="AetColorOverlay">#730F172A</Color>
   <SolidColorBrush x:Key="AetColorOverlayBrush" Color="{StaticResource AetColorOverlay}" />
@@ -122,6 +122,7 @@
   <Double x:Key="AetEffectSurfaceOpacity">0.38</Double>
   <Double x:Key="AetEffectSurfaceRaisedOpacity">0.52</Double>
   <Double x:Key="AetEffectInputOpacity">0.36</Double>
+  <Double x:Key="AetEffectAccentOpacity">0.88</Double>
   <!-- sombra -->
   <BoxShadows x:Key="AetShadowSm">0 4 16 -4 #1F0F172A, inset 0 1 0 0 #D9FFFFFF, inset 1 0 0 0 #8CFFFFFF, inset 0 -1 0 0 #140F172A</BoxShadows>
   <BoxShadows x:Key="AetShadowMd">0 20 48 -12 #2E0B2233, 0 6 16 -4 #1F0F172A, inset 0 1 0 0 #D9FFFFFF, inset 1 0 0 0 #8CFFFFFF, inset 0 -1 0 0 #140F172A</BoxShadows>

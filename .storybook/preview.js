@@ -26,6 +26,7 @@ const preview = {
   },
   globalTypes: {
     language: {
+      defaultValue: 'glass',
       description: 'AETHER design language',
       toolbar: {
         title: 'Language', icon: 'paintbrush', dynamicTitle: true,
@@ -40,6 +41,7 @@ const preview = {
     mode: { defaultValue: 'cartoon', description: 'Fun expressive mode (contextual toolbar, language=fun only)' },
     glassMode: { defaultValue: 'liquid', description: 'Glass mode: liquid (contained) or aero (maximum glassmorphism), language=glass only' },
     theme: {
+      defaultValue: 'dark',
       description: 'Theme (orthogonal axis)',
       toolbar: {
         title: 'Theme', icon: 'contrast', dynamicTitle: true,
@@ -47,6 +49,7 @@ const preview = {
       },
     },
     density: {
+      defaultValue: 'comfortable',
       description: 'Density (orthogonal axis)',
       toolbar: {
         title: 'Density', icon: 'grid', dynamicTitle: true,
@@ -57,6 +60,7 @@ const preview = {
       },
     },
     locale: {
+      defaultValue: 'en',
       description: 'Storybook language',
       toolbar: {
         title: 'EN', icon: 'globe', dynamicTitle: true,
@@ -78,15 +82,19 @@ const preview = {
       wrapper.setAttribute('data-aether-theme', theme);
       wrapper.setAttribute('data-aether-density', density);
       wrapper.lang = locale === 'pt-BR' ? 'pt-BR' : 'en';
+      // Canvas pinta com os tokens vigentes (bg + wallpaper sutil para o
+      // Glass refratar): trocar linguagem/modo/tema re-veste o fundo junto
+      // com o componente. background é UMA declaração — montar com ';'
+      // dentro do valor invalidava tudo e o fundo ficava o do Storybook.
       wrapper.style.cssText = [
         'min-height:100vh', 'box-sizing:border-box', 'padding:var(--aet-space-6,1.5rem)',
         'color:var(--aet-color-text)', 'font-family:var(--aet-font-sans,system-ui,sans-serif)',
         'font-size:var(--aet-size-md,1rem)', 'line-height:var(--aet-leading-normal,1.55)',
-        'background:',
-        'radial-gradient(60rem 34rem at 12% -8%, color-mix(in srgb, var(--aet-color-accent) 26%, transparent), transparent 62%),',
-        'radial-gradient(52rem 30rem at 92% 4%, color-mix(in srgb, var(--aet-color-info) 20%, transparent), transparent 60%),',
-        'radial-gradient(46rem 28rem at 55% 112%, color-mix(in srgb, var(--aet-color-accent) 14%, transparent), transparent 62%),',
-        'var(--aet-color-bg)',
+        'background:'
+          + 'radial-gradient(60rem 34rem at 12% -8%, color-mix(in srgb, var(--aet-color-accent) 26%, transparent), transparent 62%),'
+          + 'radial-gradient(52rem 30rem at 92% 4%, color-mix(in srgb, var(--aet-color-info) 20%, transparent), transparent 60%),'
+          + 'radial-gradient(46rem 28rem at 55% 112%, color-mix(in srgb, var(--aet-color-accent) 14%, transparent), transparent 62%),'
+          + 'var(--aet-color-bg)',
         'transition:background 240ms ease-out,color 240ms ease-out',
       ].join(';');
       const rendered = story();

@@ -480,6 +480,10 @@
         "role": "Surface opacity (translucent in Glass, 1 elsewhere)."
       },
       {
+        "cssVar": "--aet-effect-accent-opacity",
+        "role": "Accent opacity for primary actions (translucent glass in Glass — Aero more than Liquid — 1 elsewhere)."
+      },
+      {
         "cssVar": "--aet-control-height-md",
         "role": "Default control height (density-aware)."
       }

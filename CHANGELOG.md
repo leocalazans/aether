@@ -6,6 +6,24 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
 ### Fixed
 
+- **Glass Aero perceptível no componente + fundo do preview + tema no
+  Fun**: o botão primary era acento sólido idêntico em Liquid e Aero —
+  agora o acento é material de vidro (novo token
+  `effect.accent-opacity`: Liquid 0.92/0.95, Aero 0.74/0.88, sólido nas
+  demais linguagens) com sheen especular, e o Aero ganha acento
+  azul-vidro (o Liquid segue mint) em accent/hover/active/soft/focus;
+  badge e chip selecionado também vestem a superfície material
+  (danger/semânticos seguem sólidos: diluir derrubava o AA). O fundo
+  do canvas do Storybook nunca pintava — `cssText` montado com `;`
+  dentro do valor de `background` invalidava a declaração — e os
+  globals `language`/`theme`/`density`/`locale` não tinham
+  `defaultValue`, então trocar tema na toolbar não re-vestia o
+  componente. Testes novos provam Aero≠Liquid em tokens de componente,
+  AA do acento translúcido composto sobre bg/surface/raised, Fun
+  light≠dark perceptível em todos os modos e o preview sem os dois
+  bugs. Token novo propagado para manifesto/llms e export nativo
+  Rust/.NET (`effect_accent_opacity`/`EffectAccentOpacity`).
+
 - **Storybook Introduction**: sincronização bidirecional página ↔
   toolbar — cliques nas abas/chips empurram os globals de volta pelo
   canal do Storybook (`updateGlobals`, o mesmo do `useGlobals`), então

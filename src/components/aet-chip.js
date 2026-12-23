@@ -6,7 +6,7 @@
  * `removable` adiciona botão × separado que emite `aet-remove` cancelável.
  * Ícone opcional no slot "icon".
  */
-import { AetElement, define } from '../base.js';
+import { AetElement, define, glassSurface } from '../base.js';
 
 const styles = /* css */ `
   :host { display: inline-block; }
@@ -17,7 +17,7 @@ const styles = /* css */ `
     padding: var(--aet-space-1) var(--aet-space-3);
     border: var(--aet-border-width) solid var(--aet-color-border-strong);
     border-radius: var(--aet-radius-pill);
-    background: var(--aet-color-surface-raised); color: var(--aet-color-text);
+    ${glassSurface('--aet-color-surface-raised', '--aet-effect-surface-raised-opacity')} color: var(--aet-color-text);
     font-size: var(--aet-size-sm); font-weight: var(--aet-weight-medium);
     line-height: var(--aet-leading-tight); white-space: nowrap;
     transition: background-color var(--aet-duration-fast) var(--aet-ease-out),
@@ -27,7 +27,7 @@ const styles = /* css */ `
   button.chip { cursor: pointer; }
   button.chip:hover:not(:disabled) { border-color: var(--aet-color-accent); }
   :host([selected]) .chip {
-    background: var(--aet-color-accent); color: var(--aet-color-on-accent);
+    ${glassSurface('--aet-color-accent', '--aet-effect-accent-opacity')} color: var(--aet-color-on-accent);
     border-color: var(--aet-color-accent);
   }
   :host([variant="success"][selected]) .chip {

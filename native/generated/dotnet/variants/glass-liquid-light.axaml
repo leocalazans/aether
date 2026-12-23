@@ -122,6 +122,7 @@
   <Double x:Key="AetEffectSurfaceOpacity">0.55</Double>
   <Double x:Key="AetEffectSurfaceRaisedOpacity">0.7</Double>
   <Double x:Key="AetEffectInputOpacity">0.5</Double>
+  <Double x:Key="AetEffectAccentOpacity">0.95</Double>
   <!-- sombra -->
   <BoxShadows x:Key="AetShadowSm">0 4 16 -4 #1F0F172A, inset 0 1 0 0 #D9FFFFFF, inset 1 0 0 0 #8CFFFFFF, inset 0 -1 0 0 #140F172A</BoxShadows>
   <BoxShadows x:Key="AetShadowMd">0 20 48 -12 #2E0B2233, 0 6 16 -4 #1F0F172A, inset 0 1 0 0 #D9FFFFFF, inset 1 0 0 0 #8CFFFFFF, inset 0 -1 0 0 #140F172A</BoxShadows>

@@ -125,6 +125,7 @@ pub struct Theme {
     pub effect_surface_opacity: f32,
     pub effect_surface_raised_opacity: f32,
     pub effect_input_opacity: f32,
+    pub effect_accent_opacity: f32,
     pub font_display: &'static [&'static str],
 }
 
@@ -266,6 +267,7 @@ pub const GLASS_DARK: Theme = Theme {
     effect_surface_opacity: 0.52,
     effect_surface_raised_opacity: 0.64,
     effect_input_opacity: 0.42,
+    effect_accent_opacity: 0.92,
     font_display: &["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 };
 
@@ -385,6 +387,7 @@ pub const GLASS_LIGHT: Theme = Theme {
     effect_surface_opacity: 0.55,
     effect_surface_raised_opacity: 0.7,
     effect_input_opacity: 0.5,
+    effect_accent_opacity: 0.95,
     font_display: &["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 };
 
@@ -479,6 +482,7 @@ pub const FUN_DARK: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["ui-rounded", "SF Pro Rounded", "Segoe UI", "system-ui", "sans-serif"],
 };
 
@@ -573,6 +577,7 @@ pub const FUN_LIGHT: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["ui-rounded", "SF Pro Rounded", "Segoe UI", "system-ui", "sans-serif"],
 };
 
@@ -671,6 +676,7 @@ pub const MDL_DARK: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["Roboto", "Segoe UI", "system-ui", "sans-serif"],
 };
 
@@ -769,6 +775,7 @@ pub const MDL_LIGHT: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["Roboto", "Segoe UI", "system-ui", "sans-serif"],
 };
 
@@ -863,6 +870,7 @@ pub const MINIMAL_DARK: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["ui-sans-serif", "system-ui", "Helvetica Neue", "Arial", "sans-serif"],
 };
 
@@ -957,6 +965,7 @@ pub const MINIMAL_LIGHT: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["ui-sans-serif", "system-ui", "Helvetica Neue", "Arial", "sans-serif"],
 };
 
@@ -1051,6 +1060,7 @@ pub const FUN_CARTOON_DARK: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["Baloo 2", "ui-rounded", "SF Pro Rounded", "Segoe UI", "system-ui", "sans-serif"],
 };
 
@@ -1145,6 +1155,7 @@ pub const FUN_CARTOON_LIGHT: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["Baloo 2", "ui-rounded", "SF Pro Rounded", "Segoe UI", "system-ui", "sans-serif"],
 };
 
@@ -1239,6 +1250,7 @@ pub const FUN_EDITORIAL_DARK: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["Georgia", "Times New Roman", "serif"],
 };
 
@@ -1333,6 +1345,7 @@ pub const FUN_EDITORIAL_LIGHT: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["Georgia", "Times New Roman", "serif"],
 };
 
@@ -1427,6 +1440,7 @@ pub const FUN_GEOMETRIC_DARK: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["Futura", "Century Gothic", "ui-sans-serif", "system-ui", "sans-serif"],
 };
 
@@ -1521,6 +1535,7 @@ pub const FUN_GEOMETRIC_LIGHT: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["Futura", "Century Gothic", "ui-sans-serif", "system-ui", "sans-serif"],
 };
 
@@ -1615,6 +1630,7 @@ pub const FUN_POP_DARK: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["Archivo", "Montserrat", "ui-sans-serif", "system-ui", "sans-serif"],
 };
 
@@ -1709,6 +1725,7 @@ pub const FUN_POP_LIGHT: Theme = Theme {
     effect_surface_opacity: 1.0,
     effect_surface_raised_opacity: 1.0,
     effect_input_opacity: 1.0,
+    effect_accent_opacity: 1.0,
     font_display: &["Archivo", "Montserrat", "ui-sans-serif", "system-ui", "sans-serif"],
 };
 
@@ -1828,6 +1845,7 @@ pub const GLASS_LIQUID_DARK: Theme = Theme {
     effect_surface_opacity: 0.52,
     effect_surface_raised_opacity: 0.64,
     effect_input_opacity: 0.42,
+    effect_accent_opacity: 0.92,
     font_display: &["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 };
 
@@ -1947,6 +1965,7 @@ pub const GLASS_LIQUID_LIGHT: Theme = Theme {
     effect_surface_opacity: 0.55,
     effect_surface_raised_opacity: 0.7,
     effect_input_opacity: 0.5,
+    effect_accent_opacity: 0.95,
     font_display: &["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 };
 
@@ -1963,11 +1982,11 @@ pub const GLASS_AERO_DARK: Theme = Theme {
     border_strong: Color::rgba(255, 255, 255, 140),
     text: Color::rgba(231, 236, 243, 255),
     text_muted: Color::rgba(168, 199, 250, 255),
-    accent: Color::rgba(110, 231, 183, 255),
-    accent_hover: Color::rgba(143, 240, 200, 255),
-    accent_active: Color::rgba(52, 211, 153, 255),
-    on_accent: Color::rgba(6, 35, 26, 255),
-    accent_soft: Color::rgba(16, 53, 40, 255),
+    accent: Color::rgba(143, 211, 244, 255),
+    accent_hover: Color::rgba(103, 232, 249, 255),
+    accent_active: Color::rgba(125, 211, 252, 255),
+    on_accent: Color::rgba(8, 47, 63, 255),
+    accent_soft: Color::rgba(22, 48, 61, 255),
     danger: Color::rgba(248, 113, 113, 255),
     danger_soft: Color::rgba(58, 23, 25, 255),
     on_danger: Color::rgba(43, 13, 13, 255),
@@ -1981,7 +2000,7 @@ pub const GLASS_AERO_DARK: Theme = Theme {
     info_soft: Color::rgba(14, 42, 58, 255),
     on_info: Color::rgba(8, 47, 63, 255),
     link: Color::rgba(147, 197, 253, 255),
-    focus: Color::rgba(110, 231, 183, 255),
+    focus: Color::rgba(143, 211, 244, 255),
     overlay: Color::rgba(3, 5, 9, 163),
     disabled_bg: Color::rgba(26, 31, 42, 255),
     disabled_text: Color::rgba(107, 118, 136, 255),
@@ -2066,6 +2085,7 @@ pub const GLASS_AERO_DARK: Theme = Theme {
     effect_surface_opacity: 0.34,
     effect_surface_raised_opacity: 0.46,
     effect_input_opacity: 0.3,
+    effect_accent_opacity: 0.74,
     font_display: &["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 };
 
@@ -2082,11 +2102,11 @@ pub const GLASS_AERO_LIGHT: Theme = Theme {
     border_strong: Color::rgba(255, 255, 255, 217),
     text: Color::rgba(19, 25, 38, 255),
     text_muted: Color::rgba(71, 83, 106, 255),
-    accent: Color::rgba(4, 120, 87, 255),
-    accent_hover: Color::rgba(6, 95, 70, 255),
-    accent_active: Color::rgba(6, 78, 59, 255),
+    accent: Color::rgba(18, 92, 163, 255),
+    accent_hover: Color::rgba(21, 94, 117, 255),
+    accent_active: Color::rgba(30, 52, 150, 255),
     on_accent: Color::rgba(255, 255, 255, 255),
-    accent_soft: Color::rgba(209, 250, 229, 255),
+    accent_soft: Color::rgba(224, 230, 255, 255),
     danger: Color::rgba(185, 28, 28, 255),
     danger_soft: Color::rgba(254, 226, 226, 255),
     on_danger: Color::rgba(255, 255, 255, 255),
@@ -2100,7 +2120,7 @@ pub const GLASS_AERO_LIGHT: Theme = Theme {
     info_soft: Color::rgba(224, 242, 254, 255),
     on_info: Color::rgba(255, 255, 255, 255),
     link: Color::rgba(29, 78, 216, 255),
-    focus: Color::rgba(4, 120, 87, 255),
+    focus: Color::rgba(18, 92, 163, 255),
     overlay: Color::rgba(15, 23, 42, 115),
     disabled_bg: Color::rgba(226, 232, 240, 255),
     disabled_text: Color::rgba(124, 135, 152, 255),
@@ -2185,6 +2205,7 @@ pub const GLASS_AERO_LIGHT: Theme = Theme {
     effect_surface_opacity: 0.38,
     effect_surface_raised_opacity: 0.52,
     effect_input_opacity: 0.36,
+    effect_accent_opacity: 0.88,
     font_display: &["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 };
 

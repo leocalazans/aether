@@ -5667,6 +5667,11 @@
             "$type": "number",
             "$description": "opacidade do véu da janela/app atrás dos painéis (camada entre wallpaper e vidro)."
           },
+          "accent-opacity": {
+            "$value": 0.92,
+            "$type": "number",
+            "$description": "opacidade do acento sólido (botão primary/chip selecionado): vidro translúcido no Glass, 1 = sólido nas demais linguagens."
+          },
           "highlight-opacity": {
             "$value": 0.16,
             "$type": "number",
@@ -7098,6 +7103,11 @@
             "$type": "number",
             "$description": "opacidade do véu da janela/app atrás dos painéis (camada entre wallpaper e vidro)."
           },
+          "accent-opacity": {
+            "$value": 0.95,
+            "$type": "number",
+            "$description": "opacidade do acento sólido (botão primary/chip selecionado): vidro translúcido no Glass, 1 = sólido nas demais linguagens."
+          },
           "highlight-opacity": {
             "$value": 0.4,
             "$type": "number",
@@ -8036,6 +8046,11 @@
             "$type": "number",
             "$description": "opacidade do véu da janela/app atrás dos painéis (camada entre wallpaper e vidro)."
           },
+          "accent-opacity": {
+            "$value": 1,
+            "$type": "number",
+            "$description": "opacidade do acento sólido (botão primary/chip selecionado): vidro translúcido no Glass, 1 = sólido nas demais linguagens."
+          },
           "highlight-opacity": {
             "$value": 0,
             "$type": "number",
@@ -8968,6 +8983,11 @@
             "$value": 1,
             "$type": "number",
             "$description": "opacidade do véu da janela/app atrás dos painéis (camada entre wallpaper e vidro)."
+          },
+          "accent-opacity": {
+            "$value": 1,
+            "$type": "number",
+            "$description": "opacidade do acento sólido (botão primary/chip selecionado): vidro translúcido no Glass, 1 = sólido nas demais linguagens."
           },
           "highlight-opacity": {
             "$value": 0,
@@ -9981,6 +10001,11 @@
             "$type": "number",
             "$description": "opacidade do véu da janela/app atrás dos painéis (camada entre wallpaper e vidro)."
           },
+          "accent-opacity": {
+            "$value": 1,
+            "$type": "number",
+            "$description": "opacidade do acento sólido (botão primary/chip selecionado): vidro translúcido no Glass, 1 = sólido nas demais linguagens."
+          },
           "highlight-opacity": {
             "$value": 0,
             "$type": "number",
@@ -10988,6 +11013,11 @@
             "$type": "number",
             "$description": "opacidade do véu da janela/app atrás dos painéis (camada entre wallpaper e vidro)."
           },
+          "accent-opacity": {
+            "$value": 1,
+            "$type": "number",
+            "$description": "opacidade do acento sólido (botão primary/chip selecionado): vidro translúcido no Glass, 1 = sólido nas demais linguagens."
+          },
           "highlight-opacity": {
             "$value": 0,
             "$type": "number",
@@ -11921,6 +11951,11 @@
             "$type": "number",
             "$description": "opacidade do véu da janela/app atrás dos painéis (camada entre wallpaper e vidro)."
           },
+          "accent-opacity": {
+            "$value": 1,
+            "$type": "number",
+            "$description": "opacidade do acento sólido (botão primary/chip selecionado): vidro translúcido no Glass, 1 = sólido nas demais linguagens."
+          },
           "highlight-opacity": {
             "$value": 0,
             "$type": "number",
@@ -12852,6 +12887,11 @@
             "$value": 1,
             "$type": "number",
             "$description": "opacidade do véu da janela/app atrás dos painéis (camada entre wallpaper e vidro)."
+          },
+          "accent-opacity": {
+            "$value": 1,
+            "$type": "number",
+            "$description": "opacidade do acento sólido (botão primary/chip selecionado): vidro translúcido no Glass, 1 = sólido nas demais linguagens."
           },
           "highlight-opacity": {
             "$value": 0,
@@ -19575,6 +19615,11 @@
             "$type": "number",
             "$description": "opacidade do véu da janela/app atrás dos painéis (camada entre wallpaper e vidro)."
           },
+          "accent-opacity": {
+            "$value": 0.92,
+            "$type": "number",
+            "$description": "opacidade do acento sólido (botão primary/chip selecionado): vidro translúcido no Glass, 1 = sólido nas demais linguagens."
+          },
           "highlight-opacity": {
             "$value": 0.16,
             "$type": "number",
@@ -19633,6 +19678,11 @@
             "$value": 0.8,
             "$type": "number",
             "$description": "opacidade do véu da janela/app atrás dos painéis (camada entre wallpaper e vidro)."
+          },
+          "accent-opacity": {
+            "$value": 0.95,
+            "$type": "number",
+            "$description": "opacidade do acento sólido (botão primary/chip selecionado): vidro translúcido no Glass, 1 = sólido nas demais linguagens."
           },
           "highlight-opacity": {
             "$value": 0.4,
@@ -19736,6 +19786,36 @@
             "$value": "{global.color.sky-175}",
             "$type": "color",
             "$description": "texto secundário mais claro para legibilidade sobre vidro agressivo."
+          },
+          "accent": {
+            "$value": "{global.color.cyan-250}",
+            "$type": "color",
+            "$description": "acento azul-vidro do Aero (o Liquid é mint) — primary muda de matiz, não só de efeito."
+          },
+          "accent-hover": {
+            "$value": "{global.color.teal-300}",
+            "$type": "color",
+            "$description": "hover do acento azul-vidro, mais claro e aceso."
+          },
+          "accent-active": {
+            "$value": "{global.color.cyan-275}",
+            "$type": "color",
+            "$description": "pressed do acento azul-vidro."
+          },
+          "on-accent": {
+            "$value": "{global.color.cyan-925}",
+            "$type": "color",
+            "$description": "texto sobre o acento azul-vidro translúcido (AA composto provado)."
+          },
+          "accent-soft": {
+            "$value": "{global.color.cyan-825}",
+            "$type": "color",
+            "$description": "fundo suave do acento azul-vidro."
+          },
+          "focus": {
+            "$value": "{global.color.cyan-250}",
+            "$type": "color",
+            "$description": "foco no azul-vidro do Aero."
           }
         },
         "effect": {
@@ -19782,6 +19862,11 @@
             "$value": 0.62,
             "$type": "number",
             "$description": "chrome translúcido."
+          },
+          "accent-opacity": {
+            "$value": 0.74,
+            "$type": "number",
+            "$description": "opacidade do acento sólido (botão primary/chip selecionado): vidro translúcido no Glass, 1 = sólido nas demais linguagens."
           },
           "highlight-opacity": {
             "$value": 0.38,
@@ -20290,6 +20375,36 @@
             "$value": "{global.color.slate-675}",
             "$type": "color",
             "$description": "texto secundário legível sobre vidro agressivo."
+          },
+          "accent": {
+            "$value": "{global.color.sky-625}",
+            "$type": "color",
+            "$description": "acento azul-vidro do Aero no light (o Liquid é mint escuro)."
+          },
+          "accent-hover": {
+            "$value": "{global.color.cyan-750}",
+            "$type": "color",
+            "$description": "hover do acento azul-vidro, mais profundo."
+          },
+          "accent-active": {
+            "$value": "{global.color.blue-650}",
+            "$type": "color",
+            "$description": "pressed do acento azul-vidro."
+          },
+          "on-accent": {
+            "$value": "{global.color.neutral-50}",
+            "$type": "color",
+            "$description": "texto sobre o acento azul-vidro translúcido (AA composto provado)."
+          },
+          "accent-soft": {
+            "$value": "{global.color.blue-100}",
+            "$type": "color",
+            "$description": "fundo suave do acento azul-vidro."
+          },
+          "focus": {
+            "$value": "{global.color.sky-625}",
+            "$type": "color",
+            "$description": "foco no azul-vidro do Aero."
           }
         },
         "effect": {
@@ -20336,6 +20451,11 @@
             "$value": 0.68,
             "$type": "number",
             "$description": "chrome translúcido."
+          },
+          "accent-opacity": {
+            "$value": 0.88,
+            "$type": "number",
+            "$description": "opacidade do acento sólido (botão primary/chip selecionado): vidro translúcido no Glass, 1 = sólido nas demais linguagens."
           },
           "highlight-opacity": {
             "$value": 0.65,

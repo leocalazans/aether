@@ -52,18 +52,22 @@ const styles = /* css */ `
     min-height: var(--aet-control-height-lg);
     font-size: var(--aet-size-lg); border-radius: var(--aet-radius-lg);
   }
-  /* primary (padrão): borda da linguagem (rim de vidro / traço do bloco) */
+  /* primary (padrão): acento como material da linguagem — no Glass é
+     vidro colorido translúcido com sheen especular (accent-opacity +
+     highlight; Aero bem mais transparente e azul que o Liquid mint),
+     nas demais accent-opacity=1/highlight=0 e degrada para sólido. */
   button {
-    background: var(--aet-color-accent); color: var(--aet-color-on-accent);
+    ${glassSurface('--aet-color-accent', '--aet-effect-accent-opacity')}
+    color: var(--aet-color-on-accent);
     border-color: var(--aet-color-button-border);
   }
   button:hover:not(:disabled) {
-    background-color: var(--aet-color-accent-hover);
-    background-image: ${stateLayer('--aet-color-state-hover')};
+    ${glassSurface('--aet-color-accent-hover', '--aet-effect-accent-opacity',
+      '--aet-effect-highlight-hover-opacity')}
   }
   button:active:not(:disabled) {
-    background-color: var(--aet-color-accent-active);
-    background-image: ${stateLayer('--aet-color-state-pressed')};
+    ${glassSurface('--aet-color-accent-active', '--aet-effect-accent-opacity',
+      '--aet-effect-highlight-hover-opacity')}
   }
   /* secondary: superfície material (vidro translúcido no Glass, bloco no
      Fun, tonal no MDL, fio no Minimal) */
@@ -94,6 +98,8 @@ const styles = /* css */ `
     background: var(--aet-color-accent-soft);
     box-shadow: none;
   }
+  /* danger fica sólido: diluir o vermelho derruba o AA do on-danger no
+     vidro escuro — perigo não se dilui. */
   :host([variant="danger"]) button {
     background: var(--aet-color-danger); color: var(--aet-color-on-danger);
     border-color: var(--aet-color-button-border);

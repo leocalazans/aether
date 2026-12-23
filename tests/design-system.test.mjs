@@ -416,6 +416,79 @@ for (const theme of THEMES) {
 }
 
 // ---------------------------------------------------------------------------
+// 2b. Aero perceptível no componente + Fun light != dark (regressão visual)
+// ---------------------------------------------------------------------------
+
+for (const theme of THEMES) {
+  test(`Aero muda o componente, não só o painel — liquid x aero (${theme})`, () => {
+    // Botão primary/chip selecionado consomem accent + accent-opacity +
+    // highlight: os três precisam diferir, senão Liquid->Aero é invisível
+    // num componente isolado sobre fundo liso (bug reportado no Button).
+    for (const name of ['accent', 'accent-hover', 'accent-active', 'accent-soft',
+      'focus', 'button-border']) {
+      assert.notEqual(colorOf('aero', theme, name), colorOf('liquid', theme, name),
+        `${theme}: aero ${name} idêntico ao liquid — primary não muda`);
+    }
+    assert.ok(effectOf('aero', theme, 'accent-opacity')
+      < effectOf('liquid', theme, 'accent-opacity'),
+    `${theme}: aero accent-opacity deveria ser mais translúcido que liquid`);
+    assert.ok(effectOf('liquid', theme, 'accent-opacity') < 1,
+      `${theme}: liquid accent-opacity deveria ser vidro (< 1), não sólido`);
+  });
+
+  test(`acento translúcido composto mantém AA — todos os escopos (${theme})`, () => {
+    // Primary/chip/badge pintam color-mix(accent, accent-opacity) sobre o
+    // que está atrás; on-accent precisa de AA composto sobre bg/surface/
+    // raised. Idem danger/success/warning/info (chip/badge selecionados).
+    const failures = [];
+    for (const scope of SCOPES) {
+      const alpha = effectOf(scope, theme, 'accent-opacity');
+      // Só o acento é vidro translúcido; danger/success/warning/info
+      // selecionados ficam sólidos de propósito (diluir derruba o AA).
+      for (const [surface, on] of [['accent', 'on-accent'], ['accent-hover', 'on-accent'],
+        ['accent-active', 'on-accent']]) {
+        for (const under of ['bg', 'surface', 'surface-raised']) {
+          const composed = compositeOver(
+            colorOf(scope, theme, surface), solidColor(scope, theme, under), alpha);
+          checkPair(failures, scope, theme,
+            `${on} sobre ${surface} a ${alpha} sobre ${under}`,
+            solidColor(scope, theme, on), composed, 4.5);
+        }
+      }
+      // Badge: texto semântico sobre soft translúcido (surface-opacity).
+      const softAlpha = effectOf(scope, theme, 'surface-opacity');
+      for (const name of ['accent', 'success', 'warning', 'danger', 'info']) {
+        const composed = compositeOver(
+          colorOf(scope, theme, `${name}-soft`), solidColor(scope, theme, 'bg'), softAlpha);
+        checkPair(failures, scope, theme,
+          `${name} sobre ${name}-soft a ${softAlpha} sobre bg (badge)`,
+          solidColor(scope, theme, name), composed, 4.5);
+      }
+    }
+    assert.deepEqual(failures, [],
+      `falhas de AA no acento translúcido:\n  ${failures.join('\n  ')}`);
+  });
+}
+
+for (const mode of FUN_MODES) {
+  test(`Fun ${mode}: light != dark de forma perceptível (bg e accent)`, () => {
+    // Dark->Light tem que mudar fundo E botão de forma óbvia em todo modo
+    // do Fun — não só um tom vizinho.
+    const bgDark = luminance(solidColor(mode, 'dark', 'bg'));
+    const bgLight = luminance(solidColor(mode, 'light', 'bg'));
+    assert.ok(bgLight - bgDark > 0.5,
+      `${mode}: bg light (${bgLight.toFixed(3)}) não é claramente mais claro `
+        + `que o dark (${bgDark.toFixed(3)})`);
+    assert.notEqual(colorOf(mode, 'light', 'accent'), colorOf(mode, 'dark', 'accent'),
+      `${mode}: accent idêntico em light e dark — botão não muda com o tema`);
+    assert.notEqual(colorOf(mode, 'light', 'on-accent'), colorOf(mode, 'dark', 'on-accent'),
+      `${mode}: on-accent idêntico em light e dark`);
+    assert.notEqual(colorOf(mode, 'light', 'surface'), colorOf(mode, 'dark', 'surface'),
+      `${mode}: surface idêntica em light e dark`);
+  });
+}
+
+// ---------------------------------------------------------------------------
 // 3. Zero literal de cor em componente/base
 // ---------------------------------------------------------------------------
 
