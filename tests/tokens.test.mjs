@@ -11,6 +11,7 @@
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
@@ -101,7 +102,7 @@ test('paridade: CSS commitado é exatamente o gerado a partir do JSON', () => {
 });
 
 test('paridade: scripts/build-tokens.mjs --check passa', () => {
-  const script = new URL('../scripts/build-tokens.mjs', import.meta.url).pathname;
+  const script = fileURLToPath(new URL('../scripts/build-tokens.mjs', import.meta.url));
   execFileSync(process.execPath, [script, '--check'], { encoding: 'utf8' });
 });
 
