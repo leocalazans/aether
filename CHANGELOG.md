@@ -38,9 +38,9 @@ perderam na tradução entre a conversa de desenho e a de execução (história 
   todos os componentes, docs (Introdução, As 4 Linguagens, Tokens, Acessibilidade,
   Uso com IA), addon de acessibilidade e o experimento **"Mesma tela, 4 linguagens"**
   (dashboard realista nas quatro linguagens + Fun cartoon, mesmo HTML).
-- **CI/CD no GitHub Actions**: CI em push/PR (paridade de tokens, testes, build do
-  Storybook) e deploy do Storybook no GitHub Pages a cada push na `main`
-  (https://leocalazans.github.io/aether/).
+- **Deploy**: Storybook na Vercel a cada push na `main`, com os testes rodando
+  no build. GitHub Actions/Pages ficaram manuais: a conta está bloqueada por
+  billing e o job nem inicia.
 - **Documentação completa**: `docs/ORIGEM-E-VISAO.md` (origem integral de 26/11/2026),
   `docs/linguagens/{glass,fun,mdl,minimal}.md`, `docs/PRINCIPLES.md` reescrito
   (princípios do Core + recusas por linguagem), `CONTRIBUTING.md` e `AGENTS.md`
