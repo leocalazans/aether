@@ -18,3 +18,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Vercel / Turborepo (local)
+.vercel/
+.turbo/
