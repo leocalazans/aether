@@ -1,0 +1,17 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "build:tokens": {
+      "outputs": ["tokens/aether.css"]
+    },
+    "test": {
+      "dependsOn": ["build:tokens"],
+      "tags": ["ci"]
+    },
+    "build-storybook": {
+      "dependsOn": ["build:tokens"],
+      "outputs": ["storybook-static/**"],
+      "tags": ["ci"]
+    }
+  }
+}
