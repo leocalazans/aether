@@ -59,7 +59,7 @@ function FunModeTool() {
 addons.register('aether/fun-mode', () => {
   addons.add('aether/fun-mode/tool', {
     type: types.TOOL,
-    title: isGlass ? 'Glass mode' : 'Fun mode',
+    title: 'Language mode',
     match: ({ viewMode }) => viewMode === 'story' || viewMode === 'docs',
     render: FunModeTool,
   });
