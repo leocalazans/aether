@@ -6,7 +6,7 @@
  * </aet-empty-state>
  * Descrição também pode vir pelo slot padrão (substitui o atributo).
  */
-import { AetElement, define } from '../base.js';
+import { AetElement, define, glassSurface } from '../base.js';
 
 const styles = /* css */ `
   :host { display: block; }
@@ -16,7 +16,7 @@ const styles = /* css */ `
     padding: var(--aet-space-12) var(--aet-space-6);
     border: var(--aet-border-width) dashed var(--aet-color-border-strong);
     border-radius: var(--aet-radius-lg);
-    background: var(--aet-color-surface);
+    ${glassSurface()}
   }
   .icon {
     display: inline-flex; color: var(--aet-color-text-muted);
