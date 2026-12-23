@@ -20,9 +20,12 @@ const styles = /* css */ `
     padding: var(--aet-space-1) var(--aet-space-2);
     ${glassSurface('--aet-color-surface-raised', '--aet-effect-surface-raised-opacity')}
     color: var(--aet-color-text);
-    border: var(--aet-border-width) solid var(--aet-color-border-strong);
+    border: var(--aet-border-width) solid var(--aet-color-surface-border);
     border-radius: var(--aet-radius-sm);
     box-shadow: var(--aet-shadow-md);
+    font-family: var(--aet-font-display);
+    font-weight: var(--aet-type-nav-weight);
+    letter-spacing: var(--aet-type-nav-tracking);
     font-size: var(--aet-size-sm); line-height: var(--aet-leading-tight);
     opacity: 0; visibility: hidden; pointer-events: none;
     transition: opacity var(--aet-duration-fast) var(--aet-ease-out),

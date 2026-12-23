@@ -15,39 +15,63 @@ import { AetElement, define, esc } from '../base.js';
 
 const styles = /* css */ `
   :host { display: block; }
+  /* Aba selecionada fala a língua do menu: pílula de vidro (Glass), bloco
+     preenchido com sombra dura (Fun), indicador tonal sobre a linha (MDL),
+     fio preciso sobre a linha (Minimal/Editorial). A linha de base só
+     existe onde há indicador: min() zera onde a seleção é por fundo. */
   .tablist {
-    display: flex; gap: var(--aet-space-1); flex-wrap: wrap;
-    border-bottom: var(--aet-border-width) solid var(--aet-color-border);
+    display: flex; gap: var(--aet-layout-nav-gap); flex-wrap: wrap;
+    border-bottom: min(var(--aet-border-width), var(--aet-layout-tab-indicator-height))
+      solid var(--aet-color-border);
   }
   [role="tab"] {
     appearance: none; background: transparent; cursor: pointer;
-    border: none; border-bottom: 2px solid transparent;
-    margin-bottom: calc(var(--aet-border-width) * -1);
-    padding: var(--aet-control-padding-y) var(--aet-control-padding-x);
-    min-height: var(--aet-control-height-md);
+    border: var(--aet-nav-item-border-width) solid transparent;
+    margin-bottom: calc(min(var(--aet-border-width),
+      var(--aet-layout-tab-indicator-height)) * -1);
+    padding: var(--aet-control-padding-y) var(--aet-layout-nav-item-pad-x);
+    min-height: var(--aet-layout-nav-item-height);
     color: var(--aet-color-text-muted);
-    font-weight: var(--aet-weight-medium);
-    border-radius: var(--aet-radius-sm) var(--aet-radius-sm) 0 0;
+    font-family: var(--aet-font-display);
+    font-weight: var(--aet-type-nav-weight);
+    letter-spacing: var(--aet-type-nav-tracking);
+    border-radius: var(--aet-radius-tab);
     transition: color var(--aet-duration-fast) var(--aet-ease-out),
       border-color var(--aet-duration-fast) var(--aet-ease-out),
-      background-color var(--aet-duration-fast) var(--aet-ease-out);
+      background-color var(--aet-duration-fast) var(--aet-ease-out),
+      box-shadow var(--aet-duration-fast) var(--aet-ease-out),
+      transform var(--aet-duration-fast) var(--aet-ease-spring);
   }
   [role="tab"]:hover:not(:disabled) {
-    color: var(--aet-color-text); background: var(--aet-color-accent-soft);
+    color: var(--aet-color-text);
+    background: var(--aet-color-nav-hover-bg);
+    border-color: var(--aet-color-nav-item-border-hover);
+    transform: translate(var(--aet-motion-hover-x), var(--aet-motion-hover-y));
+  }
+  [role="tab"]:active:not(:disabled) {
+    background-image: linear-gradient(var(--aet-color-state-pressed), var(--aet-color-state-pressed));
+    transform: translate(var(--aet-motion-press-x), var(--aet-motion-press-y))
+      scale(var(--aet-motion-press-scale));
   }
   [role="tab"][aria-selected="true"] {
-    color: var(--aet-color-accent);
-    border-bottom-color: var(--aet-color-accent);
-    font-weight: var(--aet-weight-semibold);
+    background: var(--aet-color-tab-selected-bg);
+    color: var(--aet-color-tab-selected-text);
+    border-color: var(--aet-color-nav-current-border);
+    font-weight: var(--aet-weight-bold);
+    box-shadow:
+      inset 0 calc(var(--aet-layout-tab-indicator-height) * -1) 0
+        var(--aet-color-tab-selected-text),
+      var(--aet-shadow-nav-current);
   }
   [role="tab"]:disabled {
     color: var(--aet-color-disabled-text);
     cursor: not-allowed; opacity: var(--aet-opacity-disabled);
   }
-  .panels { padding-top: var(--aet-space-4); }
+  .panels { padding-top: var(--aet-layout-stack-gap); }
   @media (forced-colors: active) {
     [role="tab"][aria-selected="true"] {
-      border-bottom-color: Highlight; color: CanvasText;
+      border-color: Highlight; color: CanvasText;
+      box-shadow: inset 0 -3px 0 Highlight;
     }
     .tablist { border-bottom-color: CanvasText; }
   }

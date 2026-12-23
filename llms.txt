@@ -2,7 +2,7 @@
 
 > One Core, four design languages — Glass (liquid material), Fun (square,
 > expressive; modes cartoon/editorial/geometric/pop), MDL (familiar,
-> Material-inspired, never copied) and Minimal (monochrome). 23
+> Material-inspired, never copied) and Minimal (monochrome). 53
 > framework-agnostic `aet-*` Web Components + DTCG design tokens, WCAG 2.2
 > AA, zero runtime dependencies. Same component, same API in every language;
 > identity changes via `data-aether-language`. Build by hand or with AI and
@@ -18,26 +18,26 @@ invent them. Style layout with semantic tokens (`var(--aet-color-surface)`,
 ## For AI agents
 
 - [llms-full.txt](https://raw.githubusercontent.com/leocalazans/aether/main/llms-full.txt): complete docs in one file — install, languages, tokens, every component with copyable examples, do/don't and usage rules. Read this before generating UI.
-- [Component manifest](https://raw.githubusercontent.com/leocalazans/aether/main/src/manifest.json): machine-readable manifest of the 23 components (attributes, variants, events, slots, examples), languages/modes and usage rules.
+- [Component manifest](https://raw.githubusercontent.com/leocalazans/aether/main/src/manifest.json): machine-readable manifest of the 53 components (attributes, variants, events, slots, examples), languages/modes and usage rules.
 - [MCP server](https://raw.githubusercontent.com/leocalazans/aether/main/mcp/README.md): live tools for agents — list_components, get_component, list_languages, get_tokens, get_usage_rules (stdio, `npx aether-ds-mcp` once published; from a clone: `node mcp/server.mjs`).
 - [Agent skill](https://raw.githubusercontent.com/leocalazans/aether/main/skills/aether-ds/SKILL.md): installable skill teaching an agent when and how to use AETHER.
 - [AGENTS.md](https://raw.githubusercontent.com/leocalazans/aether/main/AGENTS.md): global usage rules for agents (and repo contract).
 
 ## Components
 
-- feedback: `aet-alert`, `aet-badge`, `aet-empty-state`, `aet-progress`, `aet-skeleton`, `aet-toast`, `aet-tooltip`
-- data: `aet-avatar`, `aet-table`
-- navigation: `aet-breadcrumb`, `aet-nav`, `aet-pagination`, `aet-tabs`
-- actions: `aet-button`
-- layout: `aet-card`, `aet-dialog`, `aet-divider`
-- forms: `aet-checkbox`, `aet-input`, `aet-radio`, `aet-select`, `aet-switch`, `aet-textarea`
+- layout: `aet-accordion`, `aet-card`, `aet-dialog`, `aet-divider`, `aet-drawer`, `aet-popover`, `aet-stepper`
+- feedback: `aet-alert`, `aet-badge`, `aet-banner`, `aet-empty-state`, `aet-progress`, `aet-skeleton`, `aet-spinner`, `aet-tag`, `aet-toast`, `aet-tooltip`
+- data: `aet-avatar-group`, `aet-avatar`, `aet-calendar`, `aet-carousel`, `aet-kbd`, `aet-list`, `aet-stat`, `aet-table`, `aet-timeline`, `aet-tree`
+- navigation: `aet-bottom-navigation`, `aet-breadcrumb`, `aet-dropdown-menu`, `aet-menu`, `aet-nav`, `aet-pagination`, `aet-tabs`
+- actions: `aet-button`, `aet-command-palette`, `aet-icon-button`
+- forms: `aet-checkbox`, `aet-chip`, `aet-combobox`, `aet-date-picker`, `aet-file-upload`, `aet-input`, `aet-number-input`, `aet-radio`, `aet-rating`, `aet-segmented-control`, `aet-select`, `aet-slider`, `aet-switch`, `aet-textarea`, `aet-time-picker`, `aet-toggle-group`
 
 ## Languages
 
-- **Glass** (`data-aether-language="glass"`): Liquid Glass material: translucency, depth, premium restraint. Wins by impact.
-- **Fun** (`data-aether-language="fun"`): Personality and expression: square, blocky shapes. Wins by emotion. Four modes: cartoon, editorial, geometric, pop.
-- **MDL** (`data-aether-language="mdl"`): Familiarity and productivity, inspired by current Material — never copied. Wins by habit.
-- **Minimal** (`data-aether-language="minimal"`): Essentiality, precision, monochrome timelessness. Wins by maturity.
+- **Glass** (`data-aether-language="glass"`): Liquid Glass material: translucent layers refracting colored depth, specular rim and hover sheen, floating capsule navigation. Wins by impact.
+- **Fun** (`data-aether-language="fun"`): Personality and expression: square printed blocks, thick strokes, hard offset shadows that collapse on press. Wins by emotion. Four modes: cartoon, editorial, geometric, pop.
+- **MDL** (`data-aether-language="mdl"`): Familiarity and productivity: tonal layers, state layers, borderless tonal navigation, standard motion without bounce. Inspired by current Material — never copied. Wins by habit.
+- **Minimal** (`data-aether-language="minimal"`): Essentiality, precision, monochrome timelessness: hairlines and space, zero shadow, navigation without a box. Wins by maturity.
 - Fun modes (`data-aether-mode`, Fun only): cartoon, editorial, geometric, pop.
 - Orthogonal axes: `data-aether-theme="dark|light"`, `data-aether-density="comfortable|compact"`.
 

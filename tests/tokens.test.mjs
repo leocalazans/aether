@@ -28,17 +28,42 @@ const THEMES = ['dark', 'light'];
 
 const SEMANTIC_TOKENS = {
   color: [
-    'bg', 'surface', 'surface-raised', 'input-bg', 'border', 'border-strong',
+    'bg', 'surface', 'surface-raised', 'surface-sunken', 'input-bg', 'border',
+    'border-strong', 'surface-border', 'button-border',
     'text', 'text-muted', 'accent', 'accent-hover', 'accent-active', 'on-accent',
     'accent-soft', 'danger', 'danger-soft', 'on-danger', 'warning', 'warning-soft',
     'on-warning', 'success', 'success-soft', 'on-success', 'info', 'info-soft',
     'on-info', 'link', 'focus', 'overlay', 'disabled-bg', 'disabled-text',
+    'state-hover', 'state-pressed', 'state-selected', 'specular',
+    'nav-bg', 'nav-current-bg', 'nav-current-text', 'nav-hover-bg',
+    'nav-indicator', 'nav-item-border-hover', 'nav-current-border',
+    'tab-selected-bg', 'tab-selected-text',
   ],
-  radius: ['sm', 'md', 'lg', 'pill'],
-  shadow: ['sm', 'md', 'card'],
-  border: ['width'],
-  effect: ['blur', 'saturate', 'surface-opacity', 'surface-raised-opacity', 'input-opacity'],
-  font: ['display'],
+  radius: ['sm', 'md', 'lg', 'pill', 'avatar', 'switch', 'tab'],
+  shadow: ['sm', 'md', 'card', 'hover', 'pressed', 'focus', 'nav', 'nav-current', 'inset'],
+  border: ['width', 'width-strong', 'focus-width', 'focus-offset'],
+  effect: [
+    'blur', 'saturate', 'brightness', 'surface-opacity', 'surface-raised-opacity',
+    'input-opacity', 'nav-opacity', 'chrome-opacity',
+    'highlight-opacity', 'highlight-hover-opacity',
+  ],
+  font: ['display', 'body'],
+  type: [
+    'display-weight', 'display-tracking', 'heading-weight', 'heading-tracking',
+    'heading-scale', 'label-weight', 'label-tracking', 'label-transform',
+    'button-weight', 'button-tracking', 'button-transform',
+    'nav-weight', 'nav-tracking',
+  ],
+  motion: [
+    'duration-fast', 'duration-normal', 'duration-slow', 'ease-out', 'ease-spring',
+    'press-x', 'press-y', 'press-scale', 'hover-x', 'hover-y',
+  ],
+  layout: [
+    'card-pad-x', 'card-pad-y', 'nav-pad', 'nav-gap', 'nav-item-height',
+    'nav-item-pad-x', 'stack-gap', 'accent-bar-width', 'tab-indicator-height',
+    'progress-height',
+  ],
+  nav: ['border-width', 'radius', 'item-radius', 'item-border-width', 'indicator-width'],
 };
 
 const BASE_TOKENS = {
@@ -66,6 +91,24 @@ function semanticColor(scope, theme, name) {
 }
 
 // --- WCAG 2.x relative luminance / contrast ratio ---
+/** Cor CSS resolvida (hex ou rgba) -> [r, g, b, alpha] 0..255/0..1. */
+function parseColor(css) {
+  const hex = /^#([0-9a-f]{6})$/i.exec(css);
+  if (hex) return [0, 2, 4].map((i) => parseInt(hex[1].slice(i, i + 2), 16)).concat(1);
+  const rgba = /^rgba\((\d+), (\d+), (\d+), ([0-9.]+)\)$/.exec(css);
+  assert.ok(rgba, `cor não é hex nem rgba: ${css}`);
+  return [Number(rgba[1]), Number(rgba[2]), Number(rgba[3]), Number(rgba[4])];
+}
+
+/** Compõe uma cor translúcida sobre um fundo opaco (state layer, vidro). */
+function compositeOver(foregroundCss, backgroundCss) {
+  const [r, g, b, a] = parseColor(foregroundCss);
+  const [br, bg, bb] = parseColor(backgroundCss);
+  const mix = (fg, bgc) => Math.round(fg * a + bgc * (1 - a));
+  return `#${[mix(r, br), mix(g, bg), mix(b, bb)]
+    .map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
 function luminance(hex) {
   const match = /^#([0-9a-f]{6})$/i.exec(hex);
   assert.ok(match, `cor não é hex de 6 dígitos: ${hex}`);
@@ -95,6 +138,21 @@ const CONTRAST_PAIRS = [
   ['success', 'success-soft'], ['info', 'info-soft'],
   ['accent', 'surface'], ['link', 'surface'],
   ['text', 'surface-raised'], ['text-muted', 'surface-raised'], ['text', 'input-bg'],
+  ['text', 'surface-sunken'], ['text-muted', 'surface-sunken'],
+];
+
+// Pares com camada translúcida: [texto, véu, fundo sob o véu]. State layers
+// e o item de navegação/aba atual (vidro, tonal ou transparente) precisam
+// manter AA depois da composição — não basta a cor sólida passar.
+const LAYERED_CONTRAST_PAIRS = [
+  ['text', 'state-hover', 'surface'],
+  ['text-muted', 'state-hover', 'surface'],
+  ['text', 'state-pressed', 'surface'],
+  ['text', 'state-selected', 'surface'],
+  ['on-accent', 'state-hover', 'accent'],
+  ['on-accent', 'state-pressed', 'accent-active'],
+  ['nav-current-text', 'nav-current-bg', 'surface'],
+  ['tab-selected-text', 'tab-selected-bg', 'bg'],
 ];
 
 test('paridade: CSS commitado é exatamente o gerado a partir do JSON', () => {
@@ -119,6 +177,32 @@ for (const scope of [...LANGUAGES, ...MODES]) {
             + `= ${ratio.toFixed(2)}:1, abaixo de 4.5:1`,
         );
       }
+      for (const [foreground, veil, under] of LAYERED_CONTRAST_PAIRS) {
+        const fg = semanticColor(scope, theme, foreground);
+        const bg = compositeOver(
+          semanticColor(scope, theme, veil),
+          semanticColor(scope, theme, under),
+        );
+        const ratio = contrastRatio(fg, bg);
+        assert.ok(
+          ratio >= 4.5,
+          `${scope}/${theme}: ${foreground} (${fg}) sobre ${veil} composto `
+            + `sobre ${under} (${bg}) = ${ratio.toFixed(2)}:1, abaixo de 4.5:1`,
+        );
+      }
+      // Menu: item atual composto sobre o fundo do próprio menu (que pode
+      // ser transparente — aí quem está atrás é o bg da aplicação).
+      const navBg = compositeOver(
+        semanticColor(scope, theme, 'nav-bg'),
+        semanticColor(scope, theme, 'bg'),
+      );
+      const navCurrentBg = compositeOver(
+        semanticColor(scope, theme, 'nav-current-bg'), navBg);
+      const navRatio = contrastRatio(
+        semanticColor(scope, theme, 'nav-current-text'), navCurrentBg);
+      assert.ok(navRatio >= 4.5,
+        `${scope}/${theme}: nav-current-text sobre nav-current-bg/nav-bg `
+          + `(${navCurrentBg}) = ${navRatio.toFixed(2)}:1, abaixo de 4.5:1`);
     });
   }
 }
@@ -165,13 +249,20 @@ test('aliases legados --aether-* (43) presentes e apontando para --aet-*', () =>
 test('.aether-glass vidro líquido: fallback sólido, blur+saturate e media queries', () => {
   const glass = /\.aether-glass \{([^}]*)\}/.exec(css)?.[1] ?? '';
   const solid = glass.indexOf('background: var(--aet-color-surface);');
-  const mixed = glass.indexOf('background: color-mix(');
+  const mixed = glass.indexOf('color-mix(in srgb, var(--aet-color-surface)');
   assert.ok(solid !== -1 && mixed !== -1 && solid < mixed,
-    '.aether-glass precisa de background sólido antes do color-mix');
+    '.aether-glass precisa de background sólido antes das camadas translúcidas');
+  assert.ok(glass.includes('var(--aet-color-specular)'),
+    '.aether-glass precisa do sheen especular (gradiente da cor specular)');
+  assert.ok(glass.includes('var(--aet-effect-highlight-opacity)'),
+    '.aether-glass precisa da força do highlight vinda de token');
   assert.ok(glass.includes(
-    '-webkit-backdrop-filter: blur(var(--aet-effect-blur)) saturate(var(--aet-effect-saturate));'));
+    '-webkit-backdrop-filter: blur(var(--aet-effect-blur)) saturate(var(--aet-effect-saturate)) brightness(var(--aet-effect-brightness));'));
   assert.ok(glass.includes(
-    'backdrop-filter: blur(var(--aet-effect-blur)) saturate(var(--aet-effect-saturate));'));
+    'backdrop-filter: blur(var(--aet-effect-blur)) saturate(var(--aet-effect-saturate)) brightness(var(--aet-effect-brightness));'));
+  assert.ok(css.includes('.aether-glass:hover'),
+    'vidro em hover precisa acender o especular (highlight-hover)');
+  assert.ok(css.includes('var(--aet-effect-highlight-hover-opacity)'));
   assert.ok(glass.includes('box-shadow: var(--aet-shadow-card);'),
     '.aether-glass precisa da sombra especular do vidro (shadow-card)');
   // Fallback sólido no nível dos tokens: sem backdrop-filter, com
@@ -179,7 +270,8 @@ test('.aether-glass vidro líquido: fallback sólido, blur+saturate e media quer
   assert.ok(css.includes(
     '@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))'));
   assert.ok(css.includes('@media (prefers-reduced-transparency: reduce)'));
-  for (const name of ['surface-opacity', 'surface-raised-opacity', 'input-opacity']) {
+  for (const name of ['surface-opacity', 'surface-raised-opacity', 'input-opacity',
+    'nav-opacity', 'chrome-opacity']) {
     assert.ok(css.includes(`--aet-effect-${name}: 1;`),
       `fallback sólido não restaura --aet-effect-${name}`);
   }
@@ -189,6 +281,13 @@ test('.aether-glass vidro líquido: fallback sólido, blur+saturate e media quer
     assert.ok(css.includes(`--aet-duration-${duration}: 0ms;`),
       `prefers-reduced-motion não zera duration-${duration}`);
   }
+  // Durações são por linguagem/modo: o reduced-motion precisa vencer os
+  // blocos de linguagem também em subárvore, não só no :root.
+  const reducedMotion = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
+  assert.ok(reducedMotion.includes('[data-aether-language]'),
+    'prefers-reduced-motion não cobre subárvores de linguagem');
+  assert.ok(reducedMotion.includes('[data-aether-language="fun"][data-aether-mode]'),
+    'prefers-reduced-motion não cobre os modos do Fun');
   assert.ok(css.includes('@media (forced-colors: active)'));
   assert.ok(css.includes('--aet-color-border: CanvasText;'));
   assert.ok(css.includes('--aet-color-focus: Highlight;'));
@@ -202,8 +301,10 @@ test('tokens semânticos obrigatórios em toda linguagem x tema; base e densidad
           const token = tokens.language[language][theme][group]?.[name];
           assert.ok(token && '$value' in token,
             `ausente: language.${language}.${theme}.${group}.${name}`);
-          assert.ok(css.includes(`--aet-${group}-${name}:`),
-            `variável ausente no CSS: --aet-${group}-${name}`);
+          const varName = group === 'motion' && /^(duration|ease)-/.test(name)
+            ? `--aet-${name}` : `--aet-${group}-${name}`;
+          assert.ok(css.includes(`${varName}:`),
+            `variável ausente no CSS: ${varName}`);
         }
       }
     }
@@ -212,7 +313,8 @@ test('tokens semânticos obrigatórios em toda linguagem x tema; base e densidad
     for (const name of names) {
       assert.ok(tokens.base[group]?.[name]?.$value !== undefined,
         `ausente: base.${group}.${name}`);
-      const varName = group === 'motion' ? `--aet-${name}` : `--aet-${group}-${name}`;
+      const varName = group === 'motion' && /^(duration|ease)-/.test(name)
+        ? `--aet-${name}` : `--aet-${group}-${name}`;
       assert.ok(css.includes(`${varName}:`), `variável ausente no CSS: ${varName}`);
     }
   }
@@ -233,19 +335,26 @@ test('vidro líquido só no Glass: blur+saturate e superfícies translúcidas; d
     resolveTokenValue(tokens, ['language', language, theme, 'effect', name]));
   const opacities = ['surface-opacity', 'surface-raised-opacity', 'input-opacity'];
   for (const theme of THEMES) {
-    assert.ok(effect('glass', theme, 'blur') >= 16,
-      `glass/${theme} blur ${effect('glass', theme, 'blur')}px < 16px`);
-    assert.ok(effect('glass', theme, 'saturate') > 1,
-      `glass/${theme} saturate deveria ser > 1 (vidro líquido)`);
+    assert.ok(effect('glass', theme, 'blur') >= 24,
+      `glass/${theme} blur ${effect('glass', theme, 'blur')}px < 24px (vidro, não card translúcido)`);
+    assert.ok(effect('glass', theme, 'saturate') >= 1.8,
+      `glass/${theme} saturate deveria ser >= 1.8 (refração simulada)`);
+    assert.ok(effect('glass', theme, 'brightness') > 1,
+      `glass/${theme} brightness deveria clarear o backdrop (> 1)`);
+    assert.ok(effect('glass', theme, 'highlight-opacity') > 0,
+      `glass/${theme} sem sheen especular (highlight-opacity 0)`);
+    assert.ok(effect('glass', theme, 'highlight-hover-opacity')
+      > effect('glass', theme, 'highlight-opacity'),
+      `glass/${theme} especular deveria acender em hover`);
     for (const name of opacities) {
       assert.ok(effect('glass', theme, name) < 1,
         `glass/${theme} ${name} deveria ser translúcida (< 1)`);
     }
-    // Borda especular + sombra com highlight inset no topo e sombra inset
-    // embaixo (duas camadas inset) e externa profunda.
+    // Rim especular completo: highlight inset no topo, fio lateral e
+    // sombra inset embaixo (3 camadas inset) + externa profunda em camadas.
     const card = resolveTokenValue(tokens, ['language', 'glass', theme, 'shadow', 'card']);
-    assert.equal(card.match(/inset/g)?.length, 2,
-      `glass/${theme} shadow-card deveria ter highlight+sombra inset: ${card}`);
+    assert.ok((card.match(/inset/g)?.length ?? 0) >= 3,
+      `glass/${theme} shadow-card deveria ter rim especular (topo/lateral/base): ${card}`);
     assert.ok(card.includes('rgba(255, 255, 255'),
       `glass/${theme} shadow-card sem highlight especular claro: ${card}`);
     for (const language of ['fun', 'mdl', 'minimal']) {
@@ -253,7 +362,11 @@ test('vidro líquido só no Glass: blur+saturate e superfícies translúcidas; d
         `${language}/${theme} deveria ter blur 0`);
       assert.equal(effect(language, theme, 'saturate'), 1,
         `${language}/${theme} deveria ter saturate neutro (1)`);
-      for (const name of opacities) {
+      assert.equal(effect(language, theme, 'brightness'), 1,
+        `${language}/${theme} deveria ter brightness neutro (1)`);
+      assert.equal(effect(language, theme, 'highlight-opacity'), 0,
+        `${language}/${theme} não deveria ter sheen especular`);
+      for (const name of [...opacities, 'nav-opacity', 'chrome-opacity']) {
         assert.equal(effect(language, theme, name), 1,
           `${language}/${theme} ${name} deveria ser sólida (1)`);
       }
@@ -285,19 +398,22 @@ test('Fun quadrado: raios sm/md/lg pequenos em fun e modos; pill 999 só p/ badg
         `${scope}/${theme} pill deveria ser 999 (badge/switch/avatar)`);
     }
   }
-  // Nenhum radius-pill em botão/input/card/alert/dialog/nav/table/toast:
-  // só badge, switch, avatar e círculos naturais (radio, progress,
-  // skeleton circular, spinner do botão).
+  // radius-pill só em círculos naturais (radio, spinner/dots/marcadores,
+  // dia do calendário, thumb do slider, overflow de avatares) e chip
+  // (família do badge). Badge/avatar/switch têm token de geometria próprio
+  // por linguagem desde a 1.3 — pill neles é regressão.
   const allowed = new Set([
-    'aet-avatar.js', 'aet-badge.js', 'aet-switch.js', 'aet-radio.js',
-    'aet-progress.js', 'aet-skeleton.js', 'aet-button.js',
+    'aet-radio.js', 'aet-button.js', 'aet-progress.js', 'aet-skeleton.js',
+    'aet-avatar-group.js', 'aet-calendar.js', 'aet-carousel.js',
+    'aet-chip.js', 'aet-icon-button.js', 'aet-slider.js', 'aet-spinner.js',
+    'aet-stepper.js', 'aet-timeline.js',
   ]);
   const dir = new URL('../src/components/', import.meta.url);
   for (const file of readdirSync(dir)) {
     const source = readFileSync(new URL(file, dir), 'utf8');
     if (source.includes('--aet-radius-pill')) {
       assert.ok(allowed.has(file),
-        `${file} usa radius-pill fora de badge/switch/avatar/círculos naturais`);
+        `${file} usa radius-pill fora dos círculos naturais (radio/spinner)`);
     }
   }
   const componentsCss = readFileSync(new URL('../src/components.css', import.meta.url), 'utf8');
@@ -323,6 +439,9 @@ test('DTCG: todo token folha tem $value e $type; toda referência resolve', () =
   const DTCG_TYPES = new Set([
     'color', 'dimension', 'fontFamily', 'fontWeight', 'duration',
     'cubicBezier', 'number', 'shadow',
+    // Extensão documentada: caixa tipográfica (text-transform) não tem
+    // tipo DTCG; 'string' carrega 'uppercase'/'none' dos tokens type.*.
+    'string',
   ]);
   let tokenCount = 0;
   const references = [];
@@ -358,4 +477,158 @@ test('DTCG: todo token folha tem $value e $type; toda referência resolve', () =
     // resolveTokenValue lança se a referência não existir ou for circular.
     resolveTokenValue(tokens, reference.split('.'));
   }
+});
+
+/** Token bruto de um escopo (linguagem ou modo, com herança do Fun). */
+function scopedToken(scope, theme, group, name) {
+  if (MODES.includes(scope) && tokens.mode[scope][theme][group]?.[name]) {
+    return tokens.mode[scope][theme][group][name];
+  }
+  const language = MODES.includes(scope) ? 'fun' : scope;
+  return tokens.language[language][theme][group][name];
+}
+
+function scopedCss(scope, theme, group, name) {
+  if (MODES.includes(scope) && tokens.mode[scope][theme][group]?.[name]) {
+    return resolveTokenValue(tokens, ['mode', scope, theme, group, name]);
+  }
+  const language = MODES.includes(scope) ? 'fun' : scope;
+  return resolveTokenValue(tokens, ['language', language, theme, group, name]);
+}
+
+test('cada linguagem é um sistema, não uma máscara: sistemas diferem em profundidade', () => {
+  // Geometria, borda, elevação, tipografia, motion, ritmo e navegação:
+  // qualquer par de linguagens precisa diferir na maioria dos eixos.
+  const axes = [
+    ['radius', 'lg'], ['radius', 'avatar'], ['border', 'width'],
+    ['shadow', 'card'], ['shadow', 'nav'], ['effect', 'blur'],
+    ['type', 'button-weight'], ['type', 'button-transform'],
+    ['type', 'label-tracking'], ['type', 'display-tracking'],
+    ['motion', 'duration-normal'], ['motion', 'ease-spring'],
+    ['motion', 'press-x'], ['layout', 'card-pad-x'],
+    ['layout', 'nav-item-height'], ['nav', 'item-radius'],
+    ['nav', 'indicator-width'], ['color', 'nav-current-bg'],
+  ];
+  for (let i = 0; i < LANGUAGES.length; i += 1) {
+    for (let j = i + 1; j < LANGUAGES.length; j += 1) {
+      const [a, b] = [LANGUAGES[i], LANGUAGES[j]];
+      const diffs = axes.filter(([group, name]) => (
+        scopedCss(a, 'dark', group, name) !== scopedCss(b, 'dark', group, name)
+      ));
+      assert.ok(diffs.length >= 8,
+        `${a} × ${b} diferem em só ${diffs.length}/${axes.length} eixos de sistema `
+          + `(${diffs.map(([g, n]) => `${g}.${n}`).join(', ')}) — máscara superficial`);
+    }
+  }
+});
+
+test('menu por linguagem: sem barra lateral genérica; cada uma marca o atual do seu jeito', () => {
+  const indicator = (scope, theme) => parseFloat(scopedCss(scope, theme, 'nav', 'indicator-width'));
+  for (const theme of THEMES) {
+    // Glass/Fun/MDL marcam por fundo (pílula de vidro, bloco, tonal):
+    // indicador lateral zero. Minimal/Editorial marcam por fio de 2px.
+    for (const scope of ['glass', 'fun', 'mdl', 'cartoon', 'geometric', 'pop']) {
+      assert.equal(indicator(scope, theme), 0,
+        `${scope}/${theme} não deveria ter barra lateral no menu`);
+    }
+    for (const scope of ['minimal', 'editorial']) {
+      assert.equal(indicator(scope, theme), 2,
+        `${scope}/${theme} deveria marcar o atual com fio de 2px`);
+    }
+    // Caixa do menu: Glass/Fun têm contêiner; MDL tonal sem borda;
+    // Minimal sem caixa (borda 0, padding 0, fundo transparente).
+    assert.ok(parseFloat(scopedCss('glass', theme, 'nav', 'border-width')) > 0);
+    assert.ok(parseFloat(scopedCss('fun', theme, 'nav', 'border-width')) >= 2.5,
+      'menu do Fun deveria ser bloco de traço grosso');
+    assert.equal(parseFloat(scopedCss('mdl', theme, 'nav', 'border-width')), 0);
+    assert.equal(parseFloat(scopedCss('minimal', theme, 'nav', 'border-width')), 0);
+    assert.equal(parseFloat(scopedCss('minimal', theme, 'layout', 'nav-pad')), 0);
+    assert.equal(scopedCss('minimal', theme, 'color', 'nav-bg'), 'rgba(0, 0, 0, 0)');
+    // Item: cápsula no Glass/MDL, bloco no Fun, reto no Minimal.
+    assert.equal(parseFloat(scopedCss('glass', theme, 'nav', 'item-radius')), 999);
+    assert.equal(parseFloat(scopedCss('mdl', theme, 'nav', 'item-radius')), 999);
+    assert.ok(parseFloat(scopedCss('fun', theme, 'nav', 'item-radius')) <= 6);
+    assert.equal(parseFloat(scopedCss('minimal', theme, 'nav', 'item-radius')), 0);
+  }
+  const componentsCss = readFileSync(
+    new URL('../src/components.css', import.meta.url), 'utf8');
+  assert.ok(!componentsCss.includes('calc(var(--aet-border-width) * 3)'),
+    'components.css voltou à barra lateral genérica (border-width × 3)');
+  assert.ok(componentsCss.includes('var(--aet-nav-indicator-width)'),
+    'menu não consome o token de indicador por linguagem');
+  assert.ok(componentsCss.includes('var(--aet-shadow-nav-current)'),
+    'item atual não consome a sombra da linguagem');
+});
+
+test('assinaturas: Fun sombra dura que colapsa, Minimal zero sombra, MDL state layer sem bounce', () => {
+  const shadowLayers = (scope, theme, name) => {
+    const value = scopedToken(scope, theme, 'shadow', name).$value;
+    return Array.isArray(value) ? value : [value];
+  };
+  for (const theme of THEMES) {
+    // Fun e modos de bloco: toda sombra é offset duro (blur 0).
+    for (const scope of ['fun', 'cartoon', 'geometric', 'pop']) {
+      for (const name of ['sm', 'md', 'card', 'hover', 'pressed', 'nav', 'nav-current']) {
+        for (const layer of shadowLayers(scope, theme, name)) {
+          assert.equal(layer.blur.value, 0,
+            `${scope}/${theme} shadow.${name} deveria ser dura (blur 0)`);
+        }
+      }
+      // Press afunda na sombra: deslocamento positivo e sombra menor.
+      assert.ok(parseFloat(scopedCss(scope, theme, 'motion', 'press-x')) >= 3,
+        `${scope}/${theme} press deveria afundar o bloco`);
+      const smOffset = shadowLayers(scope, theme, 'sm')[0].offsetX.value;
+      const pressedOffset = shadowLayers(scope, theme, 'pressed')[0].offsetX.value;
+      assert.ok(pressedOffset < smOffset,
+        `${scope}/${theme} sombra pressed deveria colapsar (${pressedOffset} !< ${smOffset})`);
+    }
+    // Minimal: zero sombra em tudo, zero lift, zero press.
+    for (const name of ['sm', 'md', 'card', 'hover', 'pressed', 'focus', 'nav', 'nav-current', 'inset']) {
+      assert.equal(scopedCss('minimal', theme, 'shadow', name), '0px 0px 0px 0px rgba(0, 0, 0, 0)',
+        `minimal/${theme} shadow.${name} deveria ser nenhuma`);
+    }
+    assert.equal(parseFloat(scopedCss('minimal', theme, 'motion', 'hover-y')), 0);
+    assert.equal(parseFloat(scopedCss('minimal', theme, 'motion', 'press-x')), 0);
+    assert.equal(parseFloat(scopedCss('minimal', theme, 'motion', 'press-scale')), 1);
+    // Glass comprime no press e levanta no hover; Fun translada sem escalar.
+    assert.ok(parseFloat(scopedCss('glass', theme, 'motion', 'press-scale')) < 1);
+    assert.ok(parseFloat(scopedCss('glass', theme, 'motion', 'hover-y')) < 0);
+    assert.equal(parseFloat(scopedCss('fun', theme, 'motion', 'press-scale')), 1);
+    // MDL: state layer translúcido de verdade e curva sem overshoot.
+    const stateHover = parseColor(scopedCss('mdl', theme, 'color', 'state-hover'));
+    assert.ok(stateHover[3] >= 0.04 && stateHover[3] <= 0.16,
+      `mdl/${theme} state-hover alpha ${stateHover[3]} fora da faixa de state layer`);
+    const spring = scopedToken('mdl', theme, 'motion', 'ease-spring').$value;
+    assert.ok(spring[1] <= 1 && spring[3] <= 1,
+      `mdl/${theme} não deveria ter bounce (ease-spring ${spring})`);
+    const funSpring = scopedToken('fun', theme, 'motion', 'ease-spring').$value;
+    assert.ok(funSpring[1] > 1.4,
+      `fun/${theme} deveria ter spring elástico contido (${funSpring})`);
+  }
+});
+
+test('orçamento de movimento e tipografia por linguagem/modo', () => {
+  for (const scope of [...LANGUAGES, ...MODES]) {
+    for (const theme of THEMES) {
+      const fast = parseFloat(scopedCss(scope, theme, 'motion', 'duration-fast'));
+      const normal = parseFloat(scopedCss(scope, theme, 'motion', 'duration-normal'));
+      const slow = parseFloat(scopedCss(scope, theme, 'motion', 'duration-slow'));
+      assert.ok(fast >= 120 && fast <= 200,
+        `${scope}/${theme} duration-fast ${fast}ms fora de 120–200ms`);
+      assert.ok(normal > fast && normal <= 280,
+        `${scope}/${theme} duration-normal ${normal}ms fora do orçamento`);
+      assert.ok(slow >= normal && slow <= 320,
+        `${scope}/${theme} duration-slow ${slow}ms acima de 320ms`);
+    }
+  }
+  // Caixa e tracking são identidade: Fun grita em caixa alta, MDL/Minimal
+  // falam normal, Minimal/Editorial espaçam o eyebrow.
+  assert.equal(scopedCss('fun', 'dark', 'type', 'button-transform'), 'uppercase');
+  assert.equal(scopedCss('mdl', 'dark', 'type', 'button-transform'), 'none');
+  assert.equal(scopedCss('minimal', 'dark', 'type', 'button-transform'), 'none');
+  assert.ok(parseFloat(scopedCss('minimal', 'dark', 'type', 'label-tracking'))
+    > parseFloat(scopedCss('mdl', 'dark', 'type', 'label-tracking')));
+  assert.ok(parseFloat(scopedCss('editorial', 'dark', 'type', 'label-tracking')) >= 0.14);
+  assert.ok(parseFloat(scopedCss('geometric', 'dark', 'type', 'button-tracking')) >= 0.1);
+  assert.equal(scopedCss('cartoon', 'dark', 'type', 'button-transform'), 'none');
 });

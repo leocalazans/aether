@@ -17,16 +17,20 @@ const styles = /* css */ `
     appearance: none; -webkit-appearance: none;
     flex: none; margin: 0; cursor: inherit; position: relative;
     width: 2.75rem; height: 1.5rem;
-    background: var(--aet-color-surface-raised);
+    background: var(--aet-color-surface-sunken);
     border: var(--aet-border-width) solid var(--aet-color-border-strong);
-    border-radius: var(--aet-radius-pill);
+    border-radius: var(--aet-radius-switch);
+    box-shadow: var(--aet-shadow-inset);
     transition: background-color var(--aet-duration-normal) var(--aet-ease-out),
-      border-color var(--aet-duration-normal) var(--aet-ease-out);
+      border-color var(--aet-duration-normal) var(--aet-ease-out),
+      box-shadow var(--aet-duration-normal) var(--aet-ease-out);
   }
   input::before {
     content: ""; position: absolute; top: 50%; left: var(--aet-space-1);
-    width: 1rem; height: 1rem; border-radius: var(--aet-radius-pill);
+    width: 1rem; height: 1rem;
+    border-radius: max(0px, calc(var(--aet-radius-switch) - 2px));
     background: var(--aet-color-text-muted);
+    box-shadow: var(--aet-shadow-sm);
     transform: translateY(-50%);
     transition: transform var(--aet-duration-normal) var(--aet-ease-spring),
       background-color var(--aet-duration-normal) var(--aet-ease-out);
@@ -39,7 +43,10 @@ const styles = /* css */ `
     background: var(--aet-color-on-accent);
     transform: translate(1.25rem, -50%);
   }
-  input:hover:not(:disabled) { border-color: var(--aet-color-accent); }
+  input:hover:not(:disabled) {
+    border-color: var(--aet-color-accent);
+    background-image: linear-gradient(var(--aet-color-state-hover), var(--aet-color-state-hover));
+  }
   input:disabled {
     background: var(--aet-color-disabled-bg);
     border-color: var(--aet-color-border);

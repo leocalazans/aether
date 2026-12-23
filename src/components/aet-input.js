@@ -13,7 +13,10 @@ export const fieldStyles = /* css */ `
   :host { display: block; }
   .field { display: flex; flex-direction: column; gap: var(--aet-space-1); }
   label {
-    font-size: var(--aet-size-sm); font-weight: var(--aet-weight-medium);
+    font-size: var(--aet-size-sm);
+    font-family: var(--aet-font-display);
+    font-weight: var(--aet-type-nav-weight);
+    letter-spacing: var(--aet-type-nav-tracking);
     color: var(--aet-color-text);
   }
   label .req { color: var(--aet-color-danger); }
@@ -25,14 +28,21 @@ export const fieldStyles = /* css */ `
     color: var(--aet-color-text);
     border: var(--aet-border-width) solid var(--aet-color-border-strong);
     border-radius: var(--aet-radius-md);
+    box-shadow: var(--aet-shadow-inset);
     transition: border-color var(--aet-duration-fast) var(--aet-ease-out),
       box-shadow var(--aet-duration-fast) var(--aet-ease-out);
   }
   .control::placeholder { color: var(--aet-color-text-muted); }
-  .control:hover:not(:disabled) { border-color: var(--aet-color-accent); }
-  .control:focus {
-    outline: 2px solid var(--aet-color-focus); outline-offset: 1px;
+  .control:hover:not(:disabled) {
+    ${glassSurface('--aet-color-input-bg', '--aet-effect-input-opacity',
+      '--aet-effect-highlight-hover-opacity')}
     border-color: var(--aet-color-accent);
+  }
+  .control:focus {
+    outline: var(--aet-border-focus-width) solid var(--aet-color-focus);
+    outline-offset: var(--aet-border-focus-offset);
+    border-color: var(--aet-color-accent);
+    box-shadow: var(--aet-shadow-focus), var(--aet-shadow-inset);
   }
   .control:disabled {
     background: var(--aet-color-disabled-bg);

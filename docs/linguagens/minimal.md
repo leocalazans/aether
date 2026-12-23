@@ -33,3 +33,20 @@ nunca sendo só cor: cor + ícone + texto, como manda o Core.
   produto (eixo `data-aether-density`), não desculpa para sumir com conteúdo.
 - Foco invisível em nome da limpeza: foco perceptível é requisito do Core, também —
   e principalmente — no monocromático.
+
+## Sistema (tokens)
+
+Precisão por subtração — tudo em token, sem ramo no componente:
+
+- **Geometria**: cantos quase retos (raios 2/3/4), fios de 1px, avatar quase
+  quadrado.
+- **Material**: **sombra zero** em toda elevação, efeito zero, cor só semântica.
+  Hierarquia é espaço (`layout.stack-gap`/`card-pad-*` maiores) e peso tipográfico.
+- **Tipografia**: display 600 com tracking fechado (−0.04em), eyebrow muito
+  espaçado (0.16em), botão em caixa normal peso 500.
+- **Motion**: quase invisível (120–200ms, curva neutra); nada levanta, nada
+  quica, press não translada nem escala — só o state layer responde.
+- **Navegação**: **sem caixa nenhuma** (fundo transparente, padding zero): texto,
+  espaço e um fio de 2px no item atual — a única linguagem com indicador
+  lateral, e é um fio, não uma barra. Aba selecionada é fio sobre a linha.
+- **Foco**: outline preciso com offset maior (4px) — visível sem gritar.

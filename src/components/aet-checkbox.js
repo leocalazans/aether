@@ -21,9 +21,17 @@ export const toggleStyles = /* css */ `
     background: var(--aet-color-input-bg);
     border: var(--aet-border-width) solid var(--aet-color-border-strong);
     border-radius: var(--aet-radius-sm);
+    box-shadow: var(--aet-shadow-sm);
     display: inline-grid; place-content: center;
     transition: background-color var(--aet-duration-fast) var(--aet-ease-out),
-      border-color var(--aet-duration-fast) var(--aet-ease-out);
+      border-color var(--aet-duration-fast) var(--aet-ease-out),
+      box-shadow var(--aet-duration-fast) var(--aet-ease-out),
+      transform var(--aet-duration-fast) var(--aet-ease-spring);
+  }
+  .row:active input:not(:disabled) {
+    transform: translate(var(--aet-motion-press-x), var(--aet-motion-press-y))
+      scale(var(--aet-motion-press-scale));
+    box-shadow: var(--aet-shadow-pressed);
   }
   input::before {
     content: ""; width: 0.75rem; height: 0.75rem;
@@ -41,7 +49,10 @@ export const toggleStyles = /* css */ `
     transform: scale(1);
     clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%);
   }
-  input:hover:not(:disabled) { border-color: var(--aet-color-accent); }
+  input:hover:not(:disabled) {
+    border-color: var(--aet-color-accent);
+    background-image: linear-gradient(var(--aet-color-state-hover), var(--aet-color-state-hover));
+  }
   input:disabled {
     background: var(--aet-color-disabled-bg);
     border-color: var(--aet-color-border);

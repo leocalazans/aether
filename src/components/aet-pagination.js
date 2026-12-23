@@ -18,23 +18,41 @@ const styles = /* css */ `
     padding: var(--aet-control-padding-y) var(--aet-space-2);
     background: var(--aet-color-surface);
     color: var(--aet-color-text);
-    border: var(--aet-border-width) solid var(--aet-color-border);
-    border-radius: var(--aet-radius-md);
-    font-weight: var(--aet-weight-medium);
+    border: var(--aet-nav-item-border-width) solid var(--aet-color-border);
+    border-radius: var(--aet-nav-item-radius);
+    box-shadow: var(--aet-shadow-sm);
+    font-family: var(--aet-font-display);
+    font-weight: var(--aet-type-nav-weight);
+    letter-spacing: var(--aet-type-nav-tracking);
     display: inline-flex; align-items: center; justify-content: center;
     transition: background-color var(--aet-duration-fast) var(--aet-ease-out),
       border-color var(--aet-duration-fast) var(--aet-ease-out),
-      color var(--aet-duration-fast) var(--aet-ease-out);
+      color var(--aet-duration-fast) var(--aet-ease-out),
+      box-shadow var(--aet-duration-fast) var(--aet-ease-out),
+      transform var(--aet-duration-fast) var(--aet-ease-spring);
   }
   button:hover:not(:disabled) {
-    border-color: var(--aet-color-accent); color: var(--aet-color-accent);
-    background: var(--aet-color-accent-soft);
+    border-color: var(--aet-color-nav-item-border-hover);
+    color: var(--aet-color-text);
+    background: var(--aet-color-nav-hover-bg);
+    transform: translate(var(--aet-motion-hover-x), var(--aet-motion-hover-y));
   }
+  button:active:not(:disabled) {
+    background-image: linear-gradient(var(--aet-color-state-pressed), var(--aet-color-state-pressed));
+    transform: translate(var(--aet-motion-press-x), var(--aet-motion-press-y))
+      scale(var(--aet-motion-press-scale));
+    box-shadow: var(--aet-shadow-pressed);
+  }
+  /* Página atual fala a língua do menu: pílula de vidro, bloco preenchido,
+     tonal ou fio — mesmos tokens do item de navegação atual. */
   button[aria-current="page"] {
-    background: var(--aet-color-accent);
-    border-color: var(--aet-color-accent);
-    color: var(--aet-color-on-accent);
-    font-weight: var(--aet-weight-semibold);
+    background: var(--aet-color-nav-current-bg);
+    border-color: var(--aet-color-nav-current-border);
+    color: var(--aet-color-nav-current-text);
+    font-weight: var(--aet-weight-bold);
+    box-shadow:
+      inset 0 calc(var(--aet-nav-indicator-width) * -1) 0 var(--aet-color-nav-indicator),
+      var(--aet-shadow-nav-current);
   }
   button:disabled {
     background: var(--aet-color-disabled-bg);

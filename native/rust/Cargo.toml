@@ -1,0 +1,15 @@
+# AETHER nativo (Rust) — workspace de prova: biblioteca de componentes
+# (aether-native, sobre egui) + janela demo (aether-demo, sobre eframe).
+# Sem webview: a UI é desenhada nativamente (GPU), janela do sistema.
+[workspace]
+resolver = "2"
+members = ["crates/aether-native", "crates/aether-demo"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+version = "0.1.0"
+
+[workspace.dependencies]
+egui = "0.32"
+eframe = "0.32"

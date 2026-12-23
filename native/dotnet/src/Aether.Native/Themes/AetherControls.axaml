@@ -1,0 +1,149 @@
+<!--
+  Temas dos controles aet-* (Avalonia). So consome tokens gerados
+  (DynamicResource Aet*) — nenhum hex/raio literal onde existe token.
+  Trocar a variante = trocar o ResourceDictionary; estes estilos nao mudam.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Aether.Native.Controls">
+
+  <!-- aet-button -->
+  <Style Selector="controls|AetButton">
+    <Setter Property="Background" Value="{DynamicResource AetColorAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AetColorOnAccentBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="{DynamicResource AetBorderThickness}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource AetCornerRadiusMd}" />
+    <Setter Property="Padding" Value="{DynamicResource AetControlPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource AetControlHeightMd}" />
+    <Setter Property="FontSize" Value="{DynamicResource AetSizeSm}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="controls|AetButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AetColorAccentHoverBrush}" />
+  </Style>
+  <Style Selector="controls|AetButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AetColorAccentActiveBrush}" />
+  </Style>
+  <Style Selector="controls|AetButton.variant-secondary">
+    <Setter Property="Background" Value="{DynamicResource AetColorSurfaceRaisedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AetColorTextBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AetColorBorderStrongBrush}" />
+  </Style>
+  <Style Selector="controls|AetButton.variant-secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AetColorSurfaceRaisedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AetColorAccentBrush}" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource AetColorAccentBrush}" />
+  </Style>
+  <Style Selector="controls|AetButton.variant-ghost">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource AetColorAccentBrush}" />
+  </Style>
+  <Style Selector="controls|AetButton.variant-ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AetColorAccentSoftBrush}" />
+  </Style>
+  <Style Selector="controls|AetButton.variant-danger">
+    <Setter Property="Background" Value="{DynamicResource AetColorDangerBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AetColorOnDangerBrush}" />
+  </Style>
+  <Style Selector="controls|AetButton.variant-danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AetColorDangerBrush}" />
+  </Style>
+  <Style Selector="controls|AetButton:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AetColorDisabledBgBrush}" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource AetColorDisabledTextBrush}" />
+  </Style>
+  <Style Selector="controls|AetButton:size-sm">
+    <Setter Property="MinHeight" Value="{DynamicResource AetControlHeightSm}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource AetCornerRadiusSm}" />
+  </Style>
+  <Style Selector="controls|AetButton:size-lg">
+    <Setter Property="MinHeight" Value="{DynamicResource AetControlHeightLg}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource AetCornerRadiusLg}" />
+    <Setter Property="FontSize" Value="{DynamicResource AetSizeLg}" />
+  </Style>
+
+  <!-- aet-input (TextBox com a classe aet; label fica visivel na tela) -->
+  <Style Selector="TextBox.aet">
+    <Setter Property="Background" Value="{DynamicResource AetColorInputBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AetColorTextBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AetColorBorderStrongBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource AetBorderThickness}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource AetCornerRadiusMd}" />
+    <Setter Property="Padding" Value="{DynamicResource AetControlPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource AetControlHeightMd}" />
+    <Setter Property="FontSize" Value="{DynamicResource AetSizeMd}" />
+  </Style>
+  <Style Selector="TextBox.aet:focus /template/ Border#PART_BorderElement">
+    <Setter Property="BorderBrush" Value="{DynamicResource AetColorFocusBrush}" />
+  </Style>
+  <Style Selector="TextBox.aet.error">
+    <Setter Property="BorderBrush" Value="{DynamicResource AetColorDangerBrush}" />
+  </Style>
+
+  <!-- aet-card -->
+  <ControlTheme x:Key="{x:Type controls:AetCard}" TargetType="controls:AetCard">
+    <Setter Property="Background" Value="{DynamicResource AetColorSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AetColorBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource AetBorderThickness}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource AetCornerRadiusLg}" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                BoxShadow="{DynamicResource AetShadowCard}"
+                Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- aet-badge -->
+  <ControlTheme x:Key="{x:Type controls:AetBadge}" TargetType="controls:AetBadge">
+    <Setter Property="Background" Value="{DynamicResource AetColorAccentSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AetColorAccentBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource AetCornerRadiusPill}" />
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="FontSize" Value="{DynamicResource AetSizeXs}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            TextElement.Foreground="{TemplateBinding Foreground}"
+                            TextElement.FontSize="{TemplateBinding FontSize}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+  <Style Selector="controls|AetBadge.tone-danger">
+    <Setter Property="Background" Value="{DynamicResource AetColorDangerSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AetColorDangerBrush}" />
+  </Style>
+  <Style Selector="controls|AetBadge.tone-warning">
+    <Setter Property="Background" Value="{DynamicResource AetColorWarningSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AetColorWarningBrush}" />
+  </Style>
+  <Style Selector="controls|AetBadge.tone-success">
+    <Setter Property="Background" Value="{DynamicResource AetColorSuccessSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AetColorSuccessBrush}" />
+  </Style>
+  <Style Selector="controls|AetBadge.tone-info">
+    <Setter Property="Background" Value="{DynamicResource AetColorInfoSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AetColorInfoBrush}" />
+  </Style>
+  <Style Selector="controls|AetBadge.tone-neutral">
+    <Setter Property="Background" Value="{DynamicResource AetColorSurfaceRaisedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AetColorTextMutedBrush}" />
+  </Style>
+</Styles>

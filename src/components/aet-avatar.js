@@ -12,11 +12,14 @@ const styles = /* css */ `
   .avatar {
     display: inline-flex; align-items: center; justify-content: center;
     width: 2.5rem; height: 2.5rem; flex: none; overflow: hidden;
-    border-radius: var(--aet-radius-pill);
+    border-radius: var(--aet-radius-avatar);
     background: var(--aet-color-accent-soft);
     color: var(--aet-color-accent);
-    border: var(--aet-border-width) solid var(--aet-color-border);
-    font-weight: var(--aet-weight-semibold);
+    border: var(--aet-border-width) solid var(--aet-color-surface-border);
+    box-shadow: var(--aet-shadow-sm);
+    font-family: var(--aet-font-display);
+    font-weight: var(--aet-type-heading-weight);
+    letter-spacing: var(--aet-type-heading-tracking);
     font-size: var(--aet-size-sm); line-height: 1; user-select: none;
   }
   :host([size="sm"]) .avatar { width: 1.75rem; height: 1.75rem; font-size: var(--aet-size-xs); }

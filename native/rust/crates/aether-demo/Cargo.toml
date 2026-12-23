@@ -1,0 +1,11 @@
+[package]
+name = "aether-demo"
+description = "Janela nativa de prova do AETHER (Rust/eframe): 4 linguagens x dark/light, sem webview"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+aether-native = { path = "../aether-native" }
+eframe.workspace = true
+egui.workspace = true

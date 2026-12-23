@@ -23,7 +23,7 @@ const sourceTags = readdirSync(join(root, 'src/components'))
   .sort();
 
 test('manifesto cobre exatamente os componentes de src/components', () => {
-  assert.equal(sourceTags.length, 23);
+  assert.equal(sourceTags.length, 53);
   assert.deepEqual(manifest.components.map((c) => c.tag).sort(), sourceTags);
   assert.equal(manifest.version, pkg.version,
     'versão do manifesto != package.json — rode node scripts/build-manifest.mjs');

@@ -37,8 +37,10 @@ const styles = /* css */ `
     ${glassSurface('--aet-color-surface-raised', '--aet-effect-surface-raised-opacity')}
     display: flex; gap: var(--aet-space-3); align-items: flex-start;
     padding: var(--aet-space-3) var(--aet-space-4);
-    border: var(--aet-border-width) solid var(--aet-color-border-strong);
-    border-left: calc(var(--aet-border-width) * 4) solid var(--aet-color-info);
+    border: var(--aet-border-width) solid var(--aet-color-surface-border);
+    /* Barra de acento é da linguagem: fio no Minimal/Editorial, bloco no
+       Fun, nenhuma no Glass/MDL (ícone + texto carregam o estado). */
+    border-left: var(--aet-layout-accent-bar-width) solid var(--aet-color-info);
     border-radius: var(--aet-radius-md);
     box-shadow: var(--aet-shadow-md);
     color: var(--aet-color-text);
@@ -60,7 +62,7 @@ const styles = /* css */ `
     transition: color var(--aet-duration-fast) var(--aet-ease-out),
       background-color var(--aet-duration-fast) var(--aet-ease-out);
   }
-  .close:hover { color: var(--aet-color-text); background: var(--aet-color-surface-raised); }
+  .close:hover { color: var(--aet-color-text); background: var(--aet-color-state-hover); }
   .toast.leaving {
     opacity: 0; transform: translateX(var(--aet-space-4));
     transition: opacity var(--aet-duration-normal) var(--aet-ease-out),

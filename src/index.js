@@ -34,14 +34,53 @@ import './components/aet-tooltip.js';
 import './components/aet-toast.js';
 import './components/aet-divider.js';
 import './components/aet-empty-state.js';
+import './components/aet-accordion.js'; // registra aet-accordion + aet-accordion-item
+import './components/aet-avatar-group.js';
+import './components/aet-banner.js';
+import './components/aet-bottom-navigation.js';
+import './components/aet-calendar.js';
+import './components/aet-carousel.js';
+import './components/aet-chip.js';
+import './components/aet-combobox.js';
+import './components/aet-command-palette.js';
+import './components/aet-date-picker.js';
+import './components/aet-drawer.js';
+import './components/aet-dropdown-menu.js';
+import './components/aet-file-upload.js';
+import './components/aet-icon-button.js';
+import './components/aet-list.js'; // registra aet-list + aet-list-item
+import './components/aet-menu.js';
+import './components/aet-number-input.js';
+import './components/aet-popover.js';
+import './components/aet-rating.js';
+import './components/aet-segmented-control.js';
+import './components/aet-slider.js';
+import './components/aet-spinner.js';
+import './components/aet-stepper.js'; // registra aet-stepper + aet-step
+import './components/aet-tag.js';
+import './components/aet-time-picker.js';
+import './components/aet-toggle-group.js';
+import './components/aet-tree.js'; // registra aet-tree + aet-tree-item
+import './components/aet-kbd.js';
+import './components/aet-stat.js';
+import './components/aet-timeline.js'; // registra aet-timeline + aet-timeline-item
 
 export { toast, getToastRegion } from './toast.js';
 
-/** Nomes registrados por este módulo (23 componentes + aet-tab). */
+/** Nomes registrados por este módulo (53 componentes + itens filhos). */
 export const AET_COMPONENTS = [
   'aet-button', 'aet-input', 'aet-textarea', 'aet-select', 'aet-checkbox',
   'aet-switch', 'aet-radio', 'aet-card', 'aet-badge', 'aet-alert',
   'aet-dialog', 'aet-tabs', 'aet-tab', 'aet-table', 'aet-nav',
   'aet-breadcrumb', 'aet-pagination', 'aet-progress', 'aet-skeleton',
   'aet-avatar', 'aet-tooltip', 'aet-toast', 'aet-divider', 'aet-empty-state',
+  'aet-accordion', 'aet-avatar-group', 'aet-banner', 'aet-bottom-navigation',
+  'aet-calendar', 'aet-carousel', 'aet-chip', 'aet-combobox',
+  'aet-command-palette', 'aet-date-picker', 'aet-drawer', 'aet-dropdown-menu',
+  'aet-file-upload', 'aet-icon-button', 'aet-list', 'aet-menu',
+  'aet-number-input', 'aet-popover', 'aet-rating', 'aet-segmented-control',
+  'aet-slider', 'aet-spinner', 'aet-stepper', 'aet-tag',
+  'aet-time-picker', 'aet-toggle-group', 'aet-tree', 'aet-kbd',
+  'aet-stat', 'aet-timeline', 'aet-accordion-item', 'aet-list-item',
+  'aet-step', 'aet-timeline-item', 'aet-tree-item',
 ];

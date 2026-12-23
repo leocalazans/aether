@@ -1,0 +1,9 @@
+[package]
+name = "aether-native"
+description = "AETHER design system para Rust/egui — componentes nativos aet-* sobre os tokens gerados, sem webview"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+egui.workspace = true

@@ -8,7 +8,7 @@
  * - `type=submit|reset` integra com <form> via ElementInternals
  *   (formAssociated); sem suporte, degrada para botão comum.
  */
-import { AetFormElement, define } from '../base.js';
+import { AetFormElement, define, glassSurface, stateLayer } from '../base.js';
 
 const styles = /* css */ `
   :host { display: inline-block; }
@@ -19,15 +19,31 @@ const styles = /* css */ `
     padding: var(--aet-control-padding-y) var(--aet-control-padding-x);
     border: var(--aet-border-width) solid transparent;
     border-radius: var(--aet-radius-md);
-    font-weight: var(--aet-weight-semibold);
+    font-family: var(--aet-font-display);
+    font-weight: var(--aet-type-button-weight);
+    letter-spacing: var(--aet-type-button-tracking);
+    text-transform: var(--aet-type-button-transform);
     line-height: var(--aet-leading-tight);
     cursor: pointer; user-select: none; white-space: nowrap;
+    box-shadow: var(--aet-shadow-sm);
     transition: background-color var(--aet-duration-fast) var(--aet-ease-out),
       border-color var(--aet-duration-fast) var(--aet-ease-out),
       color var(--aet-duration-fast) var(--aet-ease-out),
+      box-shadow var(--aet-duration-fast) var(--aet-ease-out),
       transform var(--aet-duration-fast) var(--aet-ease-spring);
   }
-  button:active:not(:disabled) { transform: translateY(1px); }
+  /* Press é assinatura: o bloco do Fun afunda na sombra dura que colapsa,
+     o vidro comprime (scale), o MDL só escurece o state layer, o Minimal
+     não se move. Quem decide são os tokens de motion/shadow. */
+  button:hover:not(:disabled) {
+    transform: translate(var(--aet-motion-hover-x), var(--aet-motion-hover-y));
+    box-shadow: var(--aet-shadow-hover);
+  }
+  button:active:not(:disabled) {
+    transform: translate(var(--aet-motion-press-x), var(--aet-motion-press-y))
+      scale(var(--aet-motion-press-scale));
+    box-shadow: var(--aet-shadow-pressed);
+  }
   :host([size="sm"]) button {
     min-height: var(--aet-control-height-sm);
     font-size: var(--aet-size-sm); border-radius: var(--aet-radius-sm);
@@ -36,37 +52,63 @@ const styles = /* css */ `
     min-height: var(--aet-control-height-lg);
     font-size: var(--aet-size-lg); border-radius: var(--aet-radius-lg);
   }
-  /* primary (padrão) */
-  button { background: var(--aet-color-accent); color: var(--aet-color-on-accent); }
-  button:hover:not(:disabled) { background: var(--aet-color-accent-hover); }
-  button:active:not(:disabled) { background: var(--aet-color-accent-active); }
+  /* primary (padrão): borda da linguagem (rim de vidro / traço do bloco) */
+  button {
+    background: var(--aet-color-accent); color: var(--aet-color-on-accent);
+    border-color: var(--aet-color-button-border);
+  }
+  button:hover:not(:disabled) {
+    background-color: var(--aet-color-accent-hover);
+    background-image: ${stateLayer('--aet-color-state-hover')};
+  }
+  button:active:not(:disabled) {
+    background-color: var(--aet-color-accent-active);
+    background-image: ${stateLayer('--aet-color-state-pressed')};
+  }
+  /* secondary: superfície material (vidro translúcido no Glass, bloco no
+     Fun, tonal no MDL, fio no Minimal) */
   :host([variant="secondary"]) button {
-    background: var(--aet-color-surface-raised);
+    ${glassSurface('--aet-color-surface-raised', '--aet-effect-surface-raised-opacity')}
     color: var(--aet-color-text);
     border-color: var(--aet-color-border-strong);
-    box-shadow: var(--aet-shadow-sm);
   }
   :host([variant="secondary"]) button:hover:not(:disabled) {
+    ${glassSurface('--aet-color-surface-raised', '--aet-effect-surface-raised-opacity',
+      '--aet-effect-highlight-hover-opacity')}
     border-color: var(--aet-color-accent); color: var(--aet-color-accent);
+  }
+  :host([variant="secondary"]) button:active:not(:disabled) {
+    background-image: ${stateLayer('--aet-color-state-pressed')};
   }
   :host([variant="ghost"]) button {
     background: transparent; color: var(--aet-color-accent);
+    border-color: transparent; box-shadow: none;
   }
+  /* Ghost: accent sobre accent-soft é o par provado AA — sem state layer
+     por cima (o véu derrubaria o contraste em vários modos). */
   :host([variant="ghost"]) button:hover:not(:disabled) {
     background: var(--aet-color-accent-soft);
+    box-shadow: none; transform: none;
+  }
+  :host([variant="ghost"]) button:active:not(:disabled) {
+    background: var(--aet-color-accent-soft);
+    box-shadow: none;
   }
   :host([variant="danger"]) button {
     background: var(--aet-color-danger); color: var(--aet-color-on-danger);
+    border-color: var(--aet-color-button-border);
   }
   :host([variant="danger"]) button:hover:not(:disabled) {
-    background: var(--aet-color-danger);
-    box-shadow: var(--aet-shadow-md);
+    background-color: var(--aet-color-danger);
+    background-image: ${stateLayer('--aet-color-state-hover')};
   }
   button:disabled {
     background: var(--aet-color-disabled-bg);
+    background-image: none;
     color: var(--aet-color-disabled-text);
     border-color: transparent; box-shadow: none;
     cursor: not-allowed; opacity: var(--aet-opacity-disabled);
+    transform: none;
   }
   .spinner {
     display: none; flex: none;
@@ -77,7 +119,7 @@ const styles = /* css */ `
   :host([loading]) .spinner { display: inline-block; }
   @keyframes aet-spin { to { transform: rotate(360deg); } }
   @media (forced-colors: active) {
-    button { border-color: ButtonText; forced-color-adjust: none; }
+    button { border-color: ButtonText; forced-color-adjust: none; box-shadow: none; }
     button:disabled { color: GrayText; border-color: GrayText; }
   }
 `;

@@ -21,9 +21,9 @@ const styles = /* css */ `
   :host { display: contents; }
   dialog {
     ${glassSurface()}
-    border: var(--aet-border-width) solid var(--aet-color-border-strong);
+    border: var(--aet-border-width) solid var(--aet-color-surface-border);
     border-radius: var(--aet-radius-lg);
-    box-shadow: var(--aet-shadow-md);
+    box-shadow: var(--aet-shadow-card);
     color: var(--aet-color-text);
     padding: 0; max-width: min(32rem, calc(100vw - var(--aet-space-8)));
     width: 100%;
@@ -31,16 +31,18 @@ const styles = /* css */ `
   dialog::backdrop {
     background: var(--aet-color-overlay);
     -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px))
-      saturate(var(--aet-effect-saturate, 1));
+      saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
     backdrop-filter: blur(var(--aet-effect-blur, 0px))
-      saturate(var(--aet-effect-saturate, 1));
+      saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
   }
-  dialog[open] { animation: aet-dialog-in var(--aet-duration-normal) var(--aet-ease-spring); }
+  dialog[open] { animation: aet-dialog-in var(--aet-duration-slow) var(--aet-ease-spring); }
   @keyframes aet-dialog-in {
     from { opacity: 0; transform: translateY(var(--aet-space-2)) scale(0.98); }
     to { opacity: 1; transform: none; }
   }
-  .header, .body, .footer { padding: var(--aet-space-4) var(--aet-space-6); }
+  .header, .body, .footer {
+    padding: var(--aet-layout-card-pad-y) var(--aet-layout-card-pad-x);
+  }
   .header { padding-bottom: 0; font-family: var(--aet-font-display); }
   .footer {
     padding-top: 0; display: flex; gap: var(--aet-space-2);
@@ -48,7 +50,10 @@ const styles = /* css */ `
   }
   ::slotted(h1), ::slotted(h2), ::slotted(h3) {
     margin: 0; font-family: var(--aet-font-display);
-    font-size: var(--aet-size-xl); line-height: var(--aet-leading-tight);
+    font-size: calc(var(--aet-size-xl) * var(--aet-type-heading-scale));
+    font-weight: var(--aet-type-heading-weight);
+    letter-spacing: var(--aet-type-heading-tracking);
+    line-height: var(--aet-leading-tight);
   }
   @media (forced-colors: active) {
     dialog { border-color: CanvasText; }

@@ -45,3 +45,23 @@ disciplina do material, não de achatar a superfície.
 `data-aether-language="glass"` combina com `data-aether-theme="dark|light"` e
 `data-aether-density="comfortable|compact"`. O modo expressivo (`data-aether-mode`)
 não afeta o Glass — é exclusivo do Fun.
+
+## Sistema (tokens)
+
+Vidro de verdade, não card translúcido — tudo em token, sem ramo no componente:
+
+- **Geometria**: cantos contínuos (raio lg 24px), controles e itens de menu em
+  cápsula, avatar circular.
+- **Material**: superfícies translúcidas em camadas sobre profundidade colorida,
+  refração simulada (blur 28px + saturate ~2 + brightness), rim especular
+  completo (topo/lateral/base nos insets de `shadow.*`) e sheen diagonal
+  (`effect.highlight-opacity`) que acende em hover. O único gradiente permitido
+  é a luz no próprio material.
+- **Tipografia**: display contido (700, tracking −0.02em), eyebrow em caixa alta
+  espaçada, botão em caixa normal.
+- **Motion**: fluido (180–320ms, curva longa), hover levanta 3px e acende o
+  especular, press comprime (scale 0.98) em vez de transladar.
+- **Navegação**: cápsula de vidro flutuante; item atual é pílula acesa com rim e
+  sombra própria — **sem barra lateral**. Tabs e paginação falam a mesma língua.
+- **Fallbacks**: sem `backdrop-filter`, com transparência reduzida ou
+  forced-colors, o vidro vira superfície sólida (tokens de efeito zerados).

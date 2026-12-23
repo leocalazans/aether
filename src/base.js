@@ -2,9 +2,10 @@
  * AETHER — base compartilhada dos Web Components `aet-*`.
  *
  * Regras do sistema (válidas para todo componente):
- * - Só tokens semânticos `--aet-*` (definidos em tokens/aether.css por outra
- *   frente). Nenhum hex/rgb literal em src/ — temperamento por linguagem
- *   (glass/fun/mdl/minimal), tema e densidade chegam pelos tokens.
+ * - Só tokens semânticos `--aet-*` (definidos em tokens/aether.css).
+ *   Nenhum hex/rgb literal em src/ — cada linguagem é um sistema completo
+ *   em tokens (geometria, material, tipografia, motion, ritmo, navegação)
+ *   e chega aqui só por custom properties: nenhum ramo por linguagem.
  * - Shadow DOM aberto; custom properties herdam através do shadow, então
  *   trocar linguagem/tema no ancestral re-tematiza tudo sem JS.
  * - Foco visível, reduced-motion e forced-colors tratados aqui uma vez.
@@ -14,7 +15,7 @@
 export const baseStyles = /* css */ `
   :host {
     box-sizing: border-box;
-    font-family: var(--aet-font-sans);
+    font-family: var(--aet-font-body, var(--aet-font-sans));
     font-size: var(--aet-size-md);
     line-height: var(--aet-leading-normal);
     color: var(--aet-color-text);
@@ -22,8 +23,12 @@ export const baseStyles = /* css */ `
   :host([hidden]) { display: none !important; }
   *, *::before, *::after { box-sizing: inherit; }
   :focus-visible {
-    outline: 2px solid var(--aet-color-focus);
-    outline-offset: 2px;
+    outline: var(--aet-border-focus-width, 2px) solid var(--aet-color-focus);
+    outline-offset: var(--aet-border-focus-offset, 2px);
+  }
+  ::selection {
+    background: var(--aet-color-accent-soft);
+    color: var(--aet-color-text);
   }
   button, input, select, textarea { font: inherit; color: inherit; }
   @media (prefers-reduced-motion: reduce) {
@@ -39,33 +44,55 @@ export const baseStyles = /* css */ `
 `;
 
 /**
- * Superfície "vidro líquido": fundo translúcido (color-mix com a opacidade
- * do token de efeito) + backdrop blur+saturate. Só o Glass tem opacidade
- * < 1 e blur/saturate ativos; nas demais linguagens os tokens são sólidos/
- * neutros e isto degrada para superfície comum, sem ramo por linguagem.
- * A borda especular (hairline clara) e os highlights inset vêm dos tokens
- * --aet-color-border* e --aet-shadow-* do Glass — o componente só declara
- * border/box-shadow com esses tokens, como sempre.
- * Fallbacks: fundo sólido antes do color-mix (sem color-mix, fica sólido);
+ * Superfície material da linguagem. No Glass é vidro líquido de verdade:
+ * fundo translúcido (color-mix com a opacidade do token de efeito) +
+ * refração simulada (backdrop blur + saturate + brightness) + sheen
+ * especular diagonal (gradiente da cor specular com a força do token de
+ * highlight) — a luz pegando na superfície. O rim especular das bordas
+ * vem dos insets de --aet-shadow-* e da hairline --aet-color-surface-border.
+ * Nas demais linguagens opacidade=1, blur=0 e highlight=0: degrada para
+ * superfície sólida comum, sem ramo por linguagem.
+ * Fallbacks: fundo sólido antes das camadas (sem color-mix, fica sólido);
  * sem backdrop-filter, com prefers-reduced-transparency ou forced-colors,
  * tokens/aether.css zera o efeito e volta as opacidades a 1 (sólido).
  * Uso: ${glassSurface()} ou ${glassSurface('--aet-color-surface-raised',
- * '--aet-effect-surface-raised-opacity')}.
+ * '--aet-effect-surface-raised-opacity')}; em hover, passe
+ * '--aet-effect-highlight-hover-opacity' como terceiro argumento para o
+ * especular acender junto com --aet-shadow-hover.
  */
 export function glassSurface(
   color = '--aet-color-surface',
   opacity = '--aet-effect-surface-opacity',
+  highlight = '--aet-effect-highlight-opacity',
 ) {
   return /* css */ `
   background: var(${color});
-  background: color-mix(in srgb,
-    var(${color}) calc(var(${opacity}, 1) * 100%),
-    transparent);
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--aet-color-specular)
+        calc(var(${highlight}, 0) * 100%), transparent),
+      transparent 46%),
+    color-mix(in srgb,
+      var(${color}) calc(var(${opacity}, 1) * 100%),
+      transparent);
   -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px))
-    saturate(var(--aet-effect-saturate, 1));
+    saturate(var(--aet-effect-saturate, 1))
+    brightness(var(--aet-effect-brightness, 1));
   backdrop-filter: blur(var(--aet-effect-blur, 0px))
-    saturate(var(--aet-effect-saturate, 1));
+    saturate(var(--aet-effect-saturate, 1))
+    brightness(var(--aet-effect-brightness, 1));
 `;
+}
+
+/**
+ * State layer: véu translúcido da linguagem sobre a cor base (hover/
+ * pressed sem trocar a cor — é assim que MDL e Glass respondem; no Fun o
+ * véu é fraco porque quem responde é a sombra dura + o deslocamento).
+ * Uso como background-image sobre um background-color já declarado:
+ *   background-image: ${stateLayer('--aet-color-state-hover')};
+ */
+export function stateLayer(color = '--aet-color-state-hover') {
+  return `linear-gradient(var(${color}), var(${color}))`;
 }
 
 /** Registra um elemento uma única vez (importar src/index.js 2x é seguro). */

@@ -12,8 +12,10 @@ const styles = /* css */ `
   .divider {
     display: flex; align-items: center; gap: var(--aet-space-3);
     color: var(--aet-color-text-muted);
-    font-size: var(--aet-size-xs); font-weight: var(--aet-weight-medium);
-    letter-spacing: var(--aet-tracking-wide); text-transform: uppercase;
+    font-family: var(--aet-font-display);
+    font-size: var(--aet-size-xs); font-weight: var(--aet-type-label-weight);
+    letter-spacing: var(--aet-type-label-tracking);
+    text-transform: var(--aet-type-label-transform);
   }
   .line {
     flex: 1; border: none; margin: 0;

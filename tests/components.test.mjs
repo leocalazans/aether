@@ -41,8 +41,8 @@ function mount(html) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-test('registra os 23 componentes + aet-tab', () => {
-  assert.equal(AET_COMPONENTS.length, 24);
+test('registra todos os componentes + itens filhos', () => {
+  assert.equal(AET_COMPONENTS.length, 59);
   for (const name of AET_COMPONENTS) {
     assert.ok(customElements.get(name), `${name} não registrado`);
   }

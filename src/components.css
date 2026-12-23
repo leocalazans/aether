@@ -13,29 +13,39 @@
 
 /* ---------- hosts ---------- */
 aet-button, aet-checkbox, aet-switch, aet-radio, aet-badge, aet-avatar,
-aet-tooltip {
+aet-tooltip, aet-icon-button, aet-chip, aet-tag, aet-spinner, aet-kbd,
+aet-avatar-group, aet-segmented-control, aet-toggle-group, aet-rating,
+aet-popover, aet-dropdown-menu {
   display: inline-block;
   font-family: var(--aet-font-sans);
   color: var(--aet-color-text);
 }
 aet-input, aet-textarea, aet-select, aet-card, aet-alert, aet-tabs,
 aet-table, aet-nav, aet-breadcrumb, aet-pagination, aet-progress,
-aet-skeleton, aet-divider, aet-empty-state {
+aet-skeleton, aet-divider, aet-empty-state, aet-accordion, aet-banner,
+aet-bottom-navigation, aet-calendar, aet-carousel, aet-combobox,
+aet-date-picker, aet-file-upload, aet-list, aet-menu, aet-number-input,
+aet-slider, aet-stat, aet-stepper, aet-time-picker, aet-timeline, aet-tree {
   display: block;
   font-family: var(--aet-font-sans);
   color: var(--aet-color-text);
 }
 aet-tab { display: block; }
 aet-tab[hidden] { display: none; }
-aet-dialog { display: contents; }
+aet-dialog, aet-drawer, aet-command-palette { display: contents; }
+aet-accordion-item, aet-list-item, aet-step, aet-timeline-item,
+aet-tree-item { display: block; }
 
 /* Foco visível também nos filhos focáveis do light DOM. */
 aet-nav a:focus-visible,
 aet-breadcrumb a:focus-visible,
 aet-table a:focus-visible,
-aet-card a:focus-visible {
-  outline: 2px solid var(--aet-color-focus);
-  outline-offset: 2px;
+aet-card a:focus-visible,
+aet-bottom-navigation a:focus-visible,
+aet-menu button:focus-visible,
+aet-menu a:focus-visible {
+  outline: var(--aet-border-focus-width, 2px) solid var(--aet-color-focus);
+  outline-offset: var(--aet-border-focus-offset, 2px);
 }
 
 /* ---------- aet-table: a <table> real do autor ---------- */
@@ -48,7 +58,8 @@ aet-table table {
 aet-table caption {
   text-align: left;
   padding: var(--aet-space-3) var(--aet-space-4);
-  font-weight: var(--aet-weight-semibold);
+  font-weight: var(--aet-type-heading-weight);
+  letter-spacing: var(--aet-type-heading-tracking);
   font-family: var(--aet-font-display);
 }
 aet-table th,
@@ -65,17 +76,23 @@ aet-table thead th {
     var(--aet-color-surface-raised)
       calc(var(--aet-effect-surface-raised-opacity, 1) * 100%),
     transparent);
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px))
+    saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
+  backdrop-filter: blur(var(--aet-effect-blur, 0px))
+    saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
   color: var(--aet-color-text-muted);
   font-size: var(--aet-size-xs);
-  font-weight: var(--aet-weight-semibold);
-  letter-spacing: var(--aet-tracking-wide);
-  text-transform: uppercase;
+  font-weight: var(--aet-type-label-weight);
+  letter-spacing: var(--aet-type-label-tracking);
+  text-transform: var(--aet-type-label-transform);
   white-space: nowrap;
 }
 aet-table tbody tr {
   transition: background-color var(--aet-duration-fast) var(--aet-ease-out);
 }
-aet-table tbody tr:hover { background: var(--aet-color-accent-soft); }
+aet-table tbody tr:hover {
+  background-image: linear-gradient(var(--aet-color-state-hover), var(--aet-color-state-hover));
+}
 aet-table tbody tr:last-child td { border-bottom: none; }
 aet-table[striped] tbody tr:nth-child(even) {
   background: var(--aet-color-surface-raised);
@@ -85,7 +102,7 @@ aet-table[striped] tbody tr:nth-child(even) {
     transparent);
 }
 aet-table[striped] tbody tr:nth-child(even):hover {
-  background: var(--aet-color-accent-soft);
+  background-image: linear-gradient(var(--aet-color-state-hover), var(--aet-color-state-hover));
 }
 aet-table[compact] th,
 aet-table[compact] td {
@@ -94,32 +111,69 @@ aet-table[compact] td {
 }
 aet-table td a { color: var(--aet-color-link); }
 
-/* ---------- aet-nav: links filhos ---------- */
+/* ---------- aet-nav: links filhos ----------
+ * Cada linguagem tem o seu menu (tokens nav/layout/color/shadow/motion):
+ * Glass — item em cápsula; atual é pílula de vidro com rim especular e
+ *   sombra própria, SEM barra lateral.
+ * Fun — item em bloco; atual preenchido de accent, traço grosso e sombra
+ *   dura; hover desliza contra a sombra; press afunda nela.
+ * MDL — item em pílula tonal; hover/pressed são state layers, atual é
+ *   fundo tonal accent-soft; sem borda, sem sombra, sem barra.
+ * Minimal — sem caixa: texto, espaço e um fio de 2px no item atual
+ *   (a única linguagem com indicador lateral — e é um fio, não uma barra).
+ * Editorial (modo do Fun) segue a lógica do fio, como índice de revista.
+ */
 aet-nav a {
   display: flex;
   align-items: center;
   gap: var(--aet-space-2);
-  padding: var(--aet-control-padding-y) var(--aet-control-padding-x);
-  min-height: var(--aet-control-height-md);
-  border-radius: var(--aet-radius-md);
+  padding: var(--aet-control-padding-y) var(--aet-layout-nav-item-pad-x);
+  min-height: var(--aet-layout-nav-item-height);
+  border: var(--aet-nav-item-border-width) solid transparent;
+  border-radius: var(--aet-nav-item-radius);
   color: var(--aet-color-text-muted);
-  font-weight: var(--aet-weight-medium);
+  font-family: var(--aet-font-display);
+  font-weight: var(--aet-type-nav-weight);
+  letter-spacing: var(--aet-type-nav-tracking);
   text-decoration: none;
   transition: background-color var(--aet-duration-fast) var(--aet-ease-out),
-    color var(--aet-duration-fast) var(--aet-ease-out);
+    border-color var(--aet-duration-fast) var(--aet-ease-out),
+    color var(--aet-duration-fast) var(--aet-ease-out),
+    box-shadow var(--aet-duration-fast) var(--aet-ease-out),
+    transform var(--aet-duration-fast) var(--aet-ease-spring);
 }
 aet-nav a:hover {
-  background: var(--aet-color-accent-soft);
+  background: var(--aet-color-nav-hover-bg);
+  border-color: var(--aet-color-nav-item-border-hover);
   color: var(--aet-color-text);
+  transform: translate(var(--aet-motion-hover-x), var(--aet-motion-hover-y));
+}
+aet-nav a:active {
+  background-image: linear-gradient(var(--aet-color-state-pressed), var(--aet-color-state-pressed));
+  transform: translate(var(--aet-motion-press-x), var(--aet-motion-press-y))
+    scale(var(--aet-motion-press-scale));
 }
 aet-nav a[aria-current="page"] {
-  background: var(--aet-color-accent-soft);
-  color: var(--aet-color-accent);
-  font-weight: var(--aet-weight-semibold);
-  box-shadow: inset calc(var(--aet-border-width) * 3) 0 0 var(--aet-color-accent);
+  background: var(--aet-color-nav-current-bg);
+  border-color: var(--aet-color-nav-current-border);
+  color: var(--aet-color-nav-current-text);
+  font-weight: var(--aet-weight-bold);
+  box-shadow:
+    inset var(--aet-nav-indicator-width) 0 0 var(--aet-color-nav-indicator),
+    var(--aet-shadow-nav-current);
+}
+aet-nav a[aria-current="page"]:hover {
+  background: var(--aet-color-nav-current-bg);
+  background-image: linear-gradient(var(--aet-color-state-hover), var(--aet-color-state-hover));
+  color: var(--aet-color-nav-current-text);
+}
+aet-nav[layout="topbar"] a {
+  min-height: var(--aet-control-height-md);
 }
 aet-nav[layout="topbar"] a[aria-current="page"] {
-  box-shadow: inset 0 calc(var(--aet-border-width) * -3) 0 var(--aet-color-accent);
+  box-shadow:
+    inset 0 calc(var(--aet-nav-indicator-width) * -1) 0 var(--aet-color-nav-indicator),
+    var(--aet-shadow-nav-current);
 }
 
 /* ---------- aet-breadcrumb: ol > li > a ---------- */
@@ -145,10 +199,20 @@ aet-breadcrumb li + li::before {
 }
 aet-breadcrumb a {
   color: var(--aet-color-link);
+  font-weight: var(--aet-type-nav-weight);
+  letter-spacing: var(--aet-type-nav-tracking);
   text-decoration: none;
   border-radius: var(--aet-radius-sm);
+  padding: var(--aet-space-1) var(--aet-space-2);
+  transition: background-color var(--aet-duration-fast) var(--aet-ease-out),
+    color var(--aet-duration-fast) var(--aet-ease-out);
 }
-aet-breadcrumb a:hover { text-decoration: underline; }
+aet-breadcrumb a:hover {
+  background: var(--aet-color-state-hover);
+  color: var(--aet-color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 aet-breadcrumb a[aria-current="page"] {
   color: var(--aet-color-text);
   font-weight: var(--aet-weight-semibold);
@@ -161,6 +225,9 @@ aet-breadcrumb a[aria-current="page"] {
 }
 @media (forced-colors: active) {
   aet-table th, aet-table td { border-bottom-color: CanvasText; }
-  aet-nav a[aria-current="page"] { box-shadow: inset 3px 0 0 Highlight; }
+  aet-nav a[aria-current="page"] {
+    box-shadow: inset 3px 0 0 Highlight;
+    border-color: Highlight;
+  }
   aet-breadcrumb li + li::before { color: CanvasText; }
 }

@@ -34,16 +34,25 @@ densidade como eixos ortogonais. Tokens DTCG + Web Components `aet-*`. Origem e 
    `data-aether-mode` (cartoon/editorial/geometric/pop — só afeta o Fun),
    `data-aether-theme` (dark/light), `data-aether-density` (comfortable/compact).
    Linguagem não é tema; não misture os eixos.
-6. **Recusas por linguagem são lei local.** Glass: um efeito só, contido (sem
-   gradiente/glow/sombra colorida). Fun: expressivo, nunca infantil, tom direto em
-   fluxo crítico. MDL: inspirado no Material, sem copiar. Minimal: monocromático,
+6. **Recusas por linguagem são lei local.** Glass: um material só, contido — o
+   único gradiente é a luz no vidro (sheen/rim especular); sem glow nem sombra
+   colorida decorativa. Fun: expressivo, nunca infantil, tom direto em fluxo
+   crítico. MDL: inspirado no Material, sem copiar. Minimal: monocromático,
    sem cor decorativa, sem vazio que remove informação.
+6b. **Linguagem é sistema, não máscara.** Cada linguagem (e modo do Fun) define em
+   tokens geometria, borda, elevação/material, tipografia (peso/tracking/caixa),
+   motion (duração/curva/press/hover), ritmo e tratamento de navegação
+   (`nav.*`/`layout.*`/`type.*`/`motion.*`). Componente consome o papel, sem ramo
+   por linguagem. Menu não tem barra lateral genérica: Glass/Fun/MDL marcam o
+   item atual por fundo (pílula de vidro, bloco, tonal); Minimal/Editorial, por
+   fio de 2px. Trocar só a cor de uma linguagem é regressão.
 7. **Token novo exige** papel semântico nomeável, uso real, contraste verificado nos
    temas e entrada no `CHANGELOG.md`. Token órfão sai no próximo minor. Renomear
    token/atributo publicado exige major — é contrato público.
-8. **Escalas fechadas.** Espaço base 4px (não existe 13px); movimento de feedback 120–200ms
-   ease-out (`duration-slow` 320ms só para superfície grande/dialog, nunca para
-   fazer o usuário esperar feedback). Se falta um degrau, o layout está errado, não a escala.
+8. **Escalas fechadas.** Espaço base 4px (não existe 13px); movimento de feedback
+   120–200ms na curva da linguagem (`duration-normal` ≤ 280ms, `duration-slow`
+   ≤ 320ms só para superfície grande/dialog, nunca para fazer o usuário esperar
+   feedback). Se falta um degrau, o layout está errado, não a escala.
 
 ## Proibido
 

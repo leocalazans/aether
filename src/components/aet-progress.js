@@ -10,15 +10,20 @@ const styles = /* css */ `
   :host { display: block; }
   .row { display: flex; align-items: center; gap: var(--aet-space-3); }
   .track {
-    flex: 1; height: var(--aet-space-2); overflow: hidden;
-    background: var(--aet-color-surface-raised);
-    border: var(--aet-border-width) solid var(--aet-color-border);
-    border-radius: var(--aet-radius-pill);
+    flex: 1; height: var(--aet-layout-progress-height); overflow: hidden;
+    background: var(--aet-color-surface-sunken);
+    border: var(--aet-border-width) solid var(--aet-color-surface-border);
+    border-radius: var(--aet-radius-sm);
+    box-shadow: var(--aet-shadow-inset);
   }
   .bar {
     height: 100%; width: 0;
     background: var(--aet-color-accent);
-    border-radius: var(--aet-radius-pill);
+    background-image: linear-gradient(180deg,
+      color-mix(in srgb, var(--aet-color-specular)
+        calc(var(--aet-effect-highlight-opacity) * 100%), transparent),
+      transparent 60%);
+    border-radius: var(--aet-radius-sm);
     transition: width var(--aet-duration-normal) var(--aet-ease-out);
   }
   :host([variant="success"]) .bar { background: var(--aet-color-success); }

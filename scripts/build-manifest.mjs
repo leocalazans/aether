@@ -82,11 +82,13 @@ function extract(source) {
 const BOOLEAN_ATTRS = new Set([
   'checked', 'disabled', 'required', 'readonly', 'multiple', 'loading',
   'dismissible', 'dot', 'elevated', 'interactive', 'open', 'persistent',
-  'indeterminate', 'hide-value', 'striped', 'compact',
+  'indeterminate', 'hide-value', 'striped', 'compact', 'removable', 'loop',
+  'free', 'pressed', 'clickable', 'show-value',
 ]);
 const NUMBER_ATTRS = new Set([
   'total', 'current', 'value', 'max', 'min', 'step', 'rows', 'lines',
-  'maxlength', 'minlength', 'duration', 'selected',
+  'maxlength', 'minlength', 'duration', 'selected', 'index', 'autoplay',
+  'first-day', 'max-size',
 ]);
 
 const ATTR_DESCRIPTIONS = {
@@ -106,6 +108,22 @@ const ATTR_DESCRIPTIONS = {
 };
 
 const COMPONENTS = {
+  'aet-accordion': {
+    name: 'Accordion', category: 'layout',
+    description: 'APG accordion: children are <aet-accordion-item label="…"> panels whose headers are buttons (aria-expanded/aria-controls) controlling role="region" panels. Without `multiple`, opening one item closes the others. ArrowUp/ArrowDown move between headers, Home/End jump to the ends.',
+    childElement: {
+      tag: 'aet-accordion-item',
+      description: 'One collapsible panel inside aet-accordion; its default slot is the panel content.',
+      attributes: ['label', 'expanded', 'disabled'],
+    },
+    childAttributes: ['expanded', 'disabled'],
+    childProperties: ['expanded'],
+    events: { 'aet-toggle': 'detail { index, expanded } when an item opens or closes.' },
+    slots: { default: '<aet-accordion-item> panels.' },
+    example: '<aet-accordion label="Service details">\n  <aet-accordion-item label="Engine" expanded>Oil and filter replaced.</aet-accordion-item>\n  <aet-accordion-item label="Brakes">Pads at 40% — recheck in 5,000 km.</aet-accordion-item>\n</aet-accordion>',
+    do: ['Keep item labels short and scannable; expand the item users need first.', 'Add `multiple` only when comparing sections side by side matters.'],
+    dont: ["Don't hide essential content or required form fields inside a collapsed item.", "Don't use an accordion as page navigation — use aet-nav or aet-tabs."],
+  },
   'aet-alert': {
     name: 'Alert', category: 'feedback',
     description: 'Inline status message with icon + text. `danger` renders role="alert", other variants role="status". Dismissing emits a cancelable `aet-close`.',
@@ -125,6 +143,15 @@ const COMPONENTS = {
     do: ['Always pass `name` so initials and alt text exist even if the image fails.'],
     dont: ["Don't use avatar as a button; wrap it in a real link/button with its own label."],
   },
+  'aet-avatar-group': {
+    name: 'Avatar Group', category: 'data',
+    description: 'Overlapping stack of <aet-avatar> children (role="group" with `label`). Beyond `max`, extra avatars hide behind a "+N" overflow badge whose aria-label comes from `overflow-label` ("{count} more" by default). Group `size` applies to avatars that do not declare their own.',
+    extraEnums: { size: ['sm', 'md', 'lg'] },
+    slots: { default: '<aet-avatar> children.' },
+    example: '<aet-avatar-group max="3" size="sm" label="Workshop team">\n  <aet-avatar name="Ana Souza"></aet-avatar>\n  <aet-avatar name="Bruno Lima"></aet-avatar>\n  <aet-avatar name="Carla Reis"></aet-avatar>\n  <aet-avatar name="Diego Melo"></aet-avatar>\n</aet-avatar-group>',
+    do: ['Always set `label` naming the group, and `name` on every avatar.', 'Set `max` so the stack never overflows its container.'],
+    dont: ["Don't rely on the stack alone to identify people — pair it with names in text when identity matters.", "Don't put interactive elements inside the group; link the whole group instead."],
+  },
   'aet-badge': {
     name: 'Badge', category: 'feedback',
     description: 'Small status label. Meaning lives in the text; color is reinforcement only. `dot` adds a status dot.',
@@ -133,6 +160,25 @@ const COMPONENTS = {
     example: '<aet-badge variant="success" dot>Active</aet-badge>',
     do: ['Write the status as text ("Active", "Overdue"), not just a color.'],
     dont: ["Don't put long sentences or interactive elements inside a badge."],
+  },
+  'aet-banner': {
+    name: 'Banner', category: 'feedback',
+    description: 'Page/section-level notice strip above the content — wider and more persistent than aet-alert. `danger` renders role="alert", other variants role="status". `dismissible` shows a close button emitting a cancelable `aet-close`; the banner removes itself unless preventDefault() is called.',
+    defaults: { variant: 'info' },
+    events: { 'aet-close': 'Fired on dismiss; detail { variant }. preventDefault() keeps the banner.' },
+    slots: { default: 'Message content.', action: 'Optional action (usually aet-button).' },
+    example: '<aet-banner variant="warning" title="Scheduled maintenance" dismissible>\n  The shop closes early on Friday.\n  <aet-button slot="action" variant="secondary">See hours</aet-button>\n</aet-banner>',
+    do: ['Reserve banners for page-wide state (maintenance, plan limits, outages).', 'Give one clear action in the action slot when the user can resolve it.'],
+    dont: ["Don't use a banner for a local form error — use aet-alert or the field error.", "Don't stack several banners; merge them or pick the most important."],
+  },
+  'aet-bottom-navigation': {
+    name: 'Bottom Navigation', category: 'navigation',
+    description: 'Mobile bottom navigation bar. Children are real light-DOM <a> links (or <button>s) with touch-sized targets; mark the current destination with aria-current="page". Clicking emits `aet-change` without canceling navigation.',
+    events: { 'aet-change': 'detail { index, href } on item click; navigation is not prevented.' },
+    slots: { default: 'Real <a> links (icon + text label), aria-current="page" on the current one.' },
+    example: '<aet-bottom-navigation label="Main">\n  <a href="/" aria-current="page"><span aria-hidden="true">⌂</span>Home</a>\n  <a href="/orders"><span aria-hidden="true">▤</span>Orders</a>\n  <a href="/customers"><span aria-hidden="true">☺</span>Customers</a>\n</aet-bottom-navigation>',
+    do: ['Keep 3–5 top-level destinations, each with a visible text label next to the icon.', 'Set `label` and aria-current="page" so the landmark and current item are announced.'],
+    dont: ["Don't use it as the only navigation on desktop layouts — pair with aet-nav.", "Don't put actions like Save here; it is navigation, not a toolbar."],
   },
   'aet-breadcrumb': {
     name: 'Breadcrumb', category: 'navigation',
@@ -154,6 +200,21 @@ const COMPONENTS = {
     do: ['One primary button per view/section; secondary/ghost for the rest.', 'Use `loading` for async actions instead of disabling without feedback.'],
     dont: ["Don't use a button for navigation — use a link styled by context (aet-nav) or a plain <a>.", "Don't invent variants (e.g. variant=\"outline\"); only primary/secondary/ghost/danger exist."],
   },
+  'aet-calendar': {
+    name: 'Calendar', category: 'data',
+    description: 'APG monthly calendar (role="grid"), form-associated. `value`/`min`/`max` are ISO dates (YYYY-MM-DD); month and weekday names come from Intl in `locale` (default: document lang). Keyboard: arrows move by day/week, Home/End week bounds, PageUp/PageDown month (Shift = year).',
+    defaults: { 'first-day': 0 },
+    attrTypes: { value: 'string', min: 'string', max: 'string' },
+    extraProperties: ['name', 'required', 'disabled', 'form'],
+    events: {
+      'aet-change': 'detail { value } with the ISO date when a day is selected.',
+      input: 'Native, composed; host.value already synced.',
+      change: 'Native, composed; host.value already synced.',
+    },
+    example: '<aet-calendar label="Service date" name="date" value="2026-12-23" min="2026-12-01" locale="en-US"></aet-calendar>',
+    do: ['Use min/max to block unbookable dates instead of validating after selection.', 'Set `locale`/`first-day` to match the user, not the server.'],
+    dont: ["Don't use the full calendar when a typed date is faster — that is aet-date-picker.", "Don't pass localized date strings as value; it is always ISO."],
+  },
   'aet-card': {
     name: 'Card', category: 'layout',
     description: 'Surface container with header/footer slots. `elevated` raises the shadow; `interactive` highlights on hover/focus-within for cards containing a link/button.',
@@ -161,6 +222,16 @@ const COMPONENTS = {
     example: '<aet-card elevated>\n  <h3 slot="header">Order #42</h3>\n  <p>Brake service — due Friday.</p>\n  <div slot="footer"><aet-button variant="secondary">Open</aet-button></div>\n</aet-card>',
     do: ['Put the clickable element inside the card; the card itself is not a button.'],
     dont: ["Don't nest cards inside cards to fake layout — use spacing tokens."],
+  },
+  'aet-carousel': {
+    name: 'Carousel', category: 'data',
+    description: 'APG carousel (role="region", aria-roledescription="carousel"): light-DOM children are slides, labeled "N of M" via `slide-label`. Previous/next buttons, dot navigation and ArrowLeft/ArrowRight when focused; goTo()/next()/previous() and the `index` property drive it. No autoplay by default; `autoplay` (ms) pauses on hover/focus and never starts under prefers-reduced-motion.',
+    defaults: { index: 0 },
+    events: { 'aet-change': 'detail { index } when the visible slide changes.' },
+    slots: { default: 'Slide elements (e.g. <figure> with img + figcaption).' },
+    example: '<aet-carousel label="Vehicle photos">\n  <figure><img src="/photos/front.jpg" alt="Front of the car"></figure>\n  <figure><img src="/photos/engine.jpg" alt="Engine bay"></figure>\n</aet-carousel>',
+    do: ['Give every slide real alt text/caption and the carousel a `label`.', 'Keep the slide count small; the first slide must carry the key content.'],
+    dont: ["Don't enable autoplay for content users must read or compare.", "Don't hide essential information in later slides nobody reaches."],
   },
   'aet-checkbox': {
     name: 'Checkbox', category: 'forms',
@@ -171,6 +242,62 @@ const COMPONENTS = {
     example: '<aet-checkbox name="terms" value="accepted" required label="I accept the terms"></aet-checkbox>',
     do: ['Group related checkboxes in a <fieldset> with <legend>.'],
     dont: ["Don't use a checkbox for instant on/off settings — that is aet-switch."],
+  },
+  'aet-chip': {
+    name: 'Chip', category: 'forms',
+    description: 'Interactive filter/option chip: a toggle button — clicking flips `selected` (aria-pressed) and emits `aet-change`. `removable` adds a separate × button emitting a cancelable `aet-remove` (the chip removes itself unless prevented). Optional icon in the "icon" slot; `value` defaults to the text content.',
+    defaults: { variant: 'neutral' },
+    attrTypes: { selected: 'boolean', value: 'string' },
+    events: {
+      'aet-change': 'detail { value, selected } after toggling.',
+      'aet-remove': 'detail { value }; cancelable — preventDefault() keeps the chip.',
+    },
+    slots: { icon: 'Optional leading icon.', default: 'Chip label.' },
+    example: '<aet-chip variant="accent" value="abs" selected>ABS</aet-chip>\n<aet-chip value="airbag" removable>Airbag</aet-chip>',
+    do: ['Use chips for toggleable filters/options and reflect the state in results immediately.', 'Keep labels to one or two words.'],
+    dont: ["Don't use a chip as a static status — that is aet-badge; classification labels are aet-tag.", "Don't make the whole chip removable-only; selection and removal are separate targets."],
+  },
+  'aet-combobox': {
+    name: 'Combobox', category: 'forms',
+    description: 'APG autocomplete, form-associated: text input (role="combobox") filtering a listbox from light-DOM <option> children or the `options` property ([{ value, label, disabled }]). ArrowUp/ArrowDown navigate, Enter selects, Esc closes. Submitted value is the chosen option value; free text only counts with the `free` attribute.',
+    attrTypes: { value: 'string' },
+    extraProperties: ['name', 'required', 'disabled', 'form'],
+    events: {
+      'aet-change': 'detail { value, label } when an option is selected.',
+      input: 'Native, composed; host.value already synced.',
+      change: 'Native, composed; host.value already synced.',
+    },
+    example: '<aet-combobox label="Part" name="part" placeholder="Type to search" empty-label="No parts found">\n  <option value="pads">Brake pads</option>\n  <option value="disc">Brake disc</option>\n  <option value="filter">Oil filter</option>\n</aet-combobox>',
+    do: ['Use it when the option list is long enough to need filtering; set empty-label for the no-results state.', 'Keep option values stable ids and labels human-readable.'],
+    dont: ["Don't use a combobox for 2–5 options — aet-select or aet-radio is faster.", "Don't enable `free` when the value must match a known record."],
+  },
+  'aet-command-palette': {
+    name: 'Command Palette', category: 'actions',
+    description: 'Modal command palette on the native <dialog>: filterable combobox + listbox over light-DOM <button>/<a> children (value attribute + optional data-keywords for search synonyms). ArrowUp/ArrowDown/Home/End navigate, Enter runs and emits `aet-select`, Esc closes. show()/close()/toggle(); `shortcut="mod+k"` is opt-in and opens it with Ctrl/Cmd+K globally.',
+    excludeEvents: ['close'],
+    events: {
+      'aet-select': 'detail { value, label } when a command is chosen.',
+      'aet-open': 'Fired when the palette opens.',
+      'aet-close': 'Fired when the palette closes.',
+    },
+    slots: { default: 'Command <button value="…"> or <a href="…"> children, optionally with data-keywords.' },
+    example: '<aet-command-palette id="palette" label="Commands" placeholder="Type a command" shortcut="mod+k" empty-label="Nothing found">\n  <button value="new-order" data-keywords="create order">New order</button>\n  <button value="stock">Stock</button>\n</aet-command-palette>\n<script type="module">\n  document.querySelector("#palette").show();\n</script>',
+    do: ['Add data-keywords synonyms so commands are findable by the words users type.', 'Keep every command also reachable from visible UI; the palette is a shortcut, not the only path.'],
+    dont: ["Don't enable the global shortcut if the host app already uses Ctrl/Cmd+K.", "Don't put destructive commands in the palette without a confirmation step."],
+  },
+  'aet-date-picker': {
+    name: 'Date Picker', category: 'forms',
+    description: 'Form-associated date field: text input (accepts ISO or the locale format, e.g. DD/MM/YYYY) plus a button opening an aet-calendar panel. Esc closes and returns focus; selecting a day closes and emits `aet-change` with the ISO value. Supports hint/error/required and min/max.',
+    attrTypes: { value: 'string', min: 'string', max: 'string' },
+    extraProperties: ['name', 'required', 'disabled', 'form'],
+    events: {
+      'aet-change': 'detail { value } with the ISO date (YYYY-MM-DD).',
+      input: 'Native, composed; host.value already synced.',
+      change: 'Native, composed; host.value already synced.',
+    },
+    example: '<aet-date-picker label="Delivery date" name="delivery" value="2026-12-23" locale="en-US" required></aet-date-picker>',
+    do: ['Use it for form dates where typing is as valid as picking; constrain with min/max.', 'Keep `value` in ISO even though the field displays the locale format.'],
+    dont: ["Don't use it to browse availability across a month — show aet-calendar inline.", "Don't invent a mask attribute; parsing follows `locale`."],
   },
   'aet-dialog': {
     name: 'Dialog', category: 'layout',
@@ -193,6 +320,33 @@ const COMPONENTS = {
     do: ['Use spacing first; a divider is for real grouping breaks.'],
     dont: ["Don't stack dividers as decoration."],
   },
+  'aet-drawer': {
+    name: 'Drawer', category: 'layout',
+    description: 'Sliding modal panel on the native <dialog> (same contract as aet-dialog): show()/close(returnValue), `open` attribute, Esc closes, backdrop click closes unless `persistent`, any child with data-close closes, focus returns to the opener. `side` chooses the edge it slides from.',
+    defaults: { side: 'right' },
+    events: {
+      'aet-open': 'Fired when the drawer opens.',
+      close: 'Fired when it closes; detail { returnValue }.',
+    },
+    slots: { header: 'Drawer title.', default: 'Drawer body.', footer: 'Actions.' },
+    example: '<aet-drawer id="filters" label="Filters" side="right">\n  <h2 slot="header">Filters</h2>\n  <p>Filter controls…</p>\n  <div slot="footer"><aet-button variant="primary" data-close>Apply</aet-button></div>\n</aet-drawer>\n<script type="module">\n  document.querySelector("#filters").show();\n</script>',
+    do: ['Use a drawer for secondary tasks (filters, details) that keep page context visible.', 'Always set `label` and a visible header.'],
+    dont: ["Don't put a full multi-step flow inside a drawer — give it a page.", "Don't use `persistent` unless closing would lose work."],
+  },
+  'aet-dropdown-menu': {
+    name: 'Dropdown Menu', category: 'navigation',
+    description: 'APG dropdown menu: the trigger (slot="trigger") gets aria-haspopup="menu"/aria-expanded; click or ArrowDown opens focusing the first item, ArrowUp the last; Esc/Tab close returning focus. Items follow the aet-menu contract (light-DOM <button>/<a>/<hr> children); selecting emits `aet-select` and closes.',
+    defaults: { placement: 'bottom-start' },
+    events: {
+      'aet-select': 'detail { value, label, index } when an item is chosen.',
+      'aet-open': 'Fired when the menu opens.',
+      'aet-close': 'Fired when the menu closes.',
+    },
+    slots: { trigger: 'The trigger element (usually aet-button).', default: 'Menu items: <button value="…">, <a href="…">, <hr> separators.' },
+    example: '<aet-dropdown-menu label="Order actions">\n  <aet-button slot="trigger" variant="secondary">Actions ▾</aet-button>\n  <button value="edit">Edit</button>\n  <button value="print">Print</button>\n  <hr>\n  <button value="delete">Delete</button>\n</aet-dropdown-menu>',
+    do: ['Group overflow/secondary actions here; keep the primary action visible outside.', 'Mark destructive items clearly and confirm after selection.'],
+    dont: ["Don't hide the only path to a primary task inside a dropdown.", "Don't build form controls inside the menu — it is actions only (use aet-popover)."],
+  },
   'aet-empty-state': {
     name: 'Empty State', category: 'feedback',
     description: 'Empty-list placeholder: title, description (attribute or default slot), optional icon and action slots. Always offer the next step.',
@@ -200,6 +354,36 @@ const COMPONENTS = {
     example: '<aet-empty-state title="No orders yet" description="Create the first work order to get started.">\n  <aet-button slot="action" variant="primary">New order</aet-button>\n</aet-empty-state>',
     do: ['Explain why it is empty and give one clear action.'],
     dont: ["Don't show an empty state while data is still loading — use aet-skeleton."],
+  },
+  'aet-file-upload': {
+    name: 'File Upload', category: 'forms',
+    description: 'Drag-and-drop + browse upload over a hidden native file input, form-associated (files submitted via FormData). Lists chosen files with sizes and remove buttons; `accept` filters types, `multiple` allows several, `max-size` (bytes) rejects oversized files with `too-large-label`. UI texts: drop-label, browse-label, remove-label.',
+    extraProperties: ['name', 'required', 'disabled', 'form'],
+    events: {
+      'aet-change': 'detail { files } whenever the file list changes.',
+      input: 'Native, composed; host.files already synced.',
+      change: 'Native, composed; host.files already synced.',
+    },
+    example: '<aet-file-upload label="Vehicle photos" name="photos" accept="image/*" multiple max-size="5242880" hint="Up to 5 MB per photo."></aet-file-upload>',
+    do: ['State accepted types and size limits in `hint` before the user picks a file.', 'Set `accept` and `max-size` to what the server really accepts.'],
+    dont: ["Don't rely on client validation alone — re-check type/size on the server.", "Don't use it for a single avatar with cropping; that needs a dedicated flow."],
+  },
+  'aet-icon-button': {
+    name: 'Icon Button', category: 'actions',
+    description: 'Icon-only button. `label` is required — it becomes the aria-label, since an icon alone has no accessible name. Presence of `pressed` makes it a toggle (aria-pressed) emitting `aet-change`; `loading` shows a spinner and blocks clicks. Form-associated like aet-button: type="submit|reset" works, name/value submit.',
+    defaults: { variant: 'primary', size: 'md', type: 'button' },
+    extraEnums: { type: ['button', 'submit', 'reset'] },
+    attrTypes: { value: 'string' },
+    extraAttributes: ['name', 'value'],
+    extraProperties: ['disabled'],
+    events: {
+      click: 'Native click on the host (suppressed while disabled/loading).',
+      'aet-change': 'detail { pressed } when a toggle (pressed attribute present) flips.',
+    },
+    slots: { default: 'The icon (glyph/SVG, decorative).' },
+    example: '<aet-icon-button label="Close" variant="ghost">✕</aet-icon-button>\n<aet-icon-button label="Favorite" variant="secondary" pressed>★</aet-icon-button>',
+    do: ['Always pass a specific `label` ("Delete order", not "Button").', 'Pair with aet-tooltip when the icon meaning is not universal.'],
+    dont: ["Don't use an icon button for a primary call to action — use aet-button with text.", "Don't toggle `pressed` from outside without syncing the state it represents."],
   },
   'aet-input': {
     name: 'Input', category: 'forms',
@@ -211,6 +395,46 @@ const COMPONENTS = {
     do: ['Always give a visible `label`; use `hint` for format help and `error` for validation messages.'],
     dont: ["Don't use placeholder as the label.", "Don't invent attributes like `variant` or `size` — input has none."],
   },
+  'aet-kbd': {
+    name: 'Kbd', category: 'data',
+    description: 'Keyboard key cap in running text. Content is real text read as-is; combine several aet-kbd with "+" outside the component to write a shortcut.',
+    defaults: { size: 'md' },
+    extraEnums: { size: ['sm', 'md', 'lg'] },
+    slots: { default: 'Key name (e.g. Ctrl, K, Esc).' },
+    example: '<p>Press <aet-kbd>Ctrl</aet-kbd> + <aet-kbd>K</aet-kbd> to open the command palette.</p>',
+    do: ['Write the key names users see on their keyboard (Ctrl/⌘ per platform).', 'Keep the shortcut also documented in text for touch users.'],
+    dont: ["Don't put a whole shortcut inside one aet-kbd.", "Don't make aet-kbd clickable — it is text, not a button."],
+  },
+  'aet-list': {
+    name: 'List', category: 'data',
+    description: 'Semantic list (role="list"/"listitem") of <aet-list-item> children. An item with `href` becomes a link; with `interactive` it becomes a button emitting `aet-select` on the host. Items support label/description plus leading/trailing slots.',
+    defaults: { variant: 'divided' },
+    childElement: {
+      tag: 'aet-list-item',
+      description: 'One row inside aet-list; leading/trailing slots belong to the item.',
+      attributes: ['label', 'description', 'href', 'interactive', 'disabled', 'value'],
+    },
+    childAttributes: ['description', 'href', 'interactive', 'disabled', 'value'],
+    childProperties: ['value'],
+    events: { 'aet-select': 'detail { index, value } when an interactive item is activated.' },
+    slots: {
+      default: '<aet-list-item> rows.',
+      leading: 'Item slot: leading icon/avatar.',
+      trailing: 'Item slot: trailing badge/value.',
+    },
+    example: '<aet-list variant="divided" label="Parts">\n  <aet-list-item label="Brake pads" description="Front set">\n    <aet-badge slot="trailing" variant="success">In stock</aet-badge>\n  </aet-list-item>\n  <aet-list-item label="Oil filter" href="/parts/filter"></aet-list-item>\n</aet-list>',
+    do: ['Use href items for navigation and interactive items for in-page selection — not both.', 'Put status text in the trailing slot as a badge, not color alone.'],
+    dont: ["Don't fake tabular data with a list — use aet-table with a real <table>.", "Don't nest interactive controls inside an interactive/href item."],
+  },
+  'aet-menu': {
+    name: 'Menu', category: 'navigation',
+    description: 'APG menu (role="menu"/"menuitem", <hr> as separator) over light-DOM <button>/<a> children: roving tabindex, ArrowUp/ArrowDown, Home/End and letter typeahead. Click/Enter emits `aet-select`. It is the base of aet-dropdown-menu and can be used standalone.',
+    events: { 'aet-select': 'detail { value, label, index } when an item is chosen.' },
+    slots: { default: 'Menu items: <button value="…">, <a href="…">, <hr> separators.' },
+    example: '<aet-menu label="Order actions">\n  <button value="edit">Edit</button>\n  <a href="/orders/42/print">Print</a>\n  <hr>\n  <button value="delete" disabled>Delete</button>\n</aet-menu>',
+    do: ['Keep items as verbs (Edit, Print, Delete) with stable value ids.', 'Disable unavailable items instead of removing them when context matters.'],
+    dont: ["Don't use a menu for site navigation — use aet-nav with real links.", "Don't put form fields or long text inside menu items."],
+  },
   'aet-nav': {
     name: 'Nav', category: 'navigation',
     description: 'Navigation landmark (sidebar or topbar layout). Links are real light-DOM <a> children; mark the current page with aria-current="page" — the component never guesses routes.',
@@ -220,6 +444,16 @@ const COMPONENTS = {
     do: ['Set `label` when the page has more than one nav landmark.'],
     dont: ["Don't put buttons or divs where links belong."],
   },
+  'aet-number-input': {
+    name: 'Number Input', category: 'forms',
+    description: 'Form-associated numeric field with −/+ step buttons (own aria-labels, out of the tab order — keyboard uses native ArrowUp/ArrowDown in the field). Values outside min/max are clamped on change; host.valueAsNumber gives the numeric value. Native input/change reach the host.',
+    defaults: { step: 1 },
+    extraProperties: ['name', 'required', 'disabled', 'form'],
+    events: { input: 'Native, composed; host.value already synced.', change: 'Native, composed; host.value already synced.' },
+    example: '<aet-number-input label="Quantity" name="qty" value="1" min="0" max="99" step="1"></aet-number-input>',
+    do: ['Set min/max/step to the real domain (stock, seats) so clamping teaches the limit.', 'Use hint for the unit when it is not obvious ("in kg").'],
+    dont: ["Don't use it for codes, phone numbers or anything with leading zeros — use aet-input.", "Don't use it for a rough range preference — that is aet-slider."],
+  },
   'aet-pagination': {
     name: 'Pagination', category: 'navigation',
     description: 'Page selector: `total` pages, `current` page (1-based). Clicking emits `aet-page-change` and updates `current`; fetching data is the caller\'s job. Long ranges collapse with ellipses.',
@@ -227,6 +461,19 @@ const COMPONENTS = {
     example: '<aet-pagination total="12" current="3" label="Orders pages"></aet-pagination>',
     do: ['Listen to aet-page-change and load that page; keep `current` in sync with the URL/state.'],
     dont: ["Don't expect the component to navigate or fetch by itself."],
+  },
+  'aet-popover': {
+    name: 'Popover', category: 'layout',
+    description: 'Non-modal floating panel: trigger (slot="trigger") gets aria-haspopup/aria-expanded, panel is role="dialog" named by `label`; Esc closes returning focus, outside click closes. `trigger` chooses click/hover/focus activation; show()/close()/toggle() are public.',
+    defaults: { placement: 'bottom', trigger: 'click' },
+    events: {
+      'aet-open': 'Fired when the popover opens.',
+      'aet-close': 'Fired when the popover closes.',
+    },
+    slots: { trigger: 'The trigger element (usually aet-button).', default: 'Panel content.' },
+    example: '<aet-popover label="Estimate details" placement="bottom">\n  <aet-button slot="trigger" variant="secondary">Details</aet-button>\n  <p>Labor 2h + parts. Taxes included.</p>\n</aet-popover>',
+    do: ['Use popovers for supplementary detail/actions next to their trigger.', 'Prefer trigger="click" so touch and keyboard users get the same behavior.'],
+    dont: ["Don't hide essential content or the only path to a task in a popover.", "Don't use a popover for a modal decision — use aet-dialog."],
   },
   'aet-progress': {
     name: 'Progress', category: 'feedback',
@@ -246,6 +493,37 @@ const COMPONENTS = {
     do: ['Wrap the group in <fieldset><legend>; preselect the safest default.'],
     dont: ["Don't use radios for multi-select — use checkboxes.", "Don't mix names inside one group."],
   },
+  'aet-rating': {
+    name: 'Rating', category: 'forms',
+    description: 'Star rating: role="radiogroup" of radios with roving tabindex (arrows/Home/End, APG pattern), form-associated. `readonly` displays without interaction; `value-label` ("{value} of {max}") customizes the accessible text. Emits `aet-change` plus native input/change.',
+    defaults: { max: 5, size: 'md' },
+    extraEnums: { size: ['sm', 'md', 'lg'] },
+    extraProperties: ['name', 'required', 'disabled', 'form'],
+    events: {
+      'aet-change': 'detail { value } with the chosen rating.',
+      input: 'Native, composed; host.value already synced.',
+      change: 'Native, composed; host.value already synced.',
+    },
+    example: '<aet-rating label="Service rating" name="rating" value="4" max="5"></aet-rating>\n<aet-rating label="Average rating" value="4" readonly></aet-rating>',
+    do: ['Use readonly to display an average and interactive only when collecting a score.', 'Keep max at 5 unless the domain really uses another scale.'],
+    dont: ["Don't use stars for precise numeric input — use aet-number-input.", "Don't show a rating without the count/context that makes it meaningful."],
+  },
+  'aet-segmented-control': {
+    name: 'Segmented Control', category: 'forms',
+    description: 'Single-choice segmented pill: light-DOM <button value="…"> children become role="radio" in a radiogroup with roving tabindex (ArrowLeft/ArrowRight/Home/End). Form-associated; emits `aet-change` plus native input/change.',
+    defaults: { size: 'md' },
+    attrTypes: { value: 'string' },
+    extraProperties: ['name', 'required', 'disabled', 'form'],
+    events: {
+      'aet-change': 'detail { value } with the selected segment value.',
+      input: 'Native, composed; host.value already synced.',
+      change: 'Native, composed; host.value already synced.',
+    },
+    slots: { default: '<button value="…"> segments.' },
+    example: '<aet-segmented-control label="Period" name="period" value="month">\n  <button value="day">Day</button>\n  <button value="month">Month</button>\n  <button value="year">Year</button>\n</aet-segmented-control>',
+    do: ['Use for 2–5 mutually exclusive views/periods with short labels.', 'Preselect the current value so the control always shows a state.'],
+    dont: ["Don't use it for multi-select — that is aet-toggle-group with multiple.", "Don't cram long labels or many segments; switch to aet-select."],
+  },
   'aet-select': {
     name: 'Select', category: 'forms',
     description: 'Form-associated select. Light-DOM <option>/<optgroup> children are read (cloned into the internal select) on connect and on mutation; originals are data only, like native select. Value from attribute, property or selected option.',
@@ -263,6 +541,50 @@ const COMPONENTS = {
     example: '<div aria-busy="true" aria-label="Loading orders">\n  <aet-skeleton variant="text" lines="3"></aet-skeleton>\n  <aet-skeleton variant="rect" width="100%" height="8rem"></aet-skeleton>\n</div>',
     do: ['Mirror the shape of the content that will replace it; set aria-busy on the parent.'],
     dont: ["Don't leave skeletons up after an error — show aet-alert/aet-empty-state."],
+  },
+  'aet-slider': {
+    name: 'Slider', category: 'forms',
+    description: 'Form-associated slider over the native <input type="range"> (keyboard arrows/Home/End/PageUp/PageDown for free). `show-value` displays the value in an <output>; `unit` is appended to the value and aria-valuetext. Native input/change reach the host.',
+    defaults: { min: 0, max: 100, step: 1 },
+    extraProperties: ['name', 'required', 'disabled', 'form'],
+    events: { input: 'Native, composed; host.value already synced.', change: 'Native, composed; host.value already synced.' },
+    example: '<aet-slider label="Discount" name="discount" value="10" min="0" max="50" step="5" unit="%" show-value></aet-slider>',
+    do: ['Show the value (show-value + unit) whenever the exact number matters.', 'Pick step to match meaningful increments, not pixel precision.'],
+    dont: ["Don't use a slider when users must type an exact value — use aet-number-input.", "Don't use it for a binary on/off — that is aet-switch."],
+  },
+  'aet-spinner': {
+    name: 'Spinner', category: 'feedback',
+    description: 'Indeterminate loading indicator: role="status" with aria-label from `label` (the text is what screen readers announce; the spin is decorative). Under prefers-reduced-motion the animation stops and the status is still announced.',
+    defaults: { size: 'md', variant: 'accent' },
+    example: '<aet-spinner label="Loading orders"></aet-spinner>',
+    do: ['Always pass a specific `label` ("Loading orders", not just "Loading").', 'Replace the spinner with content, aet-empty-state or aet-alert when loading ends.'],
+    dont: ["Don't use a spinner for a known fraction — use aet-progress.", "Don't leave a spinner running without a timeout/error path."],
+  },
+  'aet-stat': {
+    name: 'Stat', category: 'data',
+    description: 'Headline number (KPI): `label` + `value`, optional `delta` with `trend` (up|down|flat). Trend is never color/arrow alone — the delta carries text and the aria-label summarizes "label: value, delta (trend)". Default slot replaces the description; "icon" slot sits next to the label.',
+    attrTypes: { value: 'string' },
+    slots: { icon: 'Optional icon next to the label.', default: 'Description (overrides the description attribute).' },
+    example: '<aet-stat label="Orders this month" value="128" delta="+12%" trend="up" description="vs. last month"></aet-stat>',
+    do: ['Always give the comparison context (description) behind a delta.', 'Format value/delta as display strings with units ("R$ 4.2k", "+12%").'],
+    dont: ["Don't color a delta good/bad by trend alone — up is not always good (costs, errors).", "Don't stack stats without labels; each number needs its name."],
+  },
+  'aet-stepper': {
+    name: 'Stepper', category: 'layout',
+    description: 'Step indicator (role="list"/"listitem", aria-current="step" on the current step): children are <aet-step label="…" state="complete|current|upcoming|error" description="…">. State is never color alone (icon + screen-reader text). With `clickable`, steps become buttons emitting `aet-step-select`.',
+    defaults: { orientation: 'horizontal' },
+    childElement: {
+      tag: 'aet-step',
+      description: 'One step inside aet-stepper; state is complete|current|upcoming|error (default upcoming).',
+      attributes: ['label', 'description', 'state', 'disabled'],
+    },
+    childAttributes: ['description', 'state', 'disabled'],
+    childProperties: ['state'],
+    events: { 'aet-step-select': 'detail { index, label } when a clickable step is activated.' },
+    slots: { default: '<aet-step> steps.' },
+    example: '<aet-stepper label="Order progress">\n  <aet-step label="Received" state="complete" description="09:12"></aet-step>\n  <aet-step label="In service" state="current"></aet-step>\n  <aet-step label="Ready" state="upcoming"></aet-step>\n</aet-stepper>',
+    do: ['Mark exactly one step current and keep labels to short stage names.', 'Use `clickable` only for steps users may really revisit.'],
+    dont: ["Don't use a stepper as tab navigation between unrelated sections.", "Don't invent states — only complete/current/upcoming/error exist."],
   },
   'aet-switch': {
     name: 'Switch', category: 'forms',
@@ -290,11 +612,23 @@ const COMPONENTS = {
       description: 'One tab panel inside aet-tabs.',
       attributes: ['label', 'disabled'],
     },
+    childAttributes: ['disabled'],
     events: { 'aet-tab-change': 'detail { index, label }.' },
     slots: { default: '<aet-tab> panels.' },
     example: '<aet-tabs label="Order details">\n  <aet-tab label="Overview">Summary…</aet-tab>\n  <aet-tab label="Parts">Parts list…</aet-tab>\n  <aet-tab label="History" disabled>History…</aet-tab>\n</aet-tabs>',
     do: ['Keep tab labels short nouns; disable, don\'t hide, unavailable tabs when users should know they exist.'],
     dont: ["Don't nest tab sets or use tabs as page navigation (use aet-nav)."],
+  },
+  'aet-tag': {
+    name: 'Tag', category: 'feedback',
+    description: 'Classification label (category/applied filter). `removable` shows a remove button (aria-label includes the text) emitting a cancelable `aet-remove` — preventDefault() keeps the tag, otherwise it removes itself. `value` defaults to the text content.',
+    defaults: { variant: 'neutral' },
+    attrTypes: { value: 'string' },
+    events: { 'aet-remove': 'detail { value }; cancelable — preventDefault() keeps the tag.' },
+    slots: { default: 'Tag text.' },
+    example: '<aet-tag variant="accent" value="brakes" removable>Brakes</aet-tag>\n<aet-tag variant="neutral">SUV</aet-tag>',
+    do: ['Use tags for categories/filters the user applied and may remove.', 'Keep the text meaningful without the color.'],
+    dont: ["Don't use a tag for selectable options — that is aet-chip; status is aet-badge.", "Don't make tags removable when removal has no effect on the results."],
   },
   'aet-textarea': {
     name: 'Textarea', category: 'forms',
@@ -305,6 +639,33 @@ const COMPONENTS = {
     example: '<aet-textarea label="Notes" name="notes" rows="4" placeholder="Customer reported a noise when braking…"></aet-textarea>',
     do: ['Set rows to the expected answer size; use hint for length/format guidance.'],
     dont: ["Don't use textarea for single-line data — use aet-input."],
+  },
+  'aet-time-picker': {
+    name: 'Time Picker', category: 'forms',
+    description: 'Form-associated time field over the native <input type="time"> — system keyboard, validation and UI with AETHER tokens. `value`/`min`/`max` are "HH:MM" (24h, like the native control); `step` is in seconds. Native input/change reach the host; showPicker() opens the native picker.',
+    attrTypes: { value: 'string', min: 'string', max: 'string' },
+    extraProperties: ['name', 'required', 'disabled', 'form'],
+    events: { input: 'Native, composed; host.value already synced.', change: 'Native, composed; host.value already synced.' },
+    example: '<aet-time-picker label="Pickup time" name="pickup" value="09:30" min="08:00" max="18:00" step="900" required></aet-time-picker>',
+    do: ['Constrain with min/max/step to the real booking window (step 900 = 15 min).', 'Pair with aet-date-picker when both date and time are needed.'],
+    dont: ["Don't pass 12h strings with AM/PM as value; it is always HH:MM 24h.", "Don't build a custom clock face when the native picker fits."],
+  },
+  'aet-timeline': {
+    name: 'Timeline', category: 'data',
+    description: 'Semantic timeline (role="list"/"listitem") of <aet-timeline-item title="…" time="…" datetime="…" variant="success|warning|danger|info|neutral"> events; renders <time datetime> when given. The colored dot is reinforcement — title/time carry the meaning; the item "icon" slot replaces the dot.',
+    childElement: {
+      tag: 'aet-timeline-item',
+      description: 'One event inside aet-timeline; variant is success|warning|danger|info|neutral. Default slot is the event description, icon slot replaces the dot.',
+      attributes: ['title', 'time', 'datetime', 'variant'],
+    },
+    childAttributes: ['title', 'time', 'datetime', 'variant'],
+    slots: {
+      default: '<aet-timeline-item> events.',
+      icon: 'Item slot: replaces the status dot.',
+    },
+    example: '<aet-timeline label="Order history">\n  <aet-timeline-item title="Order created" time="09:12" datetime="2026-12-23T09:12" variant="info">Customer approved the estimate.</aet-timeline-item>\n  <aet-timeline-item title="Service done" time="15:40" datetime="2026-12-23T15:40" variant="success">Ready for pickup.</aet-timeline-item>\n</aet-timeline>',
+    do: ['Order events chronologically and always pass datetime with the visible time.', 'Keep titles as completed facts ("Service done"), detail in the slot.'],
+    dont: ["Don't use a timeline for future planned steps — that is aet-stepper.", "Don't encode the event type only in the dot color; the title must say it."],
   },
   'aet-toast': {
     name: 'Toast', category: 'feedback',
@@ -317,6 +678,23 @@ const COMPONENTS = {
     do: ['Confirm completed actions with success; give errors duration 0 or an action path.'],
     dont: ["Don't put critical, must-read information only in a toast.", "Don't create multiple <aet-toast> regions — use the toast() singleton."],
   },
+  'aet-toggle-group': {
+    name: 'Toggle Group', category: 'forms',
+    description: 'Group of toggle buttons (aria-pressed) from light-DOM <button value="…"> children, roving tabindex with ArrowLeft/ArrowRight/Home/End. Without `multiple` it is single-select (clicking the active button clears it); with `multiple`, value is the comma-joined selection. Form-associated; emits `aet-change` plus native input/change.',
+    defaults: { size: 'md' },
+    extraEnums: { size: ['sm', 'md'] },
+    attrTypes: { value: 'string' },
+    extraProperties: ['name', 'disabled', 'form'],
+    events: {
+      'aet-change': 'detail { value, values } — comma-joined string and array of selected values.',
+      input: 'Native, composed; host.value already synced.',
+      change: 'Native, composed; host.value already synced.',
+    },
+    slots: { default: '<button value="…"> toggles (aria-label when icon-only).' },
+    example: '<aet-toggle-group label="Formatting" name="format" multiple value="bold,italic">\n  <button value="bold" aria-label="Bold">B</button>\n  <button value="italic" aria-label="Italic">I</button>\n  <button value="underline" aria-label="Underline">U</button>\n</aet-toggle-group>',
+    do: ['Use multiple for independent toggles (formatting, filters) and single-select for one-of-many tools.', 'Give icon-only buttons an aria-label.'],
+    dont: ["Don't use it when exactly one option must always be chosen — use aet-segmented-control.", "Don't mix actions (Save) into a toggle group; toggles hold state."],
+  },
   'aet-tooltip': {
     name: 'Tooltip', category: 'feedback',
     description: 'Text tooltip around a trigger element. Shows on hover AND focus, hides on mouseleave/focusout/Esc; role="tooltip" wired via aria-describedby (preserving any existing one).',
@@ -326,45 +704,68 @@ const COMPONENTS = {
     do: ['Use for supplementary hints and keyboard shortcuts.'],
     dont: ["Don't hide essential information or interactive content in a tooltip."],
   },
+  'aet-tree': {
+    name: 'Tree', category: 'data',
+    description: 'APG tree (role="tree"/"treeitem"/"group"): nested <aet-tree-item label="…"> children, aria-expanded/level/setsize/posinset computed. ArrowUp/ArrowDown move over visible items, ArrowRight expands/descends, ArrowLeft collapses/ascends, Home/End, typeahead, Enter/Space selects.',
+    childElement: {
+      tag: 'aet-tree-item',
+      description: 'One node inside aet-tree; nest aet-tree-item children for branches. Icon/trailing slots belong to the item.',
+      attributes: ['label', 'value', 'expanded', 'selected', 'disabled'],
+    },
+    childAttributes: ['value', 'expanded', 'selected', 'disabled'],
+    childProperties: ['expanded', 'hasChildren', 'selected', 'value'],
+    events: {
+      'aet-select': 'detail { label, value } when an item is selected.',
+      'aet-toggle': 'detail { label, expanded } when a branch expands/collapses.',
+    },
+    slots: {
+      default: '<aet-tree-item> nodes.',
+      icon: 'Item slot: leading icon.',
+      trailing: 'Item slot: trailing content.',
+    },
+    example: '<aet-tree label="Categories">\n  <aet-tree-item label="Engine" expanded>\n    <aet-tree-item label="Belts" selected></aet-tree-item>\n    <aet-tree-item label="Spark plugs"></aet-tree-item>\n  </aet-tree-item>\n  <aet-tree-item label="Brakes"></aet-tree-item>\n</aet-tree>',
+    do: ['Use a tree only for real hierarchies users expand/collapse (categories, folders).', 'Expand the branch containing the selected item on load.'],
+    dont: ["Don't use a tree for a flat list — use aet-list.", "Don't bury the primary navigation several levels deep in a tree."],
+  },
 };
 
 const LANGUAGES = [
   {
     id: 'glass', name: 'Glass',
-    philosophy: 'Liquid Glass material: translucency, depth, premium restraint. Wins by impact.',
+    philosophy: 'Liquid Glass material: translucent layers refracting colored depth, specular rim and hover sheen, floating capsule navigation. Wins by impact.',
     whenToUse: 'Premium SaaS, dashboards that should impress, product showcases.',
-    refusals: ['One contained effect only: no gradient/glow/colored shadow competing with content.', 'Never glass-on-glass until contrast dies; AA contrast is a Core requirement.'],
+    refusals: ['One contained material only: the only gradient is light on the glass itself (sheen/rim); no glow or decorative colored shadow.', 'Never glass-on-glass until contrast dies; AA contrast is a Core requirement.'],
   },
   {
     id: 'fun', name: 'Fun',
-    philosophy: 'Personality and expression: square, blocky shapes. Wins by emotion. Four modes: cartoon, editorial, geometric, pop.',
+    philosophy: 'Personality and expression: square printed blocks, thick strokes, hard offset shadows that collapse on press. Wins by emotion. Four modes: cartoon, editorial, geometric, pop.',
     whenToUse: 'Consumer products, brands with voice, anything that should feel alive.',
     refusals: ['Expressive, never childish.', 'Direct tone in critical flows (payments, errors, destructive actions).'],
     modes: ['cartoon', 'editorial', 'geometric', 'pop'],
   },
   {
     id: 'mdl', name: 'MDL',
-    philosophy: 'Familiarity and productivity, inspired by current Material — never copied. Wins by habit.',
+    philosophy: 'Familiarity and productivity: tonal layers, state layers, borderless tonal navigation, standard motion without bounce. Inspired by current Material — never copied. Wins by habit.',
     whenToUse: 'Internal tools, dense productivity apps, users coming from Material ecosystems.',
     refusals: ['Inspired by Material, never copy its components/tokens.'],
   },
   {
     id: 'minimal', name: 'Minimal',
-    philosophy: 'Essentiality, precision, monochrome timelessness. Wins by maturity.',
+    philosophy: 'Essentiality, precision, monochrome timelessness: hairlines and space, zero shadow, navigation without a box. Wins by maturity.',
     whenToUse: 'Serious/professional tools, editorial content, long-lived products.',
     refusals: ['Monochrome: no decorative color.', 'No emptiness that removes information.'],
   },
 ];
 
 const FUN_MODES = [
-  { id: 'cartoon', description: 'Playful, bold, friendly. Only affects the Fun language.' },
-  { id: 'editorial', description: 'Magazine-like, warm, typographic. Only affects the Fun language.' },
-  { id: 'geometric', description: 'Sharp geometry, cool precision. Only affects the Fun language.' },
-  { id: 'pop', description: 'Loud pop color and energy. Only affects the Fun language.' },
+  { id: 'cartoon', description: 'Playful comic blocks: thickest stroke, rounded display type, most elastic press. Only affects the Fun language.' },
+  { id: 'editorial', description: 'Magazine system: serif type, flat surfaces, hairline rules, index-style navigation. Only affects the Fun language.' },
+  { id: 'geometric', description: 'Sharp geometry: zero-radius blocks, wide-tracked uppercase, precise motion. Only affects the Fun language.' },
+  { id: 'pop', description: 'Loud pop stickers: saturated flat color, colored hard shadows, bounciest press. Only affects the Fun language.' },
 ];
 
 const USAGE_RULES = [
-  'Use only components that exist in this manifest (23 aet-* tags + aet-tab). Never invent a component, attribute, variant or event — if it is not listed here, it does not exist.',
+  'Use only components that exist in this manifest (the aet-* tags listed here, plus the child elements aet-tab, aet-accordion-item, aet-list-item, aet-step, aet-tree-item and aet-timeline-item). Never invent a component, attribute, variant or event — if it is not listed here, it does not exist.',
   'Install once: import the token CSS, the components CSS, then the JS that registers the elements (see install). Components are framework-agnostic Web Components; use them as plain HTML tags in any framework.',
   'Pick exactly one design language per product surface via data-aether-language="glass|fun|mdl|minimal" on <html> (or a subtree). Language is identity, not theme: data-aether-theme="dark|light" and data-aether-density="comfortable|compact" are orthogonal axes. data-aether-mode="cartoon|editorial|geometric|pop" only affects Fun.',
   'Same component, same API in every language. To change identity, change the language attribute — never fork a component per language and never restyle a component to imitate another language.',
@@ -372,7 +773,8 @@ const USAGE_RULES = [
   'Never hard-code a hex/rgb color, radius, shadow or spacing where a semantic token exists. Never use global palette tokens (blue-500 style) in product CSS.',
   'Spacing is a closed 4px-based scale (--aet-space-1/2/3/4/6/8/12/16). There is no 13px step; if a layout needs one, the layout is wrong.',
   'Accessibility is part of the contract: WCAG 2.2 AA contrast, visible focus, state never communicated by color alone (color + icon + text), every form field gets a visible label, essential content never hidden in a tooltip.',
-  'Respect prefers-reduced-motion; feedback motion is 120–200ms ease-out (--aet-duration-fast/normal). duration-slow (320ms) is only for large surfaces/dialogs.',
+  'A language is a whole system, not a color mask: geometry, border, elevation/material, typography (weight/tracking/case), motion signature, rhythm and navigation treatment all come from tokens (--aet-radius-*, --aet-shadow-*, --aet-type-*, --aet-motion-*/--aet-duration-*, --aet-layout-*, --aet-nav-*). Build custom surfaces from those roles so they inherit the system; never add a generic side border to navigation — Glass/Fun/MDL mark the current item by background, Minimal/Editorial by a 2px rule.',
+  'Respect prefers-reduced-motion; feedback motion is 120–200ms on the language curve (--aet-duration-fast/normal, --aet-ease-out/spring). duration-slow (<=320ms) is only for large surfaces/dialogs.',
   'Form controls are form-associated: give them name + label and read values from FormData or host.value/host.checked. Listen for native input/change on the host.',
   'Prefer the documented pattern over custom markup: aet-table wraps a real <table>, aet-nav/aet-breadcrumb wrap real links, aet-select wraps real <option>s, toast() for notifications, aet-dialog show()/close() for modals.',
   'When unsure which component or token to use, query the AETHER MCP server (list_components, get_component, get_tokens, get_usage_rules) or read llms-full.txt instead of guessing.',
@@ -422,13 +824,43 @@ const ESSENTIAL_TOKENS = [
   ['--aet-size-lg', 'Large text.'],
   ['--aet-size-xl', 'Extra-large text.'],
   ['--aet-size-display', 'Display/headline text.'],
-  ['--aet-shadow-sm', 'Small elevation shadow.'],
+  ['--aet-color-surface-sunken', 'Sunken well surface (tracks, fields).'],
+  ['--aet-color-state-hover', 'Hover state layer (translucent veil over the surface).'],
+  ['--aet-color-state-pressed', 'Pressed state layer.'],
+  ['--aet-color-nav-bg', 'Navigation container background (glass capsule / block / tonal / transparent).'],
+  ['--aet-color-nav-current-bg', 'Current navigation item background.'],
+  ['--aet-color-nav-current-text', 'Current navigation item text.'],
+  ['--aet-shadow-sm', 'Small elevation (language material: rim, hard offset, tonal, or none).'],
   ['--aet-shadow-md', 'Medium elevation shadow.'],
   ['--aet-shadow-card', 'Card elevation shadow.'],
-  ['--aet-duration-fast', 'Fast feedback motion (120ms).'],
-  ['--aet-duration-normal', 'Normal feedback motion (200ms).'],
-  ['--aet-duration-slow', 'Large-surface motion only (320ms).'],
-  ['--aet-ease-out', 'Standard easing.'],
+  ['--aet-shadow-hover', 'Hover elevation of interactive surfaces.'],
+  ['--aet-shadow-pressed', 'Pressed shadow (collapses in Fun, sinks in Glass).'],
+  ['--aet-shadow-nav', 'Navigation container shadow.'],
+  ['--aet-shadow-nav-current', 'Current navigation item shadow.'],
+  ['--aet-border-width', 'Default border thickness (language-dependent).'],
+  ['--aet-border-width-strong', 'Emphasis border thickness.'],
+  ['--aet-font-display', 'Display font stack of the language.'],
+  ['--aet-font-body', 'Body font stack of the language.'],
+  ['--aet-type-display-weight', 'Display type weight.'],
+  ['--aet-type-display-tracking', 'Display type tracking.'],
+  ['--aet-type-label-tracking', 'Eyebrow label tracking.'],
+  ['--aet-type-button-transform', 'Button label case (uppercase/none).'],
+  ['--aet-duration-fast', 'Fast feedback motion (120–200ms, language-dependent).'],
+  ['--aet-duration-normal', 'Normal transition motion (language-dependent).'],
+  ['--aet-duration-slow', 'Large-surface motion only (<=320ms).'],
+  ['--aet-ease-out', 'Standard easing of the language.'],
+  ['--aet-ease-spring', 'Signature easing of the language (elastic in Fun, none in MDL/Minimal).'],
+  ['--aet-motion-press-x', 'Press translation X (block sinks into its shadow).'],
+  ['--aet-motion-press-scale', 'Press scale (glass compresses).'],
+  ['--aet-motion-hover-y', 'Hover lift (0 in Minimal).'],
+  ['--aet-layout-card-pad-x', 'Card horizontal padding (language rhythm).'],
+  ['--aet-layout-nav-gap', 'Navigation item gap.'],
+  ['--aet-layout-nav-item-height', 'Navigation item min-height.'],
+  ['--aet-nav-radius', 'Navigation container radius.'],
+  ['--aet-nav-item-radius', 'Navigation item radius (capsule/block/tonal/square).'],
+  ['--aet-nav-indicator-width', 'Current-item side indicator width (0 except Minimal/Editorial: 2px rule).'],
+  ['--aet-effect-blur', 'Backdrop blur (Glass only; 0 elsewhere).'],
+  ['--aet-effect-surface-opacity', 'Surface opacity (translucent in Glass, 1 elsewhere).'],
   ['--aet-control-height-md', 'Default control height (density-aware).'],
 ];
 
@@ -450,11 +882,11 @@ const components = files.map((file) => {
   for (const extra of curated.extraAttributes ?? []) {
     if (!attrNames.includes(extra)) attrNames.push(extra);
   }
-  // aet-tabs: observedAttributes mistura host (selected/label) e filho
-  // (label/disabled do aet-tab); disabled pertence ao filho.
-  const ownAttrs = tag === 'aet-tabs'
-    ? attrNames.filter((a) => a !== 'disabled')
-    : attrNames;
+  // Componentes com elemento filho no mesmo arquivo (aet-tabs/aet-tab,
+  // aet-accordion/aet-accordion-item, …): observedAttributes mistura host e
+  // filho; childAttributes são os que pertencem só ao filho.
+  const ownAttrs = attrNames.filter(
+    (a) => !(curated.childAttributes ?? []).includes(a));
 
   const enums = { ...found.enums, ...(curated.extraEnums ?? {}) };
   const attributes = ownAttrs.map((name) => {
@@ -462,7 +894,8 @@ const components = files.map((file) => {
     if (enums[name]?.length) {
       attr.type = 'enum';
       attr.values = enums[name];
-    } else if (BOOLEAN_ATTRS.has(name)) attr.type = 'boolean';
+    } else if (curated.attrTypes?.[name]) attr.type = curated.attrTypes[name];
+    else if (BOOLEAN_ATTRS.has(name)) attr.type = 'boolean';
     else if (NUMBER_ATTRS.has(name)) attr.type = 'number';
     else attr.type = 'string';
     if (curated.defaults?.[name] !== undefined) attr.default = curated.defaults[name];
@@ -476,6 +909,9 @@ const components = files.map((file) => {
   }
 
   const eventNames = new Set([...found.events, ...Object.keys(curated.events ?? {})]);
+  // Eventos internos que o extrator captura mas o host não emite
+  // (ex.: fallback dispatchEvent no <dialog> interno da command palette).
+  for (const excluded of curated.excludeEvents ?? []) eventNames.delete(excluded);
   const events = [...eventNames].map((name) => ({
     name,
     ...(curated.events?.[name] ? { description: curated.events[name] } : {}),
@@ -490,7 +926,7 @@ const components = files.map((file) => {
 
   const properties = [...new Set([
     ...found.properties, ...(curated.extraProperties ?? []),
-  ])].sort();
+  ])].filter((p) => !(curated.childProperties ?? []).includes(p)).sort();
   const methods = [...found.methods].sort();
 
   return {
@@ -524,7 +960,7 @@ const manifest = {
   name: 'AETHER',
   package: pkg.name,
   version: pkg.version,
-  description: 'One Core, four design languages (Glass, Fun, MDL, Minimal). 23 framework-agnostic aet-* Web Components + DTCG design tokens, WCAG 2.2 AA, zero runtime dependencies. Build by hand or with AI and get beautiful, consistent, standardized, easy results.',
+  description: `One Core, four design languages (Glass, Fun, MDL, Minimal). ${components.length} framework-agnostic aet-* Web Components + DTCG design tokens, WCAG 2.2 AA, zero runtime dependencies. Build by hand or with AI and get beautiful, consistent, standardized, easy results.`,
   homepage: pkg.homepage,
   repository: 'https://github.com/leocalazans/aether',
   generatedBy: 'scripts/build-manifest.mjs — do not edit src/manifest.json by hand',
@@ -574,7 +1010,7 @@ const llmsTxt = `# AETHER
 
 > One Core, four design languages — Glass (liquid material), Fun (square,
 > expressive; modes cartoon/editorial/geometric/pop), MDL (familiar,
-> Material-inspired, never copied) and Minimal (monochrome). 23
+> Material-inspired, never copied) and Minimal (monochrome). ${components.length}
 > framework-agnostic \`aet-*\` Web Components + DTCG design tokens, WCAG 2.2
 > AA, zero runtime dependencies. Same component, same API in every language;
 > identity changes via \`data-aether-language\`. Build by hand or with AI and
@@ -590,7 +1026,7 @@ invent them. Style layout with semantic tokens (\`var(--aet-color-surface)\`,
 ## For AI agents
 
 - [llms-full.txt](${RAW}/llms-full.txt): complete docs in one file — install, languages, tokens, every component with copyable examples, do/don't and usage rules. Read this before generating UI.
-- [Component manifest](${RAW}/src/manifest.json): machine-readable manifest of the 23 components (attributes, variants, events, slots, examples), languages/modes and usage rules.
+- [Component manifest](${RAW}/src/manifest.json): machine-readable manifest of the ${components.length} components (attributes, variants, events, slots, examples), languages/modes and usage rules.
 - [MCP server](${RAW}/mcp/README.md): live tools for agents — list_components, get_component, list_languages, get_tokens, get_usage_rules (stdio, \`npx aether-ds-mcp\` once published; from a clone: \`node mcp/server.mjs\`).
 - [Agent skill](${RAW}/skills/aether-ds/SKILL.md): installable skill teaching an agent when and how to use AETHER.
 - [AGENTS.md](${RAW}/AGENTS.md): global usage rules for agents (and repo contract).
@@ -648,7 +1084,7 @@ function componentSection(c) {
 
 const llmsFull = `# AETHER — complete documentation for AI agents
 
-> One Core, four design languages (Glass, Fun, MDL, Minimal), 23
+> One Core, four design languages (Glass, Fun, MDL, Minimal), ${components.length}
 > framework-agnostic \`aet-*\` Web Components, DTCG design tokens, WCAG 2.2 AA,
 > zero runtime dependencies. This file is generated by
 > scripts/build-manifest.mjs from the component source + curated specs;
@@ -728,7 +1164,7 @@ ${ESSENTIAL_TOKENS.map(([v, role]) => `| \`${v}\` | ${role} |`).join('\n')}
 Golden rule: **no literal hex where a token exists.** Names describe roles,
 not values — \`--aet-color-text-muted\`, never a palette name like blue-500.
 
-## Components (23 + aet-tab)
+## Components (${components.length} + child elements)
 
 ${components.map(componentSection).join('\n')}
 ## MCP server

@@ -16,7 +16,10 @@ const styles = /* css */ `
   :host { display: block; }
   .lines { display: flex; flex-direction: column; gap: var(--aet-space-2); }
   .bone {
-    background: var(--aet-color-surface-raised);
+    background: var(--aet-color-surface-sunken);
+    background-image: linear-gradient(100deg, transparent 30%,
+      var(--aet-color-state-hover) 50%, transparent 70%);
+    border: var(--aet-border-width) solid var(--aet-color-surface-border);
     border-radius: var(--aet-radius-sm);
     animation: aet-skeleton-pulse calc(var(--aet-duration-slow) * 3)
       var(--aet-ease-out) infinite alternate;
@@ -24,7 +27,7 @@ const styles = /* css */ `
   .bone.text { height: 1em; width: 100%; }
   .bone.text:last-child { width: 60%; }
   .bone.circle {
-    width: 2.5rem; height: 2.5rem; border-radius: var(--aet-radius-pill);
+    width: 2.5rem; height: 2.5rem; border-radius: var(--aet-radius-avatar);
   }
   .bone.rect { width: 100%; height: 6rem; border-radius: var(--aet-radius-md); }
   @keyframes aet-skeleton-pulse {

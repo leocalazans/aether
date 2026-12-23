@@ -13,18 +13,24 @@ import { AetElement, define, glassSurface } from '../base.js';
 
 const styles = /* css */ `
   :host { display: block; }
+  /* O menu é onde a linguagem mais aparece — e cada uma tem o seu, via
+     tokens nav/layout/shadow/color, sem ramo por linguagem:
+     Glass = cápsula de vidro flutuante (translúcida, rim especular, sem
+     barra lateral); Fun = bloco com traço grosso e sombra dura; MDL =
+     contêiner tonal sem borda, item atual em pílula tonal; Minimal = sem
+     caixa nenhuma, só fio e espaço. Os links (light DOM) vivem em
+     src/components.css e consomem os mesmos tokens. */
   nav {
-    ${glassSurface()}
-    border: var(--aet-border-width) solid var(--aet-color-border);
-    border-radius: var(--aet-radius-lg);
-    box-shadow: var(--aet-shadow-card);
-    padding: var(--aet-space-3);
-    display: flex; flex-direction: column; gap: var(--aet-space-1);
+    ${glassSurface('--aet-color-nav-bg', '--aet-effect-nav-opacity')}
+    border: var(--aet-nav-border-width) solid var(--aet-color-surface-border);
+    border-radius: var(--aet-nav-radius);
+    box-shadow: var(--aet-shadow-nav);
+    padding: var(--aet-layout-nav-pad);
+    display: flex; flex-direction: column; gap: var(--aet-layout-nav-gap);
+    transition: box-shadow var(--aet-duration-normal) var(--aet-ease-out);
   }
   :host([layout="topbar"]) nav {
     flex-direction: row; align-items: center; flex-wrap: wrap;
-    border-radius: var(--aet-radius-md);
-    padding: var(--aet-space-2) var(--aet-space-4);
   }
   @media (forced-colors: active) {
     nav { border-color: CanvasText; box-shadow: none; }

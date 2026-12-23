@@ -6,12 +6,12 @@
  * e a tela de demonstração com o MESMO markup. Só tokens semânticos
  * --aet-* (nenhum hex literal): a cor de cada material vem da linguagem.
  *
- * Contraste: texto sempre --aet-color-text (≥13.3:1 sobre surface em
- * qualquer linguagem × tema × modo) e secundário --aet-color-text-muted
- * (≥6.65:1 sobre bg) — nunca opacity sobre texto. Os blobs coloridos
+ * Contraste: texto sempre --aet-color-text e secundário
+ * --aet-color-text-muted — nunca opacity sobre texto. Os blobs coloridos
  * atrás do vidro são color-mix a 40% com o bg: mesmo com a surface do
- * Glass a 55% de opacidade por cima, o muted fica ≥4.9:1 (pior caso
- * calculado). As regras abaixo também neutralizam a tipografia do
+ * Glass a 52% de opacidade por cima (dark), o muted fica ≥4.85:1 e o
+ * item de menu ≥4.73:1 (pior caso calculado, blob mais claro). As
+ * regras abaixo também neutralizam a tipografia do
  * Storybook Docs (.sbdocs p/h1…), que pintava o texto dos cards de
  * cinza sobre fundo escuro — a origem da queixa de contraste.
  */
@@ -26,18 +26,13 @@
   position: relative;
   overflow: hidden;
   padding: clamp(1.25rem, 4vw, 3rem);
-  border: var(--aet-border-width) solid var(--aet-color-border);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
   border-radius: calc(var(--aet-radius-lg) * 1.5);
   color: var(--aet-color-text);
-  font-family: var(--aet-font-sans);
+  font-family: var(--aet-font-body, var(--aet-font-sans));
   font-size: var(--aet-size-md);
   line-height: var(--aet-leading-normal);
-  background:
-    radial-gradient(56rem 30rem at 8% -6%,
-      color-mix(in srgb, var(--aet-color-accent) 18%, transparent), transparent 62%),
-    radial-gradient(48rem 28rem at 96% 2%,
-      color-mix(in srgb, var(--aet-color-info) 14%, transparent), transparent 60%),
-    var(--aet-color-bg);
+  background: var(--aet-color-bg);
   transition: background-color var(--aet-duration-slow) var(--aet-ease-out),
     color var(--aet-duration-slow) var(--aet-ease-out),
     border-radius var(--aet-duration-slow) var(--aet-ease-out);
@@ -45,6 +40,29 @@
 .aet-intro *,
 .aet-intro *::before,
 .aet-intro *::after { box-sizing: inherit; }
+.aet-intro[data-aether-language="glass"] {
+  background:
+    radial-gradient(56rem 30rem at 8% -6%,
+      color-mix(in srgb, var(--aet-color-accent) 22%, transparent), transparent 62%),
+    radial-gradient(48rem 28rem at 96% 2%,
+      color-mix(in srgb, var(--aet-color-info) 18%, transparent), transparent 60%),
+    radial-gradient(40rem 24rem at 55% 108%,
+      color-mix(in srgb, var(--aet-color-warning) 12%, transparent), transparent 62%),
+    var(--aet-color-bg);
+}
+.aet-intro[data-aether-language="fun"] {
+  background:
+    repeating-linear-gradient(-45deg,
+      color-mix(in srgb, var(--aet-color-accent) 7%, transparent) 0 14px,
+      transparent 14px 28px),
+    var(--aet-color-bg);
+}
+.aet-intro[data-aether-language="mdl"] {
+  background:
+    radial-gradient(56rem 30rem at 8% -6%,
+      color-mix(in srgb, var(--aet-color-accent-soft) 55%, transparent), transparent 62%),
+    var(--aet-color-bg);
+}
 
 /* Neutraliza a tipografia do Docs: cor e fonte vêm dos tokens. */
 .aet-intro h1, .aet-intro h2, .aet-intro h3, .aet-intro h4,
@@ -59,8 +77,8 @@
 .aet-intro ul { margin: 0; padding: 0; list-style: none; }
 .aet-intro a { text-decoration: none; }
 .aet-intro :focus-visible {
-  outline: 2px solid var(--aet-color-focus);
-  outline-offset: 2px;
+  outline: var(--aet-border-focus-width) solid var(--aet-color-focus);
+  outline-offset: var(--aet-border-focus-offset);
 }
 
 /* ---------- topo / hero ---------- */
@@ -68,11 +86,13 @@
   display: flex; align-items: baseline; justify-content: space-between;
   gap: var(--aet-space-4); flex-wrap: wrap;
   padding-bottom: var(--aet-space-6);
-  border-bottom: var(--aet-border-width) solid var(--aet-color-border);
+  border-bottom: var(--aet-border-width-strong) solid var(--aet-color-surface-border);
 }
 .aet-intro-wordmark {
   font-family: var(--aet-font-display);
-  font-size: var(--aet-size-lg); font-weight: 800; letter-spacing: 0.22em;
+  font-size: var(--aet-size-lg);
+  font-weight: var(--aet-type-display-weight);
+  letter-spacing: calc(var(--aet-type-label-tracking) + 0.12em);
 }
 .aet-intro-wordmark span {
   letter-spacing: 0; font-weight: var(--aet-weight-medium);
@@ -92,13 +112,13 @@
 .aet-intro-hero h1 {
   font-family: var(--aet-font-display);
   font-size: clamp(2.75rem, 7.5vw, 5.25rem);
-  font-weight: 800;
+  font-weight: var(--aet-type-display-weight);
   line-height: 0.98;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--aet-type-display-tracking);
   max-width: 14ch;
 }
 .aet-intro-hero h1 .aet-intro-h1-accent {
-  box-shadow: inset 0 -0.14em 0 var(--aet-color-accent);
+  box-shadow: inset 0 calc(var(--aet-border-focus-width) * -2) 0 var(--aet-color-accent);
 }
 .aet-intro-hero-row {
   display: grid; grid-template-columns: minmax(0, 38rem) auto;
@@ -130,8 +150,8 @@
   background: var(--aet-color-surface);
   background: color-mix(in srgb, var(--aet-color-surface)
     calc(var(--aet-effect-surface-raised-opacity, 1) * 100%), transparent);
-  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
-  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
+  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
   border: var(--aet-border-width) solid var(--aet-color-border-strong);
   border-radius: var(--aet-radius-lg);
   box-shadow: var(--aet-shadow-card);
@@ -171,22 +191,32 @@
   background: var(--aet-color-surface);
   background: color-mix(in srgb, var(--aet-color-surface)
     calc(var(--aet-effect-surface-raised-opacity, 1) * 100%), transparent);
-  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
-  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
+  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
   border: var(--aet-border-width) solid var(--aet-color-border-strong);
   border-radius: var(--aet-radius-lg);
   box-shadow: var(--aet-shadow-card);
   transition: transform var(--aet-duration-normal) var(--aet-ease-spring),
     border-color var(--aet-duration-fast) var(--aet-ease-out);
 }
-.aet-intro-tab:hover { transform: translateY(-2px); }
+.aet-intro-tab:hover {
+  transform: translate(var(--aet-motion-hover-x), var(--aet-motion-hover-y));
+  box-shadow: var(--aet-shadow-hover);
+}
+.aet-intro-tab:active {
+  transform: translate(var(--aet-motion-press-x), var(--aet-motion-press-y))
+    scale(var(--aet-motion-press-scale));
+  box-shadow: var(--aet-shadow-pressed);
+}
 .aet-intro-tab[aria-pressed="true"] {
   border-color: var(--aet-color-accent);
-  box-shadow: 0 0 0 2px var(--aet-color-accent), var(--aet-shadow-card);
+  box-shadow: 0 0 0 var(--aet-border-focus-width) var(--aet-color-accent),
+    var(--aet-shadow-card);
 }
 .aet-intro-tab-name {
   display: block; font-family: var(--aet-font-display);
-  font-size: 1.45rem; font-weight: 800; line-height: 1.05;
+  font-size: 1.45rem; font-weight: var(--aet-type-display-weight);
+  letter-spacing: var(--aet-type-display-tracking); line-height: 1.05;
 }
 .aet-intro-tab-desc {
   display: block; margin-top: var(--aet-space-1);
@@ -205,15 +235,19 @@
 .aet-intro-theme {
   display: inline-flex; padding: var(--aet-space-1); gap: var(--aet-space-1);
   background: var(--aet-color-surface);
-  border: var(--aet-border-width) solid var(--aet-color-border-strong);
-  border-radius: var(--aet-radius-pill);
+  border: var(--aet-nav-border-width) solid var(--aet-color-surface-border);
+  border-radius: var(--aet-nav-radius);
+  box-shadow: var(--aet-shadow-nav);
 }
 .aet-intro-theme button {
   font: inherit; font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
   min-height: var(--aet-control-height-sm);
   padding: var(--aet-space-1) var(--aet-space-4);
   color: var(--aet-color-text); background: transparent;
-  border: 0; border-radius: var(--aet-radius-pill); cursor: pointer;
+  border: 0; border-radius: var(--aet-nav-item-radius); cursor: pointer;
+  font-family: var(--aet-font-display);
+  font-weight: var(--aet-type-nav-weight);
+  letter-spacing: var(--aet-type-nav-tracking);
 }
 .aet-intro-theme button[aria-pressed="true"] {
   background: var(--aet-color-accent); color: var(--aet-color-on-accent);
@@ -240,7 +274,16 @@
   font-size: var(--aet-size-sm); font-weight: var(--aet-weight-bold);
   transition: transform var(--aet-duration-fast) var(--aet-ease-spring);
 }
-.aet-intro-mode-chip:hover { transform: translateY(-1px); }
+.aet-intro-mode-chip { box-shadow: var(--aet-shadow-sm); }
+.aet-intro-mode-chip:hover {
+  transform: translate(var(--aet-motion-hover-x), var(--aet-motion-hover-y));
+  box-shadow: var(--aet-shadow-hover);
+}
+.aet-intro-mode-chip:active {
+  transform: translate(var(--aet-motion-press-x), var(--aet-motion-press-y))
+    scale(var(--aet-motion-press-scale));
+  box-shadow: var(--aet-shadow-pressed);
+}
 .aet-intro-mode-chip .aet-intro-mode-dot {
   width: 0.65rem; height: 0.65rem; flex: none;
   background: var(--aet-color-accent);
@@ -254,16 +297,36 @@
 /* ---------- palco da demo: wallpaper + painéis flutuantes ---------- */
 .aet-intro-stage {
   position: relative; overflow: hidden;
-  border: var(--aet-border-width) solid var(--aet-color-border-strong);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
   border-radius: calc(var(--aet-radius-lg) * 1.5);
   box-shadow: var(--aet-shadow-card);
   background: var(--aet-color-bg);
   transition: background-color var(--aet-duration-slow) var(--aet-ease-out),
     border-radius var(--aet-duration-slow) var(--aet-ease-out);
 }
+/* O palco também é sistema: wallpaper colorido só onde há vidro para
+   refratar; Fun é chapado com listras, MDL é tonal, Minimal é papel e fio. */
+.aet-intro-stage[data-aether-language="fun"] {
+  background:
+    repeating-linear-gradient(-45deg,
+      color-mix(in srgb, var(--aet-color-warning) 9%, transparent) 0 14px,
+      transparent 14px 28px),
+    var(--aet-color-bg);
+  border-width: var(--aet-border-width-strong);
+}
+.aet-intro-stage[data-aether-language="mdl"] {
+  background:
+    radial-gradient(36rem 20rem at 15% -5%,
+      color-mix(in srgb, var(--aet-color-accent-soft) 70%, transparent), transparent 62%),
+    var(--aet-color-bg);
+}
+.aet-intro-stage[data-aether-language="minimal"] {
+  background: var(--aet-color-bg);
+}
+.aet-intro-stage:not([data-aether-language="glass"]) .aet-intro-blob { display: none; }
 /* Profundidade colorida atrás dos painéis — é o que o Glass refrata.
    40% de mix com o bg é o teto provado de contraste (ver cabeçalho). */
-.aet-intro-blob { position: absolute; pointer-events: none; }
+.aet-intro-blob { position: absolute; pointer-events: none; filter: blur(3rem); }
 .aet-intro-blob--accent {
   width: 34rem; height: 34rem; border-radius: 50%;
   top: -14rem; left: -8rem;
@@ -286,31 +349,40 @@
 }
 .aet-intro-screen {
   position: relative; display: flex; flex-direction: column;
-  gap: var(--aet-space-4);
+  gap: var(--aet-layout-stack-gap);
   padding: clamp(1rem, 3vw, 1.75rem);
 }
 /* Painel flutuante: vidro líquido no Glass, sólido nas outras —
    quem decide é o token de efeito, não um ramo por linguagem. */
 .aet-intro-panel {
   position: relative;
-  padding: var(--aet-space-4) var(--aet-space-6);
   background: var(--aet-color-surface);
   background: color-mix(in srgb, var(--aet-color-surface)
     calc(var(--aet-effect-surface-opacity, 1) * 100%), transparent);
-  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
-  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
-  border: var(--aet-border-width) solid var(--aet-color-border);
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
+  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
   border-radius: var(--aet-radius-lg);
   box-shadow: var(--aet-shadow-card);
+  padding: var(--aet-layout-card-pad-y) var(--aet-layout-card-pad-x);
 }
-/* Borda especular: só o Glass ganha o fio de luz no topo. */
-[data-aether-language="glass"] .aet-intro-panel::before,
-[data-aether-language="glass"] .aet-intro-tab::before {
+/* Sheen especular: a luz pegando na superfície do vidro. A força vem do
+   token de highlight (0 fora do Glass) e acende em hover. */
+.aet-intro-panel::before,
+.aet-intro-tab::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(180deg,
-    color-mix(in srgb, var(--aet-color-text) 14%, transparent),
-    transparent 42%);
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--aet-color-specular)
+      calc(var(--aet-effect-highlight-opacity) * 100%), transparent),
+    transparent 46%);
+}
+.aet-intro-panel:hover::before,
+.aet-intro-tab:hover::before {
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--aet-color-specular)
+      calc(var(--aet-effect-highlight-hover-opacity) * 100%), transparent),
+    transparent 52%);
 }
 .aet-intro-screen-head {
   display: flex; align-items: center; justify-content: space-between;
@@ -329,12 +401,16 @@
   gap: var(--aet-space-4);
 }
 .aet-intro-kpi-label {
-  font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
+  font-family: var(--aet-font-display);
+  font-size: var(--aet-size-xs); font-weight: var(--aet-type-label-weight);
+  letter-spacing: var(--aet-type-label-tracking);
+  text-transform: var(--aet-type-label-transform);
   color: var(--aet-color-text);
 }
 .aet-intro-kpi-value {
   font-family: var(--aet-font-display);
-  font-size: 2.1rem; font-weight: 800; line-height: 1.1;
+  font-size: 2.1rem; font-weight: var(--aet-type-display-weight);
+  letter-spacing: var(--aet-type-display-tracking); line-height: 1.1;
   margin: var(--aet-space-1) 0 var(--aet-space-2);
 }
 .aet-intro-kpi-note {
@@ -395,7 +471,9 @@
 }
 .aet-intro-lang h3 {
   font-family: var(--aet-font-display);
-  font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: var(--aet-type-display-weight);
+  letter-spacing: var(--aet-type-display-tracking); line-height: 1;
 }
 .aet-intro-lang-intent {
   margin-top: var(--aet-space-4); font-size: 1.08rem; max-width: 34rem;
@@ -403,6 +481,26 @@
 .aet-intro-lang-facts { margin-top: var(--aet-space-4); display: grid; gap: var(--aet-space-2); }
 .aet-intro-lang-facts li { font-weight: var(--aet-weight-medium); }
 .aet-intro-lang-facts strong { font-weight: 800; }
+.aet-intro-system {
+  margin-top: var(--aet-space-6);
+  display: grid; gap: 0;
+  border-top: var(--aet-border-width) solid var(--aet-color-border);
+}
+.aet-intro-system li {
+  display: grid; grid-template-columns: 8.5rem 1fr; gap: var(--aet-space-4);
+  padding: var(--aet-space-2) 0;
+  border-bottom: var(--aet-border-width) solid var(--aet-color-border);
+  font-weight: var(--aet-weight-medium); font-size: var(--aet-size-sm);
+}
+.aet-intro-system li span {
+  font-family: var(--aet-font-display);
+  font-weight: var(--aet-type-label-weight);
+  letter-spacing: var(--aet-type-label-tracking);
+  text-transform: var(--aet-type-label-transform);
+  font-size: var(--aet-size-xs);
+  color: var(--aet-color-text-muted);
+  padding-top: 0.2em;
+}
 .aet-intro-lang-refusal {
   margin-top: var(--aet-space-4); max-width: 34rem;
   font-size: var(--aet-size-sm); font-weight: var(--aet-weight-semibold);
@@ -452,7 +550,7 @@
 /* Minimal: fio, mono, espaço — nada além. */
 .aet-intro-lang--minimal {
   background: transparent; border: 0;
-  border-top: 2px solid var(--aet-color-text);
+  border-top: var(--aet-border-width-strong) solid var(--aet-color-text);
   border-radius: 0; padding-left: 0; padding-right: 0;
 }
 .aet-intro-minimal-rows { font-family: var(--aet-font-mono); font-size: var(--aet-size-sm); }
@@ -472,7 +570,7 @@
   font-family: var(--aet-font-display); font-size: var(--aet-size-lg);
   font-weight: var(--aet-weight-bold);
   padding-top: var(--aet-space-3);
-  border-top: calc(var(--aet-border-width) * 3) solid var(--aet-color-accent);
+  border-top: var(--aet-border-width-strong) solid var(--aet-color-accent);
 }
 .aet-intro-axes p { margin-top: var(--aet-space-2); font-weight: var(--aet-weight-medium); }
 .aet-intro-axes code, .aet-intro-code code {
@@ -504,7 +602,7 @@
   color: var(--aet-color-text); font-weight: var(--aet-weight-semibold);
 }
 .aet-intro-links a span { color: var(--aet-color-link); font-weight: var(--aet-weight-bold); }
-.aet-intro-links a:hover { background: var(--aet-color-accent-soft); }
+.aet-intro-links a:hover { background: var(--aet-color-state-hover); }
 
 .aet-intro-ai {
   margin-top: var(--aet-space-6);
@@ -512,8 +610,8 @@
   background: var(--aet-color-surface);
   background: color-mix(in srgb, var(--aet-color-surface)
     calc(var(--aet-effect-surface-opacity, 1) * 100%), transparent);
-  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
-  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1));
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
+  backdrop-filter: blur(var(--aet-effect-blur, 0px)) saturate(var(--aet-effect-saturate, 1)) brightness(var(--aet-effect-brightness, 1));
   border: var(--aet-border-width) solid var(--aet-color-border-strong);
   border-radius: var(--aet-radius-lg);
   box-shadow: var(--aet-shadow-card);
@@ -534,10 +632,16 @@
   border: var(--aet-border-width) solid var(--aet-color-border-strong);
   border-radius: var(--aet-radius-md);
   color: var(--aet-color-text);
+  box-shadow: var(--aet-shadow-sm);
   transition: border-color var(--aet-duration-fast) var(--aet-ease-out),
+    box-shadow var(--aet-duration-fast) var(--aet-ease-out),
     transform var(--aet-duration-fast) var(--aet-ease-spring);
 }
-.aet-intro-ai-list a:hover { border-color: var(--aet-color-accent); transform: translateY(-2px); }
+.aet-intro-ai-list a:hover {
+  border-color: var(--aet-color-accent);
+  box-shadow: var(--aet-shadow-hover);
+  transform: translate(var(--aet-motion-hover-x), var(--aet-motion-hover-y));
+}
 .aet-intro-ai-list code {
   font-family: var(--aet-font-mono); font-weight: 800;
   color: var(--aet-color-link); font-size: var(--aet-size-md);
@@ -574,7 +678,8 @@
     animation: none !important;
   }
   .aet-intro-tab:hover, .aet-intro-mode-chip:hover,
-  .aet-intro-ai-list a:hover { transform: none; }
+  .aet-intro-ai-list a:hover,
+  .aet-intro-tab:active, .aet-intro-mode-chip:active { transform: none; }
 }
 @media (forced-colors: active) {
   .aet-intro, .aet-intro-stage, .aet-intro-panel, .aet-intro-tab,

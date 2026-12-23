@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <RootNamespace>Aether.Native</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.*" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.*" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.*" />
+  </ItemGroup>
+
+  <!-- Tokens gerados de tokens/aether.tokens.json (npm run build:native).
+       Linkados, nao copiados: regenerar o JSON atualiza este projeto. -->
+  <ItemGroup>
+    <AvaloniaResource Include="..\..\..\generated\dotnet\AetherTokens.axaml"
+                      Link="Themes\Generated\AetherTokens.axaml" />
+    <AvaloniaResource Include="..\..\..\generated\dotnet\variants\*.axaml"
+                      Link="Themes\Generated\Variants\%(Filename)%(Extension)" />
+    <Compile Include="..\..\..\generated\dotnet\AetherTokens.cs"
+             Link="Tokens\AetherTokens.cs" />
+  </ItemGroup>
+</Project>

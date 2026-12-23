@@ -19,21 +19,53 @@ export const MODES = ['cartoon', 'editorial', 'geometric', 'pop'];
 export const THEMES = ['dark', 'light'];
 
 const COLOR_TOKENS = [
-  'bg', 'surface', 'surface-raised', 'input-bg', 'border', 'border-strong',
+  'bg', 'surface', 'surface-raised', 'surface-sunken', 'input-bg', 'border',
+  'border-strong', 'surface-border', 'button-border',
   'text', 'text-muted', 'accent', 'accent-hover', 'accent-active', 'on-accent',
   'accent-soft', 'danger', 'danger-soft', 'on-danger', 'warning', 'warning-soft',
   'on-warning', 'success', 'success-soft', 'on-success', 'info', 'info-soft',
   'on-info', 'link', 'focus', 'overlay', 'disabled-bg', 'disabled-text',
+  'state-hover', 'state-pressed', 'state-selected', 'specular',
+  'nav-bg', 'nav-current-bg', 'nav-current-text', 'nav-hover-bg',
+  'nav-indicator', 'nav-item-border-hover', 'nav-current-border',
+  'tab-selected-bg', 'tab-selected-text',
 ];
 
 /** Grupos semânticos por linguagem×tema, na ordem de emissão. */
+/**
+ * Cada linguagem é um sistema completo, não uma máscara de cor: geometria
+ * (radius), elevação/material (shadow+effect), borda/foco, tipografia
+ * (font+type), assinatura de movimento (motion), ritmo (layout) e
+ * tratamento de navegação (nav) são tokens semânticos por linguagem×tema
+ * (e por modo do Fun). Componente consome o papel; a linguagem decide o valor.
+ */
 const SEMANTIC_GROUPS = [
   ['color', COLOR_TOKENS],
-  ['radius', ['sm', 'md', 'lg', 'pill']],
-  ['shadow', ['sm', 'md', 'card']],
-  ['border', ['width']],
-  ['effect', ['blur', 'saturate', 'surface-opacity', 'surface-raised-opacity', 'input-opacity']],
-  ['font', ['display']],
+  ['radius', ['sm', 'md', 'lg', 'pill', 'avatar', 'switch', 'tab']],
+  ['shadow', ['sm', 'md', 'card', 'hover', 'pressed', 'focus', 'nav', 'nav-current', 'inset']],
+  ['border', ['width', 'width-strong', 'focus-width', 'focus-offset']],
+  ['effect', [
+    'blur', 'saturate', 'brightness', 'surface-opacity', 'surface-raised-opacity',
+    'input-opacity', 'nav-opacity', 'chrome-opacity',
+    'highlight-opacity', 'highlight-hover-opacity',
+  ]],
+  ['font', ['display', 'body']],
+  ['type', [
+    'display-weight', 'display-tracking', 'heading-weight', 'heading-tracking',
+    'heading-scale', 'label-weight', 'label-tracking', 'label-transform',
+    'button-weight', 'button-tracking', 'button-transform',
+    'nav-weight', 'nav-tracking',
+  ]],
+  ['motion', [
+    'duration-fast', 'duration-normal', 'duration-slow', 'ease-out', 'ease-spring',
+    'press-x', 'press-y', 'press-scale', 'hover-x', 'hover-y',
+  ]],
+  ['layout', [
+    'card-pad-x', 'card-pad-y', 'nav-pad', 'nav-gap', 'nav-item-height',
+    'nav-item-pad-x', 'stack-gap', 'accent-bar-width', 'tab-indicator-height',
+    'progress-height',
+  ]],
+  ['nav', ['border-width', 'radius', 'item-radius', 'item-border-width', 'indicator-width']],
 ];
 
 /** Grupos da base compartilhada, na ordem de emissão. */
@@ -227,7 +259,12 @@ function declarations(tokens, blockPath, groups, { required = true } = {}) {
       if (required) missing.push([...blockPath, group, name].join('.'));
       return;
     }
-    out.push([group, group === 'motion' ? `--aet-${name}` : `--aet-${group}-${name}`, formatValue(token, resolveValue(tokens, token.$value))]);
+    // duration-*/ease-* mantêm o nome histórico (--aet-duration-fast);
+    // o resto do grupo motion leva o prefixo do grupo (--aet-motion-press-x).
+    const varName = group === 'motion' && /^(duration|ease)-/.test(name)
+      ? `--aet-${name}`
+      : `--aet-${group}-${name}`;
+    out.push([group, varName, formatValue(token, resolveValue(tokens, token.$value))]);
   };
   for (const [group, names] of groups) {
     for (const name of names) emit(group, name);
@@ -346,15 +383,30 @@ export function buildCss(tokens) {
   // color-mix), depois a versão translúcida com blur+saturate. A borda
   // especular e os highlights inset vêm dos tokens de borda/sombra do Glass;
   // fora dele as opacidades são 1 e blur/saturate são neutros (sólido).
-  blocks.push(`/* Superfície de vidro líquido (Glass): sólido como fallback, translúcido por cima. */
+  blocks.push(`/* Superfície de vidro líquido (Glass): sólido como fallback, translúcido
+   por cima, com sheen especular diagonal (a luz pegando na borda do vidro)
+   e refração simulada (blur + saturate + brightness do backdrop). Fora do
+   Glass os tokens de efeito são neutros/sólidos e isto é superfície comum. */
 .aether-glass {
   background: var(--aet-color-surface);
-  background: color-mix(in srgb, var(--aet-color-surface) calc(var(--aet-effect-surface-opacity) * 100%), transparent);
-  border: var(--aet-border-width) solid var(--aet-color-border);
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--aet-color-specular) calc(var(--aet-effect-highlight-opacity) * 100%), transparent),
+      transparent 46%),
+    color-mix(in srgb, var(--aet-color-surface) calc(var(--aet-effect-surface-opacity) * 100%), transparent);
+  border: var(--aet-border-width) solid var(--aet-color-surface-border);
   border-radius: var(--aet-radius-lg);
   box-shadow: var(--aet-shadow-card);
-  -webkit-backdrop-filter: blur(var(--aet-effect-blur)) saturate(var(--aet-effect-saturate));
-  backdrop-filter: blur(var(--aet-effect-blur)) saturate(var(--aet-effect-saturate));
+  -webkit-backdrop-filter: blur(var(--aet-effect-blur)) saturate(var(--aet-effect-saturate)) brightness(var(--aet-effect-brightness));
+  backdrop-filter: blur(var(--aet-effect-blur)) saturate(var(--aet-effect-saturate)) brightness(var(--aet-effect-brightness));
+}
+.aether-glass:hover {
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--aet-color-specular) calc(var(--aet-effect-highlight-hover-opacity) * 100%), transparent),
+      transparent 52%),
+    color-mix(in srgb, var(--aet-color-surface) calc(var(--aet-effect-surface-opacity) * 100%), transparent);
+  box-shadow: var(--aet-shadow-hover);
 }`);
 
   // Fallback sólido do vidro, no nível dos tokens (vale para .aether-glass e
@@ -365,9 +417,14 @@ export function buildCss(tokens) {
   const solidGlass = `{
     --aet-effect-blur: 0px;
     --aet-effect-saturate: 1;
+    --aet-effect-brightness: 1;
     --aet-effect-surface-opacity: 1;
     --aet-effect-surface-raised-opacity: 1;
     --aet-effect-input-opacity: 1;
+    --aet-effect-nav-opacity: 1;
+    --aet-effect-chrome-opacity: 1;
+    --aet-effect-highlight-opacity: 0;
+    --aet-effect-highlight-hover-opacity: 0;
   }`;
   const solidSelectors = `  :root,
   [data-aether-language],
@@ -383,9 +440,11 @@ ${solidSelectors} ${solidGlass}
 ${solidSelectors} ${solidGlass}
 }`);
 
-  blocks.push(`/* Movimento reduzido: durações zeradas, não apenas encurtadas. */
+  blocks.push(`/* Movimento reduzido: durações zeradas, não apenas encurtadas.
+   As durações são por linguagem/modo, então os seletores têm a mesma
+   especificidade dos blocos de linguagem (subárvore inclusa). */
 @media (prefers-reduced-motion: reduce) {
-  :root {
+${solidSelectors} {
     --aet-duration-fast: 0ms;
     --aet-duration-normal: 0ms;
     --aet-duration-slow: 0ms;
@@ -407,9 +466,14 @@ ${solidSelectors} ${solidGlass}
     --aet-color-link: LinkText;
     --aet-effect-blur: 0px;
     --aet-effect-saturate: 1;
+    --aet-effect-brightness: 1;
     --aet-effect-surface-opacity: 1;
     --aet-effect-surface-raised-opacity: 1;
     --aet-effect-input-opacity: 1;
+    --aet-effect-nav-opacity: 1;
+    --aet-effect-chrome-opacity: 1;
+    --aet-effect-highlight-opacity: 0;
+    --aet-effect-highlight-hover-opacity: 0;
   }
 
   .aether-glass {

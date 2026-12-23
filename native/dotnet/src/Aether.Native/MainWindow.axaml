@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Aether.Native.Controls"
+        x:Class="Aether.Native.MainWindow"
+        Title="AETHER nativo — .NET/Avalonia (sem webview)"
+        Width="880" Height="640" MinWidth="560" MinHeight="420"
+        Background="{DynamicResource AetColorBgBrush}"
+        FontFamily="{DynamicResource AetFontSans}">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16">
+      <TextBlock Text="AETHER nativo" FontSize="{DynamicResource AetSizeXl}"
+                 FontWeight="Bold" Foreground="{DynamicResource AetColorTextBrush}" />
+      <TextBlock TextWrapping="Wrap" FontSize="{DynamicResource AetSizeMd}"
+                 Foreground="{DynamicResource AetColorTextMutedBrush}"
+                 Text="Janela nativa (.NET/Avalonia), sem WebView — mesmos tokens e componentes do web, nas 4 linguagens. Troque a variante:" />
+
+      <WrapPanel>
+        <controls:AetButton Content="Glass" Classes="size-sm" Margin="0,0,8,8"
+                            Click="OnVariantClick" Tag="glass" />
+        <controls:AetButton Content="Fun" Classes="size-sm" Margin="0,0,8,8"
+                            Click="OnVariantClick" Tag="fun" />
+        <controls:AetButton Content="MDL" Classes="size-sm" Margin="0,0,8,8"
+                            Click="OnVariantClick" Tag="mdl" />
+        <controls:AetButton Content="Minimal" Classes="size-sm" Margin="0,0,8,8"
+                            Click="OnVariantClick" Tag="minimal" />
+        <controls:AetButton x:Name="ThemeButton" Content="Tema: dark"
+                            Variant="Ghost" Classes="size-sm" Margin="0,0,8,8"
+                            Click="OnThemeClick" />
+      </WrapPanel>
+
+      <controls:AetCard>
+        <StackPanel Spacing="12">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="aet-card" FontSize="{DynamicResource AetSizeLg}"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource AetColorTextBrush}" />
+            <controls:AetBadge Content="nativo" Tone="Success" />
+            <controls:AetBadge x:Name="VariantBadge" Content="glass-dark" Tone="Info" />
+          </StackPanel>
+          <TextBlock TextWrapping="Wrap"
+                     Foreground="{DynamicResource AetColorTextMutedBrush}"
+                     Text="Superficie, borda, raio e sombra vem dos tokens semanticos da variante atual." />
+
+          <StackPanel Spacing="4">
+            <TextBlock Text="Nome da oficina" FontSize="{DynamicResource AetSizeSm}"
+                       Foreground="{DynamicResource AetColorTextBrush}" />
+            <TextBox x:Name="NameInput" Classes="aet" />
+            <TextBlock Text="Label visivel sempre; placeholder nao e label."
+                       FontSize="{DynamicResource AetSizeSm}"
+                       Foreground="{DynamicResource AetColorTextMutedBrush}" />
+          </StackPanel>
+
+          <WrapPanel>
+            <controls:AetButton Content="Salvar" Margin="0,0,8,8" Click="OnSaveClick" />
+            <controls:AetButton Content="Cancelar" Variant="Secondary" Margin="0,0,8,8" />
+            <controls:AetButton Content="Excluir" Variant="Danger" Margin="0,0,8,8" />
+            <controls:AetButton Content="Desabilitado" IsEnabled="False" Margin="0,0,8,8" />
+          </WrapPanel>
+          <TextBlock x:Name="StatusText" FontSize="{DynamicResource AetSizeSm}"
+                     Foreground="{DynamicResource AetColorSuccessBrush}" />
+        </StackPanel>
+      </controls:AetCard>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

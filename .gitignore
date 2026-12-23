@@ -22,3 +22,9 @@ Thumbs.db
 # Vercel / Turborepo (local)
 .vercel/
 .turbo/
+
+# Nativo (Rust/.NET)
+native/rust/target/
+native/dotnet/**/bin/
+native/dotnet/**/obj/
+native/dotnet/**/publish/

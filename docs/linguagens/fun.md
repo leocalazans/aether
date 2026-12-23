@@ -58,3 +58,24 @@ Regras dos modos:
 - Diversão em fluxo crítico: dinheiro, segurança e erro pedem tom direto, em qualquer
   modo. Nada de emoji no botão de pagamento.
 - Expressão que custa acessibilidade: contraste, foco e label são do Core.
+
+## Sistema (tokens)
+
+Bloco impresso, até o fim — tudo em token, sem ramo no componente:
+
+- **Geometria**: quadrada (raios 2/4/6), avatar/badge/switch quadrados, traço
+  grosso (borda 2–3px). Pill só em círculo natural (radio, spinner).
+- **Material**: cor chapada, sombra dura offset com blur zero em toda elevação;
+  hover desliza contra a sombra que cresce, press afunda o bloco e a sombra
+  colapsa (`motion.press-*` + `shadow.pressed`).
+- **Tipografia**: display 800, botão em caixa alta; cada modo tem caixa/tracking
+  próprios (Cartoon caixa normal arredondada, Editorial serifado com eyebrow
+  muito espaçado, Geometric caixa alta espaçada, Pop sticker).
+- **Motion**: spring elástico contido (140–280ms); Editorial é a exceção plana e
+  precisa, Geometric é rápido e exato, Pop é o mais elástico.
+- **Navegação**: menu em bloco com traço grosso e sombra dura; item atual
+  preenchido de accent com sombra própria — **sem barra lateral**. Editorial
+  vira índice de revista: sem caixa, fio de 2px no item atual.
+- **Modos**: Cartoon (traço mais grosso, mais elástico), Editorial (serifado,
+  plano, regras), Geometric (raio zero, caixa alta espaçada), Pop (sombra dura
+  colorida). Modo muda o sistema inteiro, não só a paleta.

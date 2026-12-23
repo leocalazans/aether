@@ -19,7 +19,7 @@ const styles = /* css */ `
   :host { display: block; }
   .wrap {
     ${glassSurface()}
-    border: var(--aet-border-width) solid var(--aet-color-border);
+    border: var(--aet-border-width) solid var(--aet-color-surface-border);
     border-radius: var(--aet-radius-lg);
     box-shadow: var(--aet-shadow-card);
     overflow-x: auto;

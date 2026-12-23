@@ -2,7 +2,57 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
-## [Unreleased]
+## [1.3.0] — 2026-12-23
+
+### Added
+
+- **30 componentes novos (53 no total)**: accordion, avatar-group, banner,
+  bottom-navigation, calendar, carousel, chip, combobox, command-palette,
+  date-picker, drawer, dropdown-menu, file-upload, icon-button, list, menu,
+  number-input, popover, rating, segmented-control, slider, spinner, stepper,
+  tag, time-picker, toggle-group, tree, kbd, stat e timeline — acessíveis,
+  form-associated onde aplicável, stories EN/pt-BR, manifesto/llms com do/don't.
+- **Fundação nativa sem webview**: exportadores de tokens DTCG para Rust e
+  .NET (XAML + C#) em `native/generated/`, scaffolds de janela nativa
+  `native/rust/` (egui/eframe, compilado e linkado em Linux) e
+  `native/dotnet/` (Avalonia), e `docs/NATIVE.md` com a comparação de stacks
+  e o contrato compartilhado.
+
+
+### Changed
+
+- **Linguagens como sistemas profundos (não máscaras de cor)**: cada linguagem —
+  e cada modo do Fun — agora define em tokens DTCG geometria, espessura de
+  borda, elevação/material, tipografia (peso/tracking/caixa/escala), assinatura
+  de movimento (duração/curva/press/hover), ritmo e tratamento de navegação.
+  Tokens novos: `color.state-*`/`specular`/`nav-*`/`tab-selected-*`/
+  `surface-sunken`, `radius.avatar|switch|tab`, `shadow.hover|pressed|focus|
+  nav|nav-current|inset`, `border.width-strong|focus-*`,
+  `effect.brightness|nav-opacity|chrome-opacity|highlight-*`, `font.body`,
+  `type.*`, `motion.press-*|hover-*` (com durações/curvas por linguagem),
+  `layout.*` e `nav.*`. Componentes consomem os papéis sem ramo por linguagem
+  e sem mudar API.
+- **Glass é vidro de verdade**: blur 28px, saturate ~2, brightness, sheen
+  especular diagonal que acende em hover, rim especular completo (topo/
+  lateral/base), profundidade em camadas sobre wallpaper colorido nas demos e
+  press que comprime. Fallbacks sólidos (sem backdrop-filter, transparência
+  reduzida, forced-colors) cobrem os novos tokens de efeito.
+- **Menu por linguagem, sem borda lateral genérica**: Glass flutua como cápsula
+  de vidro com item atual em pílula acesa; Fun é bloco impresso de traço grosso
+  e sombra dura, item atual preenchido; MDL é contêiner tonal sem borda com
+  pílula tonal e state layers; Minimal não tem caixa — texto, espaço e fio de
+  2px (Editorial segue o fio). Tabs e paginação falam a mesma língua do menu.
+- **Fun de bloco até o fim**: sombra dura offset em toda elevação (colapsa no
+  press), avatar/badge/switch quadrados, caixa alta expressiva; modos com
+  sistema próprio (Cartoon elástico, Editorial serifado e plano com regras,
+  Geometric caixa alta espaçada, Pop sticker). **MDL** com state layers e
+  movimento padrão sem bounce. **Minimal** com sombra zero, lift zero e
+  movimento quase invisível.
+- Intro do Storybook e landing refeitas para provar o sistema: espécime de
+  menu em cada linguagem, palco/wallpaper por linguagem e fatos de
+  geometria/material/movimento/navegação. Contraste AA provado também com
+  composição alfa (state layers, item atual translúcido) e testes de distinção
+  de sistema entre linguagens.
 
 ## [1.2.0] - 2026-12-23
 

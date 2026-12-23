@@ -53,7 +53,7 @@ const COPY = {
         this page is already wearing the language you pick.
       </>
     ),
-    meta: ['23 Web Components, no framework', 'DTCG design tokens', 'WCAG 2.2 AA, contrast proven by tests'],
+    meta: ['53 Web Components, no framework', 'DTCG design tokens', 'WCAG 2.2 AA, contrast proven by tests'],
     copy: 'Copy',
     copied: 'Copied',
     tabsLabel: 'Design language',
@@ -62,10 +62,10 @@ const COPY = {
     light: 'Light',
     modeLabel: 'Fun mode',
     tabDesc: {
-      glass: 'Liquid material, depth',
-      fun: 'Square, expressive, modes',
-      mdl: 'Familiar, productive',
-      minimal: 'Monochrome, essential',
+      glass: 'Liquid material, specular rim, floating menus',
+      fun: 'Square blocks, hard shadows, four modes',
+      mdl: 'Tonal layers, state layers, familiar',
+      minimal: 'Hairlines, space, no shadow at all',
     },
     captionSame: 'Same HTML, same components — only the attributes change.',
     demo: {
@@ -100,38 +100,63 @@ const COPY = {
     winsBy: 'Wins by',
     useFor: 'Use for',
     refuses: 'Refuses',
+    systemLabels: ['Geometry', 'Material', 'Motion', 'Navigation'],
     languages: {
       glass: {
         name: 'Glass',
         intent:
-          'A liquid material: translucent surfaces float over colored depth, blurring and saturating what is behind them, with a specular edge where the light catches. Premium without shouting — the interface feels like an object, not a document.',
+          'A liquid material, not a translucent card: surfaces float over colored depth, refracting what is behind them (blur, saturation, brightness), with a specular rim and a sheen that answers the pointer. Premium without shouting — the interface feels like an object, not a document.',
         wins: 'impact and perceived quality',
         use: 'premium SaaS, showcase surfaces, dashboards that sell the product',
-        refuses: 'gradients, glow and colored shadows — one contained effect, done well',
+        refuses: 'decorative gradients, glow and colored shadows — the only gradient is light on the material itself',
+        system: [
+          'continuous corners, capsule controls',
+          'translucent layers, specular rim, hover sheen',
+          'fluid 180–320ms, compresses on press',
+          'floating glass capsule; current item is a lit pill, no side bar',
+        ],
       },
       fun: {
         name: 'Fun',
         intent:
-          'Personality in square blocks: bold color, thick borders, hard shadows and display type with an opinion. Four expressive modes — Cartoon, Editorial, Geometric and Pop — art-direct the same components without becoming four design systems.',
+          'Personality in square blocks: flat color, thick strokes, hard offset shadows and display type with an opinion. Pressing sinks the block into its own shadow. Four modes — Cartoon, Editorial, Geometric and Pop — art-direct the whole system, from serif magazine rules to pop stickers.',
         wins: 'emotion and memorability',
         use: 'consumer products, campaigns, brands that need a face',
         refuses: 'being childish — direct tone in critical flows, always',
+        system: [
+          'square blocks, thick strokes, square avatars',
+          'flat color, hard offset shadow, no blur',
+          'elastic spring; press collapses the shadow',
+          'printed block menu; current item filled, with its own shadow',
+        ],
       },
       mdl: {
         name: 'MDL',
         intent:
-          'The familiar one: tonal surfaces, generous corners and patterns people already know from modern Material — inspired by it, never copied. Users spend zero effort learning the interface and all of it on the task.',
+          'The familiar one: tonal surfaces in layers, state layers answering hover and press, generous corners and patterns people already know from modern Material — inspired by it, never copied. Users spend zero effort learning the interface and all of it on the task.',
         wins: 'habit and productivity',
         use: 'internal tools, dense workflows, teams that ship fast',
         refuses: 'copying Material components or tokens — familiarity, not imitation',
+        system: [
+          'generous tonal corners, pill navigation',
+          'tonal layers; hover/pressed are state layers',
+          'standard curves, no bounce, nothing theatrical',
+          'borderless tonal container; current item is a tonal pill',
+        ],
       },
       minimal: {
         name: 'Minimal',
         intent:
-          'Monochrome essentialism: hairlines, type and space carry everything. No decorative color, no empty gestures — precision that will not look dated in five years.',
+          'Monochrome essentialism: hairlines, type and space carry everything. Zero shadow, zero lift, zero decoration — hierarchy is spacing and weight. Precision that will not look dated in five years.',
         wins: 'maturity and longevity',
         use: 'finance, documentation, products that must age well',
         refuses: 'decorative color and emptiness that removes information',
+        system: [
+          'near-square corners, 1px hairlines',
+          'no shadow, no effect — space is the hierarchy',
+          'almost invisible; nothing lifts or bounces',
+          'no box at all: text, space and a 2px rule',
+        ],
       },
     },
     funSticker: '4 modes, 1 core',
@@ -197,7 +222,7 @@ const COPY = {
         está vestindo a linguagem que você escolher.
       </>
     ),
-    meta: ['23 Web Components, sem framework', 'Tokens de design DTCG', 'WCAG 2.2 AA, contraste provado por testes'],
+    meta: ['53 Web Components, sem framework', 'Tokens de design DTCG', 'WCAG 2.2 AA, contraste provado por testes'],
     copy: 'Copiar',
     copied: 'Copiado',
     tabsLabel: 'Linguagem de design',
@@ -206,10 +231,10 @@ const COPY = {
     light: 'Claro',
     modeLabel: 'Modo do Fun',
     tabDesc: {
-      glass: 'Material líquido, profundidade',
-      fun: 'Quadrado, expressivo, modos',
-      mdl: 'Familiar, produtivo',
-      minimal: 'Monocromático, essencial',
+      glass: 'Material líquido, rim especular, menu flutuante',
+      fun: 'Blocos quadrados, sombra dura, quatro modos',
+      mdl: 'Camadas tonais, state layers, familiar',
+      minimal: 'Fios, espaço, sombra nenhuma',
     },
     captionSame: 'Mesmo HTML, mesmos componentes — só os atributos mudam.',
     demo: {
@@ -244,38 +269,63 @@ const COPY = {
     winsBy: 'Conquista por',
     useFor: 'Use para',
     refuses: 'Recusa',
+    systemLabels: ['Geometria', 'Material', 'Movimento', 'Navegação'],
     languages: {
       glass: {
         name: 'Glass',
         intent:
-          'Um material líquido: superfícies translúcidas flutuam sobre profundidade colorida, desfocando e saturando o que está atrás, com a borda especular onde a luz pega. Premium sem gritar — a interface parece um objeto, não um documento.',
+          'Um material líquido, não um card translúcido: as superfícies flutuam sobre profundidade colorida refratando o que está atrás (blur, saturação, brilho), com rim especular e um sheen que responde ao ponteiro. Premium sem gritar — a interface parece um objeto, não um documento.',
         wins: 'impacto e qualidade percebida',
         use: 'SaaS premium, superfícies de vitrine, dashboards que vendem o produto',
-        refuses: 'gradiente, glow e sombra colorida — um efeito contido, bem feito',
+        refuses: 'gradiente decorativo, glow e sombra colorida — o único gradiente é a luz no próprio material',
+        system: [
+          'cantos contínuos, controles em cápsula',
+          'camadas translúcidas, rim especular, sheen no hover',
+          'fluido, 180–320ms; comprime ao pressionar',
+          'cápsula de vidro flutuante; item atual é pílula acesa, sem barra lateral',
+        ],
       },
       fun: {
         name: 'Fun',
         intent:
-          'Personalidade em blocos quadrados: cor forte, borda grossa, sombra dura e tipografia display com opinião. Quatro modos expressivos — Cartoon, Editorial, Geometric e Pop — fazem a direção de arte dos mesmos componentes sem virar quatro design systems.',
+          'Personalidade em blocos quadrados: cor chapada, traço grosso, sombra dura offset e tipografia display com opinião. Pressionar afunda o bloco na própria sombra. Quatro modos — Cartoon, Editorial, Geometric e Pop — dirigem o sistema inteiro, da regra de revista serifada ao sticker pop.',
         wins: 'emoção e memorabilidade',
         use: 'produtos de consumo, campanhas, marcas que precisam de um rosto',
         refuses: 'ser infantil — tom direto em fluxo crítico, sempre',
+        system: [
+          'blocos quadrados, traço grosso, avatar quadrado',
+          'cor chapada, sombra dura offset, blur nenhum',
+          'spring elástico; o press colapsa a sombra',
+          'menu em bloco impresso; item atual preenchido, com sombra própria',
+        ],
       },
       mdl: {
         name: 'MDL',
         intent:
-          'A familiar: superfícies tonais, cantos generosos e padrões que as pessoas já conhecem do Material atual — inspirado nele, nunca copiado. O usuário gasta zero esforço aprendendo a interface e todo o esforço na tarefa.',
+          'A familiar: superfícies tonais em camadas, state layers respondendo a hover e press, cantos generosos e padrões que as pessoas já conhecem do Material atual — inspirado nele, nunca copiado. O usuário gasta zero esforço aprendendo a interface e todo o esforço na tarefa.',
         wins: 'costume e produtividade',
         use: 'ferramentas internas, fluxos densos, times que entregam rápido',
         refuses: 'copiar componentes ou tokens do Material — familiaridade, não imitação',
+        system: [
+          'cantos tonais generosos, navegação em pílula',
+          'camadas tonais; hover/pressed são state layers',
+          'curvas padrão, sem bounce, nada teatral',
+          'contêiner tonal sem borda; item atual é pílula tonal',
+        ],
       },
       minimal: {
         name: 'Minimal',
         intent:
-          'Essencialismo monocromático: fios, tipografia e espaço carregam tudo. Sem cor decorativa, sem gesto vazio — precisão que não vai parecer datada em cinco anos.',
+          'Essencialismo monocromático: fios, tipografia e espaço carregam tudo. Sombra zero, lift zero, decoração zero — a hierarquia é espaçamento e peso. Precisão que não vai parecer datada em cinco anos.',
         wins: 'maturidade e longevidade',
         use: 'finanças, documentação, produtos que precisam envelhecer bem',
         refuses: 'cor decorativa e vazio que remove informação',
+        system: [
+          'cantos quase retos, fios de 1px',
+          'sem sombra, sem efeito — espaço é a hierarquia',
+          'quase invisível; nada levanta nem quica',
+          'caixa nenhuma: texto, espaço e um fio de 2px',
+        ],
       },
     },
     funSticker: '4 modos, 1 Core',
@@ -595,6 +645,14 @@ export default function Intro() {
                     <li><strong>{c.winsBy}:</strong> {info.wins}.</li>
                     <li><strong>{c.useFor}:</strong> {info.use}.</li>
                   </ul>
+                  <ul className="aet-intro-system">
+                    {info.system.map((fact, i) => (
+                      <li key={i}>
+                        <span>{c.systemLabels[i]}</span>
+                        {fact}
+                      </li>
+                    ))}
+                  </ul>
                   <p className="aet-intro-lang-refusal">
                     <strong>{c.refuses}:</strong> {info.refuses}.
                   </p>
@@ -605,6 +663,14 @@ export default function Intro() {
                   </div>
                 </div>
                 <div className="aet-intro-specimen">
+                  {/* O menu é o espécime: mesmo markup, sistema diferente. */}
+                  <aet-nav label={d.brand}>
+                    {d.nav.map((item, i) => (
+                      <a key={i} href="#" onClick={prevent} aria-current={i === 0 ? 'page' : undefined}>
+                        {item}
+                      </a>
+                    ))}
+                  </aet-nav>
                   {lang === 'glass' && (
                     <>
                       <div className="aet-intro-panel">

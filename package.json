@@ -1,6 +1,6 @@
 {
   "name": "aether-ds",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "AETHER \u2014 one Core, four design languages (Glass, Fun, MDL, Minimal). DTCG tokens + aet-* Web Components to build by hand or with AI and get beautiful, consistent, standardized, easy results.",
   "type": "module",
   "license": "MIT",
@@ -41,7 +41,9 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "build:manifest": "node scripts/build-manifest.mjs",
-    "build:site": "node scripts/build-site.mjs"
+    "build:site": "node scripts/build-site.mjs",
+    "build:native": "node scripts/build-native.mjs",
+    "check:native": "node scripts/build-native.mjs --check"
   },
   "engines": {
     "node": ">=20"

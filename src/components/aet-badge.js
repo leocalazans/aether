@@ -12,16 +12,19 @@ const styles = /* css */ `
     display: inline-flex; align-items: center; gap: var(--aet-space-1);
     padding: var(--aet-space-1) var(--aet-space-2);
     border: var(--aet-border-width) solid var(--aet-color-border-strong);
-    border-radius: var(--aet-radius-pill);
+    border-radius: var(--aet-radius-sm);
     background: var(--aet-color-surface-raised);
+    box-shadow: var(--aet-shadow-sm);
     color: var(--aet-color-text);
-    font-size: var(--aet-size-xs); font-weight: var(--aet-weight-semibold);
-    letter-spacing: var(--aet-tracking-wide);
+    font-family: var(--aet-font-display);
+    font-size: var(--aet-size-xs); font-weight: var(--aet-type-label-weight);
+    letter-spacing: var(--aet-type-label-tracking);
+    text-transform: var(--aet-type-label-transform);
     line-height: var(--aet-leading-tight); white-space: nowrap;
   }
   .dot {
     display: none; width: 0.5rem; height: 0.5rem; flex: none;
-    border-radius: var(--aet-radius-pill); background: currentColor;
+    border-radius: var(--aet-radius-sm); background: currentColor;
   }
   :host([dot]) .dot { display: inline-block; }
   :host([variant="accent"]) .badge {

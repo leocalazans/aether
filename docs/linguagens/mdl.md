@@ -40,3 +40,20 @@ com nenhuma versão específica.
   Material — "always evolving" é compromisso, não slogan.
 - Quebrar o contrato do Core para imitar um componente do Google: se não cabe no
   contrato `aet-*`, o problema se resolve no Core, para as quatro linguagens.
+
+## Sistema (tokens)
+
+Familiar por sistema, não por cópia — tudo em token, sem ramo no componente:
+
+- **Geometria**: cantos tonais generosos (raio lg 24px), navegação e avatar em
+  pílula/círculo, borda fina só onde estrutura.
+- **Material**: superfícies tonais em camadas (bg → surface → raised → sunken),
+  elevação difusa em duas camadas (ambiente + chave), sem traço de bloco.
+- **Estados**: hover/pressed são **state layers** (`color.state-hover/pressed`,
+  véu translúcido sobre a cor base), nunca troca brusca de cor nem sombra dura.
+- **Tipografia**: display 600 contido, botão em caixa normal, eyebrow espaçado.
+- **Motion**: curvas padrão sem bounce (150–300ms); press só escurece o state
+  layer e escala 0.99 — nada teatral.
+- **Navegação**: contêiner tonal **sem borda e sem sombra**; item atual é pílula
+  tonal (`accent-soft` + accent), hover é state layer — **sem barra lateral**.
+  Aba selecionada é indicador tonal sobre a linha de base.
