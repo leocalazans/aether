@@ -20,7 +20,7 @@ import { AetElement, define, glassSurface } from '../base.js';
 const styles = /* css */ `
   :host { display: contents; }
   dialog {
-    ${glassSurface}
+    ${glassSurface()}
     border: var(--aet-border-width) solid var(--aet-color-border-strong);
     border-radius: var(--aet-radius-lg);
     box-shadow: var(--aet-shadow-md);
@@ -30,7 +30,10 @@ const styles = /* css */ `
   }
   dialog::backdrop {
     background: var(--aet-color-overlay);
-    backdrop-filter: blur(var(--aet-effect-blur, 0px));
+    -webkit-backdrop-filter: blur(var(--aet-effect-blur, 0px))
+      saturate(var(--aet-effect-saturate, 1));
+    backdrop-filter: blur(var(--aet-effect-blur, 0px))
+      saturate(var(--aet-effect-saturate, 1));
   }
   dialog[open] { animation: aet-dialog-in var(--aet-duration-normal) var(--aet-ease-spring); }
   @keyframes aet-dialog-in {
