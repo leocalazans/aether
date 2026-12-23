@@ -8,7 +8,7 @@
  * aria-describedby que o gatilho já tenha). Não ponha conteúdo interativo
  * dentro da dica — tooltip é só texto complementar, nunca essencial.
  */
-import { AetElement, define, nextId } from '../base.js';
+import { AetElement, define, glassSurface, nextId } from '../base.js';
 
 const styles = /* css */ `
   :host { position: relative; display: inline-block; }
@@ -18,7 +18,7 @@ const styles = /* css */ `
     bottom: calc(100% + var(--aet-space-2));
     max-width: 16rem; width: max-content;
     padding: var(--aet-space-1) var(--aet-space-2);
-    background: var(--aet-color-surface-raised);
+    ${glassSurface('--aet-color-surface-raised', '--aet-effect-surface-raised-opacity')}
     color: var(--aet-color-text);
     border: var(--aet-border-width) solid var(--aet-color-border-strong);
     border-radius: var(--aet-radius-sm);
