@@ -1,0 +1,98 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { En, Pt } from './Locale.jsx';
+
+<Meta title="Introduction" />
+
+<div style={{padding:'2.5rem 0 1rem'}}>
+  <div style={{fontSize:'0.8rem',letterSpacing:'0.35em',fontWeight:700,opacity:0.75}}>AETHER DESIGN SYSTEM · v1.1</div>
+  <h1 style={{fontSize:'clamp(2.4rem,6vw,4.2rem)',lineHeight:1.02,margin:'0.6rem 0'}}>One core.<br/>Four design languages.</h1>
+  <En><p style={{fontSize:'1.15rem',maxWidth:'42rem',opacity:0.88}}>Build interfaces by hand or with AI and have them come out <strong>beautiful, consistent, standardized and easy</strong>. Glass, Fun, MDL and Minimal are four visual philosophies over the same accessible core — same component contracts, same semantics, shared DTCG tokens. Change one attribute, change the product's entire personality. No markup changes.</p></En>
+  <Pt><p style={{fontSize:'1.15rem',maxWidth:'42rem',opacity:0.88}}>Crie interfaces à mão ou com IA e o resultado sai <strong>bonito, consistente, padronizado e fácil</strong>. Glass, Fun, MDL e Minimal são quatro filosofias visuais sobre o mesmo Core acessível — mesmos contratos, mesma semântica, tokens DTCG compartilhados. Mude um atributo, mude a personalidade inteira do produto. Sem mudar o markup.</p></Pt>
+  <div style={{display:'flex',gap:'0.75rem',flexWrap:'wrap',margin:'1.4rem 0 0.5rem'}}>
+    <aet-button variant="primary">npm install @aether/design-system</aet-button>
+    <aet-button variant="secondary">github.com/leocalazans/aether</aet-button>
+  </div>
+</div>
+
+<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(230px,1fr))',gap:'1rem',margin:'1.5rem 0'}}>
+  {[
+    ['glass','Glass','Liquid material, translucency and depth. Premium SaaS, showcase surfaces.','Vidro líquido, translucidez e profundidade. SaaS premium, vitrine.'],
+    ['fun','Fun','Personality in square blocks: bold color, thick borders, hard shadows. Four expressive modes.','Personalidade em blocos quadrados: cor forte, borda grossa, sombra dura. Quatro modos expressivos.'],
+    ['mdl','MDL','Familiar and productive, inspired by modern Material — without copying it.','Familiar e produtivo, inspirado no Material atual — sem copiar.'],
+    ['minimal','Minimal','Monochrome essentialism. Precision, longevity, zero decoration.','Essencialismo monocromático. Precisão, longevidade, zero decoração.'],
+  ].map(([lang,name,en,pt]) => (
+    <div key={lang} data-aether-language={lang} data-aether-theme="dark" style={{borderRadius:'var(--aet-radius-lg)',padding:'1.25rem',background:'var(--aet-color-surface)',color:'var(--aet-color-text)',border:'var(--aet-border-width) solid var(--aet-color-border)',boxShadow:'var(--aet-shadow-card)',backdropFilter:'blur(var(--aet-effect-blur,0px)) saturate(1.6)'}}>
+      <div style={{fontWeight:800,fontSize:'1.3rem',marginBottom:'0.4rem'}}>{name}</div>
+      <En><p style={{margin:'0 0 1rem',opacity:0.85}}>{en}</p></En>
+      <Pt><p style={{margin:'0 0 1rem',opacity:0.85}}>{pt}</p></Pt>
+      <aet-button variant="primary" size="sm">{name}</aet-button>
+    </div>
+  ))}
+</div>
+
+<En>
+
+## Quick start
+
+```html
+<html data-aether-language="glass" data-aether-theme="dark" data-aether-density="comfortable">
+  <head>
+    <link rel="stylesheet" href="aether.css" />
+    <link rel="stylesheet" href="components.css" />
+    <script type="module" src="index.js"></script>
+  </head>
+  <body><aet-button variant="primary">Save</aet-button></body>
+</html>
+```
+
+Or with npm: `npm install @aether/design-system`, then import
+`@aether/design-system/css`, `@aether/design-system/components.css` and
+`@aether/design-system`. 23 framework-free Web Components, WCAG 2.2 AA contrast
+proven by automated tests in every language × theme combination.
+
+## Orthogonal axes
+
+Language is not theme. **Theme** (dark/light), **density** (comfortable/compact)
+and the Fun **mode** (Cartoon/Editorial/Geometric/Pop — the toolbar control only
+appears while Fun is selected) compose freely. Try them in the toolbar above.
+
+## The proof
+
+Open **Experiment → Same screen, 4 languages**: one realistic dashboard rendered
+five times from identical HTML. If it stays beautiful and usable in all of them,
+the single core is proven.
+
+</En>
+<Pt>
+
+## Começo rápido
+
+```html
+<html data-aether-language="glass" data-aether-theme="dark" data-aether-density="comfortable">
+  <head>
+    <link rel="stylesheet" href="aether.css" />
+    <link rel="stylesheet" href="components.css" />
+    <script type="module" src="index.js"></script>
+  </head>
+  <body><aet-button variant="primary">Salvar</aet-button></body>
+</html>
+```
+
+Ou via npm: `npm install @aether/design-system` e importe
+`@aether/design-system/css`, `@aether/design-system/components.css` e
+`@aether/design-system`. 23 Web Components sem framework, contraste WCAG 2.2 AA
+provado por testes em toda combinação linguagem × tema.
+
+## Eixos ortogonais
+
+Linguagem não é tema. **Tema** (dark/light), **densidade** (comfortable/compact)
+e o **modo** do Fun (Cartoon/Editorial/Geometric/Pop — o controle só aparece com
+o Fun selecionado) combinam livremente. Teste na toolbar acima.
+
+## A prova
+
+Abra **Experiment → Same screen, 4 languages**: um dashboard realista renderizado
+cinco vezes com o mesmo HTML. Se continua bonito e usável em todas, o Core único
+está provado.
+
+</Pt>
