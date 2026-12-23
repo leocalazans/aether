@@ -2,6 +2,19 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
+## [1.4.0] — 2026-12-23
+
+### Added
+
+- **15 componentes novos (68 no total) — catálogo fechado**: color-picker,
+  context-menu, data-grid (ordenação/filtro/seleção/paginação, aria grid),
+  split-pane, scroll-area, form-field, link, image, text/heading, chart
+  (SVG acessível bar/line/donut), rich-text (HTML sanitizado, sem
+  dependência), code-block, qr-code (encoder próprio, versões 1–10),
+  signature-pad e kanban (drag + teclado completo) — acessíveis,
+  form-associated onde aplicável, stories EN/pt-BR, manifesto/llms com
+  do/don't.
+
 ## [1.3.0] — 2026-12-23
 
 ### Added

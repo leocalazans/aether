@@ -64,6 +64,21 @@ import './components/aet-tree.js'; // registra aet-tree + aet-tree-item
 import './components/aet-kbd.js';
 import './components/aet-stat.js';
 import './components/aet-timeline.js'; // registra aet-timeline + aet-timeline-item
+import './components/aet-chart.js';
+import './components/aet-code-block.js';
+import './components/aet-color-picker.js';
+import './components/aet-context-menu.js';
+import './components/aet-data-grid.js';
+import './components/aet-form-field.js';
+import './components/aet-image.js';
+import './components/aet-kanban.js'; // registra aet-kanban + aet-kanban-column + aet-kanban-card
+import './components/aet-link.js';
+import './components/aet-qr-code.js';
+import './components/aet-rich-text.js';
+import './components/aet-scroll-area.js';
+import './components/aet-signature-pad.js';
+import './components/aet-split-pane.js';
+import './components/aet-text.js'; // registra aet-text + aet-heading
 
 export { toast, getToastRegion } from './toast.js';
 
@@ -83,4 +98,5 @@ export const AET_COMPONENTS = [
   'aet-time-picker', 'aet-toggle-group', 'aet-tree', 'aet-kbd',
   'aet-stat', 'aet-timeline', 'aet-accordion-item', 'aet-list-item',
   'aet-step', 'aet-timeline-item', 'aet-tree-item',
+  'aet-chart', 'aet-code-block', 'aet-color-picker', 'aet-context-menu', 'aet-data-grid', 'aet-form-field', 'aet-image', 'aet-kanban', 'aet-link', 'aet-qr-code', 'aet-rich-text', 'aet-scroll-area', 'aet-signature-pad', 'aet-split-pane', 'aet-text', 'aet-heading', 'aet-kanban-column', 'aet-kanban-card',
 ];

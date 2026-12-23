@@ -96,6 +96,13 @@ export function stateLayer(color = '--aet-color-state-hover') {
 }
 
 /** Registra um elemento uma única vez (importar src/index.js 2x é seguro). */
+/** getComputedStyle seguro fora do browser (SSR/testes sem window global). */
+export function computedStyle(el) {
+  const view = el?.ownerDocument?.defaultView;
+  const fn = view?.getComputedStyle ?? globalThis.getComputedStyle;
+  return fn ? fn.call(view ?? globalThis, el) : {};
+}
+
 export function define(name, ctor) {
   if (typeof customElements !== 'undefined' && !customElements.get(name)) {
     customElements.define(name, ctor);

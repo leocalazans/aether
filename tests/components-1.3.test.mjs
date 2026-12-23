@@ -61,7 +61,7 @@ test('registra os 30 componentes novos + 5 itens filhos', () => {
     assert.ok(customElements.get(name), `${name} não registrado`);
     assert.ok(AET_COMPONENTS.includes(name), `${name} fora de AET_COMPONENTS`);
   }
-  assert.equal(AET_COMPONENTS.length, 59);
+  assert.equal(AET_COMPONENTS.length, 77);
 });
 
 test('renderiza cada componente novo sem erro', async () => {

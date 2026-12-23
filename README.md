@@ -197,7 +197,7 @@ DTCG compartilhados. Tema (dark/light) e densidade (comfortable/compact) são
 eixos ortogonais, combináveis com qualquer linguagem via atributos
 `data-aether-*` no `<html>` ou em qualquer subárvore.
 
-São 53 Web Components `aet-*` sem dependências de runtime, utilizáveis com npm
+São 68 Web Components `aet-*` sem dependências de runtime, utilizáveis com npm
 (`npm install aether-ds`), via CDN ou em HTML puro, sem build.
 Exemplos vivos de todos os componentes — em inglês (padrão) e pt-BR — estão no
 [Storybook](https://aether-ten-hazel.vercel.app/storybook/), publicado na Vercel a cada

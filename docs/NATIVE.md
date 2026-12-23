@@ -19,7 +19,7 @@
 | Tokens .NET | `native/generated/dotnet/AetherTokens.cs` + `AetherTokens.axaml` + `variants/*.axaml` | Gerado: idem |
 | Janela Rust | `native/rust/` (egui/eframe) | Componentes de prova + demo; **`cargo check` e build provados** (ver README) |
 | Janela .NET | `native/dotnet/` (Avalonia) | Componentes de prova + demo; **não compilado neste ambiente** (sem SDK .NET) — comandos exatos no README |
-| Biblioteca completa (23 componentes) | — | **Não existe ainda.** Fundação + 4 componentes de prova por stack |
+| Biblioteca completa (68 componentes) | — | **Não existe ainda.** Fundação + 4 componentes de prova por stack |
 
 As 16 variantes são 4 linguagens (Glass, Fun, MDL, Minimal) × dark/light,
 mais os 4 modos do Fun (cartoon, editorial, geometric, pop) × dark/light,
@@ -210,7 +210,7 @@ identidades** — e agora também três plataformas.
 3. **Material e movimento** — blur de fundo do Glass onde a plataforma
    permitir, transições de 120–200ms com reduced-motion do SO, sombra
    fiel. Critério: Glass nativo lado a lado com o web sem vergonha.
-4. **Paridade e distribuição** — resto dos 23 componentes, testes de
+4. **Paridade e distribuição** — resto dos 68 componentes, testes de
    snapshot por variante, empacotamento (instalador Windows, AppImage/
    .deb Linux, assinatura), publicação dos pacotes (crate/NuGet) se fizer
    sentido. Critério: produto do Leo usando em cliente.

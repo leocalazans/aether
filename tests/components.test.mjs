@@ -42,7 +42,7 @@ function mount(html) {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 test('registra todos os componentes + itens filhos', () => {
-  assert.equal(AET_COMPONENTS.length, 59);
+  assert.equal(AET_COMPONENTS.length, 77);
   for (const name of AET_COMPONENTS) {
     assert.ok(customElements.get(name), `${name} não registrado`);
   }

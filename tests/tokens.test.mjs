@@ -407,6 +407,10 @@ test('Fun quadrado: raios sm/md/lg pequenos em fun e modos; pill 999 só p/ badg
     'aet-avatar-group.js', 'aet-calendar.js', 'aet-carousel.js',
     'aet-chip.js', 'aet-icon-button.js', 'aet-slider.js', 'aet-spinner.js',
     'aet-stepper.js', 'aet-timeline.js',
+    'aet-image.js', // radius="pill" é opt-in explícito do consumidor
+    'aet-kanban.js', // contador WIP (família badge) + indicador de inserção
+    'aet-scroll-area.js', // thumb da scrollbar
+    'aet-split-pane.js', // grip do divisor
   ]);
   const dir = new URL('../src/components/', import.meta.url);
   for (const file of readdirSync(dir)) {
