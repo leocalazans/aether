@@ -26,26 +26,40 @@ function FunModeTool() {
   const rootRef = useRef(null);
   const buttonRef = useRef(null);
   const menuRef = useRef(null);
+  const openedAtRef = useRef(0);
+  const pointerToggleAtRef = useRef(0);
+  const place = () => {
+    const rect = buttonRef.current?.getBoundingClientRect?.();
+    if (!rect) return;
+    const width = 220;
+    const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+    setPos({ top: rect.bottom + 6, left });
+  };
   // Menu não pode ficar preso aberto (parecia "travado"): fecha com
-  // Escape e com clique fora do seletor.
+  // Escape e com clique fora do seletor. Mas NÃO fecha em scroll: em
+  // página Docs o clique no botão faz o manager rolar a toolbar para
+  // focar o botão, o scroll em captura disparava no mesmo gesto e o
+  // menu fechava antes de ser visto ("não abre" no Docs, abria em
+  // story). Scroll/resize só reposiciona; e há uma carência curta após
+  // abrir para nenhum evento do próprio gesto fechar o menu.
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
     const onPointer = (e) => {
+      if (Date.now() - openedAtRef.current < 350) return;
       const inside = (rootRef.current && rootRef.current.contains(e.target))
         || (menuRef.current && menuRef.current.contains(e.target));
       if (!inside) setOpen(false);
     };
-    const onReposition = () => setOpen(false);
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onPointer);
-    window.addEventListener('resize', onReposition);
-    window.addEventListener('scroll', onReposition, true);
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
     return () => {
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', onPointer);
-      window.removeEventListener('resize', onReposition);
-      window.removeEventListener('scroll', onReposition, true);
+      window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place, true);
     };
   }, [open]);
   const isGlass = globals.language === 'glass';
@@ -65,13 +79,23 @@ function FunModeTool() {
   // document.body, position:fixed ancorado no retângulo do botão.
   const toggle = () => {
     if (open) { setOpen(false); return; }
-    const rect = buttonRef.current?.getBoundingClientRect?.();
-    if (rect) {
-      const width = 220;
-      const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
-      setPos({ top: rect.bottom + 6, left });
-    }
+    place();
+    openedAtRef.current = Date.now();
     setOpen(true);
+  };
+  // Abrir no pointerdown (não esperar o click): o gesto inteiro fica
+  // sob nosso controle e nenhum listener de clique-fora/scroll do
+  // manager fecha o menu entre o pointerdown e o click. O click que
+  // vem logo depois é suprimido; teclado (click sem pointerdown,
+  // detail 0) continua togglando pelo onClick.
+  const onButtonPointerDown = (e) => {
+    e.preventDefault?.();
+    pointerToggleAtRef.current = Date.now();
+    toggle();
+  };
+  const onButtonClick = (e) => {
+    if (Date.now() - pointerToggleAtRef.current < 500) return;
+    toggle();
   };
   const menu = open && React.createElement('div', {
       ref: menuRef,
@@ -100,7 +124,8 @@ function FunModeTool() {
     React.createElement('button', {
       ref: buttonRef,
       type: 'button', style: btn, title: isGlass ? 'Glass mode' : 'Fun mode', 'aria-haspopup': 'menu', 'aria-expanded': open,
-      onClick: toggle,
+      onPointerDown: onButtonPointerDown,
+      onClick: onButtonClick,
     }, '★ ', current.title, ' ▾'),
     menuNode);
 }

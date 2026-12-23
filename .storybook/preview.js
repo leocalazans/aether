@@ -1,6 +1,32 @@
 import '../tokens/aether.css';
 import '../src/components.css';
 import '../src/index.js';
+import './preview.css';
+import { readGlobals } from '../stories/docs/globals.js';
+
+/**
+ * Atributos data-aether-* no <html> do iframe, sincronizados com a
+ * toolbar (URL do manager). É o que faz as margens das Docs geradas
+ * (.sbdocs-wrapper/.sbdocs-content, fora do wrapper do decorator)
+ * acompanharem linguagem/modo/tema via preview.css — antes ficavam
+ * brancas em Dark. Polling curto porque globals mudam sem reload.
+ */
+function syncRootAttrs() {
+  try {
+    const g = readGlobals();
+    const root = document.documentElement;
+    root.setAttribute('data-aether-language', g.language);
+    if (g.language === 'fun') root.setAttribute('data-aether-mode', g.mode);
+    else if (g.language === 'glass') root.setAttribute('data-aether-mode', g.glassMode || 'liquid');
+    else root.removeAttribute('data-aether-mode');
+    root.setAttribute('data-aether-theme', g.theme);
+    root.setAttribute('data-aether-density', g.density);
+  } catch { /* fora do browser: nada a sincronizar */ }
+}
+if (typeof document !== 'undefined') {
+  syncRootAttrs();
+  setInterval(syncRootAttrs, 250);
+}
 
 /**
  * AETHER — Storybook preview.

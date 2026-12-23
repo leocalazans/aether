@@ -1,0 +1,54 @@
+/*
+ * Fundo do iframe do preview — incluindo as margens das páginas Docs
+ * GERADAS dos componentes (Button Docs etc.), que ficam fora do escopo
+ * dos tokens da página customizada: .sbdocs-wrapper/.sbdocs-content e
+ * ancestrais continuavam brancos em Dark. Os atributos data-aether-*
+ * vivem no <html> (preview.js sincroniza com a toolbar), então os
+ * tokens vigentes resolvem aqui e trocar linguagem/modo/tema re-veste
+ * as margens junto. Páginas customizadas pintam o próprio fundo por
+ * cima — nada muda para elas.
+ */
+html,
+body,
+#storybook-root,
+#storybook-docs,
+.sbdocs,
+.sbdocs-wrapper,
+.sbdocs-content {
+  background-color: var(--aet-color-bg);
+  color: var(--aet-color-text);
+}
+
+body,
+.sbdocs-wrapper {
+  transition: background-color 240ms ease-out, color 240ms ease-out;
+}
+
+/* Texto das Docs geradas acompanha o tema (o padrão do Storybook é
+   texto escuro sobre branco, ilegível sobre o bg escuro). */
+.sbdocs-content,
+.sbdocs-content h1,
+.sbdocs-content h2,
+.sbdocs-content h3,
+.sbdocs-content h4,
+.sbdocs-content p,
+.sbdocs-content li,
+.sbdocs-content td,
+.sbdocs-content th {
+  color: var(--aet-color-text);
+}
+
+.sbdocs-content a {
+  color: var(--aet-color-accent);
+}
+
+.sbdocs-content table tr,
+.sbdocs-content .docblock-argstable-body td {
+  background-color: var(--aet-color-surface);
+  border-color: var(--aet-color-border);
+}
+
+.sbdocs-content code {
+  background-color: var(--aet-color-surface-sunken);
+  color: var(--aet-color-text);
+}

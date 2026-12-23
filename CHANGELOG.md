@@ -6,6 +6,17 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
 ### Fixed
 
+- **Menu ★ não abria em página Docs + margens brancas nas Docs de
+  componente**: em Docs (AI Usage), o clique no botão fazia o manager
+  rolar para focar e o listener de scroll em captura fechava o menu no
+  mesmo gesto — agora o menu abre no `pointerdown`, scroll/resize só
+  reposiciona e há carência pós-abertura contra eventos do próprio
+  gesto, com teste do gesto completo abrir→clicar item. As margens das
+  Docs geradas (`.sbdocs-wrapper`/`.sbdocs-content`) ficavam fora da
+  pintura das páginas customizadas e seguiam brancas em Dark: novo
+  `.storybook/preview.css` pinta os ancestrais com `--aet-color-bg` e
+  o `preview.js` sincroniza `data-aether-*` no `<html>` com a toolbar,
+  então linguagem/modo/tema re-vestem as margens junto.
 - **Menu de modo do Storybook invisível ("botão morto")**: o dropdown ★
   (Liquid/Aero, Cartoon/Editorial/Geometric/Pop) abria no DOM mas não
   aparecia — menu `absolute` dentro do container da toolbar do manager,

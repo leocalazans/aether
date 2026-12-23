@@ -346,3 +346,61 @@ test('docs leem density da toolbar e pintam fundo do Docs', async () => {
   const preview = await readFile(new URL('../.storybook/preview.js', import.meta.url), 'utf8');
   assert.match(preview, /'text-align:start'/, 'layout do preview deveria ser consistente');
 });
+
+test('gesto completo do menu: pointerdown abre, click do mesmo gesto não fecha, item troca o modo', () => {
+  const tool = state.elements['aether/fun-mode/tool'];
+  state.globals.language = 'fun';
+  state.globals.mode = 'cartoon';
+  globalThis.document = { body: {}, addEventListener() {}, removeEventListener() {} };
+  const tree = tool.render();
+  delete globalThis.document;
+  const find = (node, pred) => {
+    if (!node || typeof node !== 'object') return null;
+    if (Array.isArray(node)) {
+      for (const child of node) { const hit = find(child, pred); if (hit) return hit; }
+      return null;
+    }
+    if (pred(node)) return node;
+    for (const child of node.children ?? []) { const hit = find(child, pred); if (hit) return hit; }
+    return null;
+  };
+  const button = find(tree, (n) => n.props?.['aria-haspopup'] === 'menu');
+  assert.ok(button, 'botão ★ não renderizou');
+  assert.equal(typeof button.props.onPointerDown, 'function',
+    'menu tem que abrir no pointerdown (click era fechado pelo scroll/clique-fora do mesmo gesto em Docs)');
+  let prevented = false;
+  button.props.onPointerDown({ preventDefault: () => { prevented = true; } });
+  assert.ok(prevented, 'pointerdown deveria prevenir foco/scroll do manager');
+  // O click sintético logo após o pointerdown é do mesmo gesto: não fecha de novo.
+  assert.doesNotThrow(() => button.props.onClick({ detail: 1 }));
+  const item = find(tree, (n) => n.props?.role === 'menuitemradio' && n.children[0] === 'Editorial');
+  assert.ok(item, 'item Editorial não renderizou');
+  item.props.onClick();
+  assert.equal(state.globals.mode, 'editorial', 'clicar no item deveria trocar o modo');
+});
+
+test('menu de modo não fecha em scroll (regressão Docs: scroll do foco fechava ao abrir)', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const addon = await readFile(new URL('../.storybook/addons/fun-mode.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(addon, /addEventListener\('scroll', onReposition/,
+    'scroll não pode fechar o menu — só reposicionar');
+  assert.match(addon, /addEventListener\('scroll', place, true\)/,
+    'scroll deveria reposicionar o menu ancorado no botão');
+  assert.match(addon, /Date\.now\(\) - openedAtRef\.current < 350/,
+    'carência pós-abertura protege do evento do próprio gesto');
+});
+
+test('margens das Docs geradas pintam com os tokens vigentes (regressão margens brancas)', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const css = await readFile(new URL('../.storybook/preview.css', import.meta.url), 'utf8');
+  for (const sel of ['.sbdocs-wrapper', '.sbdocs-content', '#storybook-docs']) {
+    assert.ok(css.includes(sel), `preview.css deveria pintar ${sel}`);
+  }
+  assert.match(css, /background-color:\s*var\(--aet-color-bg\)/,
+    'margens deveriam usar --aet-color-bg da linguagem/tema atuais');
+  const preview = await readFile(new URL('../.storybook/preview.js', import.meta.url), 'utf8');
+  assert.match(preview, /import '\.\/preview\.css'/, 'preview.css não importado');
+  assert.match(preview, /syncRootAttrs/, 'atributos no <html> não sincronizam com a toolbar');
+  assert.match(preview, /setInterval\(syncRootAttrs, 250\)/,
+    'troca de globals sem reload precisa re-vestir as margens');
+});
