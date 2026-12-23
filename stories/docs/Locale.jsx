@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { readGlobals } from './globals.js';
 
 /**
  * Locale for MDX docs. Storybook preview hooks (useGlobals) cannot run inside
@@ -6,11 +7,7 @@ import React, { useEffect, useState } from 'react';
  * (e.g. ?globals=locale:pt-BR) and react to navigation changes.
  */
 function readLocale() {
-  if (typeof window === 'undefined') return 'en';
-  const params = new URLSearchParams(window.location.search);
-  const globals = params.get('globals') || '';
-  const match = globals.match(/(?:^|;)locale:([^;]+)/);
-  return match ? decodeURIComponent(match[1]) : 'en';
+  return readGlobals().locale;
 }
 
 function useLocale() {

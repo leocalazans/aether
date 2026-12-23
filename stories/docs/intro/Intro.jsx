@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './intro.css';
+import { readGlobals } from '../globals.js';
 
 /**
  * AETHER — Introduction.
@@ -17,27 +18,6 @@ import './intro.css';
  * a demo acompanha; clicar nas abas não briga com a URL.
  */
 
-const LANGUAGES = ['glass', 'fun', 'mdl', 'minimal'];
-const MODES = ['cartoon', 'editorial', 'geometric', 'pop'];
-const GLASS_MODES = ['liquid', 'aero'];
-
-function readGlobals() {
-  const out = { language: 'glass', mode: 'cartoon', glassMode: 'liquid', theme: 'dark', locale: 'en', raw: '' };
-  if (typeof window === 'undefined') return out;
-  const raw = new URLSearchParams(window.location.search).get('globals') || '';
-  out.raw = raw;
-  for (const part of raw.split(';')) {
-    const [key, value] = part.split(':');
-    if (!value) continue;
-    const v = decodeURIComponent(value);
-    if (key === 'language' && LANGUAGES.includes(v)) out.language = v;
-    if (key === 'mode' && MODES.includes(v)) out.mode = v;
-    if (key === 'glassMode' && GLASS_MODES.includes(v)) out.glassMode = v;
-    if (key === 'theme' && (v === 'dark' || v === 'light')) out.theme = v;
-    if (key === 'locale') out.locale = v === 'pt-BR' ? 'pt-BR' : 'en';
-  }
-  return out;
-}
 
 const COPY = {
   en: {

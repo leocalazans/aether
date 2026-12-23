@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import './docs.css';
+import { readGlobals } from '../globals.js';
+
+export { readGlobals };
 
 /**
  * Casca compartilhada das páginas de docs (AI Usage, Accessibility,
@@ -8,26 +11,6 @@ import './docs.css';
  * toolbar mantém. A página carrega data-aether-language/mode/theme e
  * re-veste com a toolbar — a página é a demo.
  */
-const LANGUAGES = ['glass', 'fun', 'mdl', 'minimal'];
-const MODES = ['cartoon', 'editorial', 'geometric', 'pop'];
-const GLASS_MODES = ['liquid', 'aero'];
-
-export function readGlobals() {
-  const out = { language: 'glass', mode: 'cartoon', glassMode: 'liquid', theme: 'dark', locale: 'en' };
-  if (typeof window === 'undefined') return out;
-  const raw = new URLSearchParams(window.location.search).get('globals') || '';
-  for (const part of raw.split(';')) {
-    const [key, value] = part.split(':');
-    if (!value) continue;
-    const v = decodeURIComponent(value);
-    if (key === 'language' && LANGUAGES.includes(v)) out.language = v;
-    if (key === 'mode' && MODES.includes(v)) out.mode = v;
-    if (key === 'glassMode' && GLASS_MODES.includes(v)) out.glassMode = v;
-    if (key === 'theme' && (v === 'dark' || v === 'light')) out.theme = v;
-    if (key === 'locale') out.locale = v === 'pt-BR' ? 'pt-BR' : 'en';
-  }
-  return out;
-}
 
 export function useGlobalsFromUrl() {
   const [g, setG] = useState(readGlobals);

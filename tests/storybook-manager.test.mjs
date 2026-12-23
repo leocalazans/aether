@@ -67,11 +67,16 @@ const MOCKS = {
   `,
   react: `
     export function useState(init) {
-      return [typeof init === 'function' ? init() : init, () => {}];
+      const value = typeof init === 'function' ? init() : init;
+      // O único useState do addon é o menu aberto/fechado: nasce aberto
+      // no teste para os itens do menu existirem na árvore renderizada.
+      return [value === false ? true : value, () => {}];
     }
+    export function useEffect() {}
+    export function useRef(init) { return { current: init }; }
     export default {
       createElement: (type, props, ...children) => ({ type, props, children }),
-      useState,
+      useState, useEffect, useRef,
     };
   `,
 };
@@ -190,4 +195,68 @@ test('auto-expand emite storiesExpandAll uma vez quando o índice chega', async 
   channel.emit('setStories', {});
   await sleep(50);
   assert.equal(expandCount(), settled, 're-expandiu sozinho após o primeiro índice');
+});
+
+test('seletor de modo chama updateGlobals com a chave certa por linguagem (regressão Cartoon travado)', () => {
+  const tool = state.elements['aether/fun-mode/tool'];
+  const menuItems = (tree) => {
+    const found = [];
+    const walk = (node) => {
+      if (!node || typeof node !== 'object') return;
+      if (node.props?.role === 'menuitemradio') found.push(node);
+      for (const child of node.children ?? []) walk(child);
+      if (Array.isArray(node)) node.forEach(walk);
+    };
+    walk(tree);
+    return found;
+  };
+  const clickByTitle = (language, title) => {
+    state.globals.language = language;
+    const item = menuItems(tool.render()).find((n) => n.children[0] === title);
+    assert.ok(item, `item ${title} não renderizou em language=${language}`);
+    item.props.onClick();
+  };
+
+  state.globals.mode = 'cartoon';
+  clickByTitle('fun', 'Editorial');
+  assert.equal(state.globals.mode, 'editorial');
+  clickByTitle('fun', 'Pop');
+  assert.equal(state.globals.mode, 'pop');
+
+  state.globals.glassMode = 'liquid';
+  clickByTitle('glass', 'Aero');
+  assert.equal(state.globals.glassMode, 'aero');
+  // Trocar o Glass não pode vazar para o modo do Fun e vice-versa.
+  assert.equal(state.globals.mode, 'pop');
+});
+
+test('globals de modo declarados com defaultValue no preview', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const preview = await readFile(new URL('../.storybook/preview.js', import.meta.url), 'utf8');
+  assert.match(preview, /mode: \{ defaultValue: 'cartoon'/);
+  assert.match(preview, /glassMode: \{ defaultValue: 'liquid'/);
+});
+
+test('docs leem globals da URL do manager (pai), não do iframe congelado', async () => {
+  const { readGlobals } = await import('../stories/docs/globals.js');
+  const iframe = { location: { search: '?globals=language:fun;mode:cartoon;theme:dark' } };
+  const manager = { location: { search: '?path=/docs/ai-usage--docs&globals=language:fun;mode:editorial;theme:light;locale:pt-BR' } };
+  iframe.parent = manager;
+  const g = readGlobals(iframe);
+  assert.equal(g.mode, 'editorial', 'modo deveria vir da toolbar (pai), não do iframe');
+  assert.equal(g.theme, 'light', 'tema deveria vir da toolbar (pai), não do iframe');
+  assert.equal(g.locale, 'pt-BR');
+
+  // Manager sem parâmetro = defaults; nunca a URL velha do iframe.
+  manager.location.search = '?path=/docs/ai-usage--docs';
+  const d = readGlobals(iframe);
+  assert.equal(d.mode, 'cartoon');
+  assert.equal(d.theme, 'dark');
+
+  // Fora do Storybook (sem pai): lê a própria URL.
+  const standalone = { location: { search: '?globals=language:glass;glassMode:aero;theme:light' } };
+  standalone.parent = standalone;
+  const s = readGlobals(standalone);
+  assert.equal(s.glassMode, 'aero');
+  assert.equal(s.theme, 'light');
 });

@@ -6,6 +6,13 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
 ### Fixed
 
+- **Storybook toolbar**: páginas de docs liam os globals da URL do iframe
+  do preview (congelada nos valores iniciais) em vez da URL do manager —
+  seletor de modo parecia travado em Cartoon e o tema não saía do dark
+  nas docs. Leitura compartilhada em `stories/docs/globals.js` (URL do
+  pai), `defaultValue` nos globals `mode`/`glassMode`, menu de modos
+  fecha com Escape/clique fora, testes de regressão dos três pontos.
+
 - **Storybook**: sidebar expande até os componentes ao abrir, com contagem
   por categoria no label (Components (83), Forms (27)…) derivada do índice;
   páginas AI Usage, Accessibility, Languages e Tokens refeitas com design

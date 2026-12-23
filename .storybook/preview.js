@@ -37,8 +37,8 @@ const preview = {
         ],
       },
     },
-    mode: { description: 'Fun expressive mode (contextual toolbar, language=fun only)' },
-    glassMode: { description: 'Glass mode: liquid (contained) or aero (maximum glassmorphism), language=glass only' },
+    mode: { defaultValue: 'cartoon', description: 'Fun expressive mode (contextual toolbar, language=fun only)' },
+    glassMode: { defaultValue: 'liquid', description: 'Glass mode: liquid (contained) or aero (maximum glassmorphism), language=glass only' },
     theme: {
       description: 'Theme (orthogonal axis)',
       toolbar: {

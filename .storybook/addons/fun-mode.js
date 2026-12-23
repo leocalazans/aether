@@ -4,7 +4,7 @@
  * language=fun; Glass modes (Liquid/Aero) only while language=glass.
  * In other languages the selector is not rendered at all.
  */
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { addons, types, useGlobals } from 'storybook/manager-api';
 
 const GLASS_MODES = [
@@ -21,6 +21,22 @@ const MODES = [
 function FunModeTool() {
   const [globals, updateGlobals] = useGlobals();
   const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+  // Menu não pode ficar preso aberto (parecia "travado"): fecha com
+  // Escape e com clique fora do seletor.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    const onPointer = (e) => {
+      if (rootRef.current && !rootRef.current.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+    };
+  }, [open]);
   const isGlass = globals.language === 'glass';
   if (!isGlass && globals.language !== 'fun') return null;
   const modes = isGlass ? GLASS_MODES : MODES;
@@ -31,7 +47,7 @@ function FunModeTool() {
     borderRadius: 6, border: '1px solid rgba(148,197,183,0.25)', background: open ? 'rgba(110,231,183,0.14)' : 'transparent',
     color: '#a7f3d0', font: '600 12px Inter,system-ui,sans-serif', cursor: 'pointer',
   };
-  return React.createElement('div', { style: { position: 'relative', display: 'inline-flex', alignItems: 'center' } },
+  return React.createElement('div', { ref: rootRef, style: { position: 'relative', display: 'inline-flex', alignItems: 'center' } },
     React.createElement('button', {
       type: 'button', style: btn, title: isGlass ? 'Glass mode' : 'Fun mode', 'aria-haspopup': 'menu', 'aria-expanded': open,
       onClick: () => setOpen(!open),
