@@ -34,7 +34,7 @@ const styles = /* css */ `
     max-width: min(24rem, calc(100vw - var(--aet-space-8)));
   }
   .toast {
-    ${glassSurface}
+    ${glassSurface('--aet-color-surface-raised', '--aet-effect-surface-raised-opacity')}
     display: flex; gap: var(--aet-space-3); align-items: flex-start;
     padding: var(--aet-space-3) var(--aet-space-4);
     border: var(--aet-border-width) solid var(--aet-color-border-strong);
