@@ -38,6 +38,14 @@ function extract(source) {
     for (const a of constAttrs[1].matchAll(/'([a-z-]+)'/g)) attributes.add(a[1]);
   }
 
+  const booleans = new Set();
+  // hasAttribute também testa presença de atributo com valor (alt, code…);
+  // esses não são booleanos apesar do teste de presença.
+  const presenceOnly = new Set(['alt', 'code', 'error', 'index', 'page-size', 'today', 'persist']);
+  for (const m of source.matchAll(/(?:hasAttribute|toggleAttribute)\('([a-z-]+)'/g)) {
+    if (!presenceOnly.has(m[1])) booleans.add(m[1]);
+  }
+
   const events = new Set();
   for (const m of source.matchAll(/_emit\('([a-z-]+)'/g)) events.add(m[1]);
   for (const m of source.matchAll(/new (?:CustomEvent|Event)\('([a-z-]+)'/g)) {
@@ -72,7 +80,7 @@ function extract(source) {
     (enums[m[1]] ??= []);
     if (!enums[m[1]].includes(m[2])) enums[m[1]].push(m[2]);
   }
-  return { attributes, events, slots, properties, methods, enums };
+  return { attributes, booleans, events, slots, properties, methods, enums };
 }
 
 /* ------------------------------------------------------------------ */
@@ -83,12 +91,13 @@ const BOOLEAN_ATTRS = new Set([
   'checked', 'disabled', 'required', 'readonly', 'multiple', 'loading',
   'dismissible', 'dot', 'elevated', 'interactive', 'open', 'persistent',
   'indeterminate', 'hide-value', 'striped', 'compact', 'removable', 'loop',
-  'free', 'pressed', 'clickable', 'show-value',
+  'free', 'pressed', 'clickable', 'show-value', 'fade',
 ]);
 const NUMBER_ATTRS = new Set([
-  'total', 'current', 'value', 'max', 'min', 'step', 'rows', 'lines',
+  'total', 'current', 'max', 'min', 'step', 'rows', 'lines',
   'maxlength', 'minlength', 'duration', 'selected', 'index', 'autoplay',
-  'first-day', 'max-size',
+  'first-day', 'max-size', 'page', 'page-size', 'zoom', 'lat', 'lng',
+  'radius', 'stroke-width', 'length', 'level', 'context', 'steps',
 ]);
 
 const ATTR_DESCRIPTIONS = {
@@ -105,7 +114,161 @@ const ATTR_DESCRIPTIONS = {
   checked: 'Checked/on state; reflected as a property.',
   title: 'Title text.',
   description: 'Supporting description text.',
+  readonly: 'Read-only state: value is visible/selectable but not editable.',
+  loading: 'Loading state: shows progress and blocks interaction.',
+  open: 'Open/visible state; reflected as a property where applicable.',
+  multiple: 'Allows selecting or opening more than one item/value.',
+  dismissible: 'Shows a dismiss control that emits the close event.',
+  indeterminate: 'Indeterminate/mixed state (neither fully on nor off).',
+  removable: 'Shows a remove control for this item.',
+  compact: 'Compact density/presentation for this component.',
+  striped: 'Alternating row/item striping for scanning.',
+  persistent: 'Prevents dismissal by backdrop/Escape; an explicit action is required.',
+  elevated: 'Raises the surface elevation/shadow.',
+  interactive: 'Interactive presentation (hover/focus emphasis); the real control stays inside.',
+  dot: 'Shows a status dot next to the text.',
+  loop: 'Loops back to the start after the last item.',
+  autoplay: 'Auto-advance interval in milliseconds; 0/absent disables autoplay.',
+  selected: 'Selected state or selected index, depending on the component.',
+  expanded: 'Expanded/open state for this item.',
+  collapsed: 'Collapsed side: start or end (absent = expanded).',
+  collapsible: 'Allows collapsing/expanding this panel.',
+  clickable: 'Makes the item activatable and emits the select event.',
+  filterable: 'Enables filtering of the items/rows.',
+  searchable: 'Enables search/filter input for the options.',
+  external: 'Marks the link as external (icon + safe rel/target defaults).',
+  fade: 'Shows edge fade affordances when content scrolls.',
+  persist: 'localStorage key for persisting state across reloads (empty = default key).',
+  visible: 'Visible state; reflected as a property where applicable.',
+  pressed: 'Pressed/on state (aria-pressed).',
+  'hide-value': 'Hides the numeric/text value readout.',
+  'show-value': 'Shows the current value readout.',
+  'show-values': 'Shows data values on the chart marks.',
+  'show-counter': 'Shows the character counter (with maxlength).',
+  'show-table': 'Shows the data table alternative for the visual.',
+  'no-legend': 'Hides the legend.',
+  'no-copy': 'Hides the copy button.',
+  'no-strength': 'Hides the password strength meter.',
+  'no-today': 'Hides the today shortcut/marker.',
+  'line-numbers': 'Shows line numbers in the code block.',
+  wrap: 'Wraps long lines instead of horizontal scrolling.',
+  'change-on-select': 'Emits change on every intermediate selection, not only on confirm.',
+  'empty-label': 'Text shown when there is no content/items.',
+  'empty-text': 'Text shown when there is no data/content.',
+  'overflow-label': 'Accessible label template for the overflow count (e.g. "{count} more").',
+  'slide-label': 'Accessible label template for slides (e.g. "{index} of {total}").',
+  'aria-label': 'Accessible name for the component/landmark.',
+  locale: 'BCP-47 locale for Intl formatting (dates, numbers, names).',
+  src: 'Source URL of the media/resource.',
+  alt: 'Alternative text for the image/media.',
+  poster: 'Poster image URL shown before playback.',
+  href: 'Link destination URL.',
+  target: 'Link target (e.g. _blank); pair with rel="noopener" for new tabs.',
+  rel: 'Link rel tokens (e.g. noopener noreferrer).',
+  hreflang: 'Language of the linked resource (BCP-47).',
+  download: 'Download filename/behavior for the link or media.',
+  crossorigin: 'CORS mode for the resource (anonymous/use-credentials).',
+  referrerpolicy: 'Referrer policy for the resource request.',
+  decoding: 'Image decoding hint (async/sync/auto).',
+  srcset: 'Responsive image candidates (srcset syntax).',
+  sizes: 'Responsive image sizes hint (sizes syntax).',
+  'fallback-src': 'Fallback image URL used once if src fails.',
+  'artwork-src': 'Artwork/cover image URL.',
+  'artwork-alt': 'Alternative text for the artwork image.',
+  'captions-src': 'Captions/subtitles track URL (WebVTT).',
+  'captions-lang': 'Language of the captions track (BCP-47).',
+  captions: 'Starts with captions/subtitles enabled.',
+  typed: 'Allows typing the signature as text instead of drawing it.',
+  current: 'Marks this as the current page/item (aria-current).',
+  autocomplete: 'Native autocomplete token for the field.',
+  inputmode: 'Virtual keyboard hint (numeric, email, search, …).',
+  pattern: 'Validation pattern (regular expression) for the value.',
+  maxlength: 'Maximum number of characters allowed.',
+  minlength: 'Minimum number of characters required.',
+  rows: 'Visible row count / page row count, depending on the component.',
+  lines: 'Number of lines shown before truncation/expansion.',
+  max: 'Maximum allowed value.',
+  min: 'Minimum allowed value.',
+  step: 'Increment/decrement step for value changes.',
+  'max-size': 'Maximum accepted size (bytes for files, unless documented otherwise).',
+  'first-day': 'First day of the week (0 = Sunday … 6 = Saturday).',
+  index: 'Zero-based index of the current/active item.',
+  total: 'Total number of items/pages/steps.',
+  page: 'Current page (1-based).',
+  'page-size': 'Items shown per page.',
+  duration: 'Duration in milliseconds unless documented otherwise.',
+  type: 'Type/mode of the control or visualization.',
+  mode: 'Operating/presentation mode.',
+  orientation: 'Orientation: horizontal or vertical.',
+  placement: 'Overlay placement relative to the trigger.',
+  side: 'Side the panel/overlay opens from.',
+  position: 'Position of the element/overlay.',
+  layout: 'Layout arrangement of the content.',
+  width: 'Width (CSS length or number, depending on the component).',
+  height: 'Height (CSS length or number, depending on the component).',
+  ratio: 'Aspect ratio (e.g. 16/9) for the media/frame.',
+  aspect: 'Aspect ratio for the media/frame.',
+  fit: 'Object-fit behavior for the media (cover/contain/…).',
+  radius: 'Corner radius / circle radius, depending on the component.',
+  'stroke-width': 'Stroke width for the graphic.',
+  zoom: 'Map zoom level.',
+  lat: 'Latitude of the map center/marker.',
+  lng: 'Longitude of the map center/marker.',
+  unit: 'Unit suffix shown with values (e.g. %, kg, R$).',
+  separator: 'Separator text between values/segments.',
+  options: 'Options data (JSON) or option list configuration.',
+  data: 'Data payload (JSON) for the visualization/list.',
+  items: 'Items data (JSON) for the component.',
+  tasks: 'Tasks data (JSON) for the schedule/board.',
+  users: 'Users data (JSON) for mentions/assignment.',
+  steps: 'Number of steps or steps data, depending on the component.',
+  length: 'Number of characters/segments expected.',
+  level: 'Heading level or severity/zoom level, depending on the component.',
+  context: 'Number of context lines shown around changes.',
+  code: 'Source code text to display.',
+  language: 'Code/content language identifier (e.g. js, pt-BR).',
+  palette: 'Color palette/swatches configuration.',
+  instructions: 'Instructions text announced/shown for keyboard use.',
+  'card-instructions': 'Screen-reader instructions for moving cards by keyboard.',
+  shortcut: 'Keyboard shortcut that toggles/opens the component (e.g. mod+k).',
+  trigger: 'Trigger configuration/selector for the overlay.',
+  selection: 'Selection mode (none/single/multiple).',
+  trend: 'Trend direction for the delta (up/down/flat).',
+  delta: 'Change/delta text shown next to the value.',
+  caption: 'Caption text for the media/figure.',
+  initials: 'Initials shown when there is no image.',
+  artist: 'Artist/author name shown with the media.',
+  'file-name': 'File name shown/downloaded for the resource.',
+  'default-value': 'Initial value used before user interaction.',
+  'key-field': 'Field name used as the stable key for rows/items.',
+  accept: 'Accepted file types (accept syntax) for uploads.',
+  for: 'Id of the control this label/field is associated with.',
+  as: 'Semantic element/tag to render as.',
+  text: 'Text content shown by the component.',
+  today: 'ISO date considered "today" (defaults to the real today).',
+  'new-text': 'Text of the new/after version.',
+  'old-text': 'Text of the old/before version.',
+  'filter-placeholder': 'Placeholder text for the filter input.',
+  'typed-placeholder': 'Placeholder text for the typed input.',
+  'strength-labels': 'Labels for each strength level, in order.',
 };
+
+function describeAttribute(name) {
+  if (ATTR_DESCRIPTIONS[name]) return ATTR_DESCRIPTIONS[name];
+  if (name.endsWith('-label')) {
+    const subject = name.slice(0, -'-label'.length).replaceAll('-', ' ');
+    return `Custom label for the ${subject} action/state (localization).`;
+  }
+  if (name.endsWith('-text')) {
+    const subject = name.slice(0, -'-text'.length).replaceAll('-', ' ');
+    return `Text shown for the ${subject} state/content.`;
+  }
+  if (name.endsWith('-placeholder')) {
+    const subject = name.slice(0, -'-placeholder'.length).replaceAll('-', ' ');
+    return `Placeholder text for the ${subject} input.`;
+  }
+  return `Sets the ${name.replaceAll('-', ' ')} option for this component.`;
+}
 
 const COMPONENTS = {
   'aet-accordion': {
@@ -1147,11 +1310,11 @@ const components = files.map((file) => {
       attr.type = 'enum';
       attr.values = enums[name];
     } else if (curated.attrTypes?.[name]) attr.type = curated.attrTypes[name];
-    else if (BOOLEAN_ATTRS.has(name)) attr.type = 'boolean';
+    else if (BOOLEAN_ATTRS.has(name) || found.booleans.has(name)) attr.type = 'boolean';
     else if (NUMBER_ATTRS.has(name)) attr.type = 'number';
     else attr.type = 'string';
     if (curated.defaults?.[name] !== undefined) attr.default = curated.defaults[name];
-    if (ATTR_DESCRIPTIONS[name]) attr.description = ATTR_DESCRIPTIONS[name];
+    attr.description = describeAttribute(name);
     return attr;
   });
 

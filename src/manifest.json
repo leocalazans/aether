@@ -503,7 +503,8 @@
         },
         {
           "name": "multiple",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Allows selecting or opening more than one item/value."
         }
       ],
       "properties": [
@@ -568,7 +569,8 @@
         },
         {
           "name": "dismissible",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Shows a dismiss control that emits the close event."
         }
       ],
       "variants": {
@@ -615,7 +617,8 @@
       "attributes": [
         {
           "name": "src",
-          "type": "string"
+          "type": "string",
+          "description": "Source URL of the media/resource."
         },
         {
           "name": "label",
@@ -624,15 +627,18 @@
         },
         {
           "name": "artist",
-          "type": "string"
+          "type": "string",
+          "description": "Artist/author name shown with the media."
         },
         {
           "name": "artwork-src",
-          "type": "string"
+          "type": "string",
+          "description": "Artwork/cover image URL."
         },
         {
           "name": "artwork-alt",
-          "type": "string"
+          "type": "string",
+          "description": "Alternative text for the artwork image."
         },
         {
           "name": "disabled",
@@ -641,31 +647,38 @@
         },
         {
           "name": "play-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the play action/state (localization)."
         },
         {
           "name": "pause-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the pause action/state (localization)."
         },
         {
           "name": "seek-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the seek action/state (localization)."
         },
         {
           "name": "volume-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the volume action/state (localization)."
         },
         {
           "name": "mute-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the mute action/state (localization)."
         },
         {
           "name": "unmute-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the unmute action/state (localization)."
         },
         {
           "name": "speed-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the speed action/state (localization)."
         }
       ],
       "properties": [
@@ -718,7 +731,8 @@
       "attributes": [
         {
           "name": "max",
-          "type": "number"
+          "type": "number",
+          "description": "Maximum allowed value."
         },
         {
           "name": "size",
@@ -737,7 +751,8 @@
         },
         {
           "name": "overflow-label",
-          "type": "string"
+          "type": "string",
+          "description": "Accessible label template for the overflow count (e.g. \"{count} more\")."
         }
       ],
       "variants": {
@@ -776,7 +791,8 @@
         },
         {
           "name": "src",
-          "type": "string"
+          "type": "string",
+          "description": "Source URL of the media/resource."
         },
         {
           "name": "size",
@@ -792,7 +808,8 @@
         },
         {
           "name": "initials",
-          "type": "string"
+          "type": "string",
+          "description": "Initials shown when there is no image."
         }
       ],
       "variants": {
@@ -833,7 +850,8 @@
         },
         {
           "name": "dot",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Shows a status dot next to the text."
         }
       ],
       "variants": {
@@ -886,11 +904,13 @@
         },
         {
           "name": "dismissible",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Shows a dismiss control that emits the close event."
         },
         {
           "name": "close-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the close action/state (localization)."
         }
       ],
       "variants": {
@@ -1004,7 +1024,8 @@
         },
         {
           "name": "loading",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Loading state: shows progress and blocks interaction."
         },
         {
           "name": "type",
@@ -1014,7 +1035,8 @@
             "submit",
             "reset"
           ],
-          "default": "button"
+          "default": "button",
+          "description": "Type/mode of the control or visualization."
         },
         {
           "name": "variant",
@@ -1046,7 +1068,7 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         }
       ],
@@ -1124,20 +1146,24 @@
         },
         {
           "name": "min",
-          "type": "string"
+          "type": "string",
+          "description": "Minimum allowed value."
         },
         {
           "name": "max",
-          "type": "string"
+          "type": "string",
+          "description": "Maximum allowed value."
         },
         {
           "name": "locale",
-          "type": "string"
+          "type": "string",
+          "description": "BCP-47 locale for Intl formatting (dates, numbers, names)."
         },
         {
           "name": "first-day",
           "type": "number",
-          "default": 0
+          "default": 0,
+          "description": "First day of the week (0 = Sunday … 6 = Saturday)."
         },
         {
           "name": "disabled",
@@ -1151,11 +1177,13 @@
         },
         {
           "name": "previous-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the previous action/state (localization)."
         },
         {
           "name": "next-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the next action/state (localization)."
         }
       ],
       "properties": [
@@ -1202,11 +1230,13 @@
       "attributes": [
         {
           "name": "elevated",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Raises the surface elevation/shadow."
         },
         {
           "name": "interactive",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Interactive presentation (hover/focus emphasis); the real control stays inside."
         }
       ],
       "slots": [
@@ -1245,27 +1275,33 @@
         {
           "name": "index",
           "type": "number",
-          "default": 0
+          "default": 0,
+          "description": "Zero-based index of the current/active item."
         },
         {
           "name": "loop",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Loops back to the start after the last item."
         },
         {
           "name": "autoplay",
-          "type": "number"
+          "type": "number",
+          "description": "Auto-advance interval in milliseconds; 0/absent disables autoplay."
         },
         {
           "name": "previous-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the previous action/state (localization)."
         },
         {
           "name": "next-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the next action/state (localization)."
         },
         {
           "name": "slide-label",
-          "type": "string"
+          "type": "string",
+          "description": "Accessible label template for slides (e.g. \"{index} of {total}\")."
         }
       ],
       "properties": [
@@ -1337,11 +1373,12 @@
         },
         {
           "name": "options",
-          "type": "string"
+          "type": "string",
+          "description": "Options data (JSON) or option list configuration."
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
@@ -1351,23 +1388,28 @@
         },
         {
           "name": "separator",
-          "type": "string"
+          "type": "string",
+          "description": "Separator text between values/segments."
         },
         {
           "name": "change-on-select",
-          "type": "string"
+          "type": "boolean",
+          "description": "Emits change on every intermediate selection, not only on confirm."
         },
         {
           "name": "submenu-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the submenu action/state (localization)."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Open/visible state; reflected as a property where applicable."
         }
       ],
       "properties": [
@@ -1414,7 +1456,8 @@
             "bar",
             "line",
             "donut"
-          ]
+          ],
+          "description": "Type/mode of the control or visualization."
         },
         {
           "name": "label",
@@ -1423,27 +1466,33 @@
         },
         {
           "name": "unit",
-          "type": "string"
+          "type": "string",
+          "description": "Unit suffix shown with values (e.g. %, kg, R$)."
         },
         {
           "name": "locale",
-          "type": "string"
+          "type": "string",
+          "description": "BCP-47 locale for Intl formatting (dates, numbers, names)."
         },
         {
           "name": "show-values",
-          "type": "string"
+          "type": "boolean",
+          "description": "Shows data values on the chart marks."
         },
         {
           "name": "no-legend",
-          "type": "string"
+          "type": "boolean",
+          "description": "Hides the legend."
         },
         {
           "name": "show-table",
-          "type": "string"
+          "type": "boolean",
+          "description": "Shows the data table alternative for the visual."
         },
         {
           "name": "empty-text",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no data/content."
         }
       ],
       "variants": {
@@ -1490,7 +1539,7 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
@@ -1510,7 +1559,8 @@
         },
         {
           "name": "indeterminate",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Indeterminate/mixed state (neither fully on nor off)."
         }
       ],
       "properties": [
@@ -1574,7 +1624,8 @@
         },
         {
           "name": "selected",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Selected state or selected index, depending on the component."
         },
         {
           "name": "disabled",
@@ -1583,7 +1634,8 @@
         },
         {
           "name": "removable",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Shows a remove control for this item."
         },
         {
           "name": "value",
@@ -1592,7 +1644,8 @@
         },
         {
           "name": "remove-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the remove action/state (localization)."
         }
       ],
       "variants": {
@@ -1650,7 +1703,8 @@
       "attributes": [
         {
           "name": "language",
-          "type": "string"
+          "type": "string",
+          "description": "Code/content language identifier (e.g. js, pt-BR)."
         },
         {
           "name": "label",
@@ -1659,19 +1713,23 @@
         },
         {
           "name": "code",
-          "type": "string"
+          "type": "string",
+          "description": "Source code text to display."
         },
         {
           "name": "line-numbers",
-          "type": "string"
+          "type": "boolean",
+          "description": "Shows line numbers in the code block."
         },
         {
           "name": "wrap",
-          "type": "string"
+          "type": "string",
+          "description": "Wraps long lines instead of horizontal scrolling."
         },
         {
           "name": "no-copy",
-          "type": "string"
+          "type": "boolean",
+          "description": "Hides the copy button."
         }
       ],
       "properties": [
@@ -1720,12 +1778,13 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "palette",
-          "type": "string"
+          "type": "string",
+          "description": "Color palette/swatches configuration."
         },
         {
           "name": "disabled",
@@ -1739,31 +1798,38 @@
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         },
         {
           "name": "hex-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the hex action/state (localization)."
         },
         {
           "name": "hsl-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the hsl action/state (localization)."
         },
         {
           "name": "swatches-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the swatches action/state (localization)."
         },
         {
           "name": "contrast-light-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the contrast light action/state (localization)."
         },
         {
           "name": "contrast-dark-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the contrast dark action/state (localization)."
         },
         {
           "name": "invalid-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the invalid action/state (localization)."
         }
       ],
       "properties": [
@@ -1844,15 +1910,18 @@
         },
         {
           "name": "free",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Sets the free option for this component."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Open/visible state; reflected as a property where applicable."
         }
       ],
       "properties": [
@@ -1910,15 +1979,18 @@
         },
         {
           "name": "shortcut",
-          "type": "string"
+          "type": "string",
+          "description": "Keyboard shortcut that toggles/opens the component (e.g. mod+k)."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Open/visible state; reflected as a property where applicable."
         }
       ],
       "properties": [
@@ -1972,7 +2044,8 @@
         },
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Open/visible state; reflected as a property where applicable."
         },
         {
           "name": "disabled",
@@ -2038,51 +2111,63 @@
             "none",
             "single",
             "multiple"
-          ]
+          ],
+          "description": "Selection mode (none/single/multiple)."
         },
         {
           "name": "filterable",
-          "type": "string"
+          "type": "boolean",
+          "description": "Enables filtering of the items/rows."
         },
         {
           "name": "page-size",
-          "type": "string"
+          "type": "number",
+          "description": "Items shown per page."
         },
         {
           "name": "page",
-          "type": "string"
+          "type": "number",
+          "description": "Current page (1-based)."
         },
         {
           "name": "key-field",
-          "type": "string"
+          "type": "string",
+          "description": "Field name used as the stable key for rows/items."
         },
         {
           "name": "loading",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Loading state: shows progress and blocks interaction."
         },
         {
           "name": "compact",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Compact density/presentation for this component."
         },
         {
           "name": "striped",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Alternating row/item striping for scanning."
         },
         {
           "name": "locale",
-          "type": "string"
+          "type": "string",
+          "description": "BCP-47 locale for Intl formatting (dates, numbers, names)."
         },
         {
           "name": "empty-text",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no data/content."
         },
         {
           "name": "filter-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the filter action/state (localization)."
         },
         {
           "name": "filter-placeholder",
-          "type": "string"
+          "type": "string",
+          "description": "Placeholder text for the filter input."
         }
       ],
       "variants": {
@@ -2178,15 +2263,18 @@
         },
         {
           "name": "min",
-          "type": "string"
+          "type": "string",
+          "description": "Minimum allowed value."
         },
         {
           "name": "max",
-          "type": "string"
+          "type": "string",
+          "description": "Maximum allowed value."
         },
         {
           "name": "locale",
-          "type": "string"
+          "type": "string",
+          "description": "BCP-47 locale for Intl formatting (dates, numbers, names)."
         },
         {
           "name": "placeholder",
@@ -2195,11 +2283,13 @@
         },
         {
           "name": "open-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the open action/state (localization)."
         },
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Open/visible state; reflected as a property where applicable."
         }
       ],
       "properties": [
@@ -2248,7 +2338,8 @@
       "attributes": [
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Open/visible state; reflected as a property where applicable."
         },
         {
           "name": "label",
@@ -2257,7 +2348,8 @@
         },
         {
           "name": "persistent",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Prevents dismissal by backdrop/Escape; an explicit action is required."
         }
       ],
       "properties": [
@@ -2315,19 +2407,23 @@
         },
         {
           "name": "old-text",
-          "type": "string"
+          "type": "string",
+          "description": "Text of the old/before version."
         },
         {
           "name": "new-text",
-          "type": "string"
+          "type": "string",
+          "description": "Text of the new/after version."
         },
         {
           "name": "old-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the old action/state (localization)."
         },
         {
           "name": "new-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the new action/state (localization)."
         },
         {
           "name": "mode",
@@ -2335,47 +2431,58 @@
           "values": [
             "unified",
             "split"
-          ]
+          ],
+          "description": "Operating/presentation mode."
         },
         {
           "name": "context",
-          "type": "string"
+          "type": "number",
+          "description": "Number of context lines shown around changes."
         },
         {
           "name": "wrap",
-          "type": "string"
+          "type": "string",
+          "description": "Wraps long lines instead of horizontal scrolling."
         },
         {
           "name": "added-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the added action/state (localization)."
         },
         {
           "name": "removed-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the removed action/state (localization)."
         },
         {
           "name": "identical-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the identical action/state (localization)."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "hidden-lines-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the hidden lines action/state (localization)."
         },
         {
           "name": "show-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the show action/state (localization)."
         },
         {
           "name": "hide-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the hide action/state (localization)."
         },
         {
           "name": "summary-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the summary action/state (localization)."
         }
       ],
       "variants": {
@@ -2416,7 +2523,8 @@
             "horizontal",
             "vertical"
           ],
-          "default": "horizontal"
+          "default": "horizontal",
+          "description": "Orientation: horizontal or vertical."
         }
       ],
       "variants": {
@@ -2441,7 +2549,8 @@
       "attributes": [
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Open/visible state; reflected as a property where applicable."
         },
         {
           "name": "label",
@@ -2456,11 +2565,13 @@
             "right",
             "bottom"
           ],
-          "default": "right"
+          "default": "right",
+          "description": "Side the panel/overlay opens from."
         },
         {
           "name": "persistent",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Prevents dismissal by backdrop/Escape; an explicit action is required."
         }
       ],
       "variants": {
@@ -2532,11 +2643,13 @@
             "top-start",
             "top-end"
           ],
-          "default": "bottom-start"
+          "default": "bottom-start",
+          "description": "Overlay placement relative to the trigger."
         },
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Open/visible state; reflected as a property where applicable."
         },
         {
           "name": "disabled",
@@ -2671,31 +2784,38 @@
         },
         {
           "name": "accept",
-          "type": "string"
+          "type": "string",
+          "description": "Accepted file types (accept syntax) for uploads."
         },
         {
           "name": "multiple",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Allows selecting or opening more than one item/value."
         },
         {
           "name": "max-size",
-          "type": "number"
+          "type": "number",
+          "description": "Maximum accepted size (bytes for files, unless documented otherwise)."
         },
         {
           "name": "drop-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the drop action/state (localization)."
         },
         {
           "name": "browse-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the browse action/state (localization)."
         },
         {
           "name": "remove-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the remove action/state (localization)."
         },
         {
           "name": "too-large-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the too large action/state (localization)."
         }
       ],
       "properties": [
@@ -2767,7 +2887,8 @@
         },
         {
           "name": "for",
-          "type": "string"
+          "type": "string",
+          "description": "Id of the control this label/field is associated with."
         }
       ],
       "properties": [
@@ -2810,7 +2931,8 @@
       "attributes": [
         {
           "name": "tasks",
-          "type": "string"
+          "type": "string",
+          "description": "Tasks data (JSON) for the schedule/board."
         },
         {
           "name": "label",
@@ -2819,67 +2941,83 @@
         },
         {
           "name": "locale",
-          "type": "string"
+          "type": "string",
+          "description": "BCP-47 locale for Intl formatting (dates, numbers, names)."
         },
         {
           "name": "show-table",
-          "type": "string"
+          "type": "boolean",
+          "description": "Shows the data table alternative for the visual."
         },
         {
           "name": "today",
-          "type": "string"
+          "type": "string",
+          "description": "ISO date considered \"today\" (defaults to the real today)."
         },
         {
           "name": "no-today",
-          "type": "string"
+          "type": "boolean",
+          "description": "Hides the today shortcut/marker."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "invalid-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the invalid action/state (localization)."
         },
         {
           "name": "show-table-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the show table action/state (localization)."
         },
         {
           "name": "hide-table-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the hide table action/state (localization)."
         },
         {
           "name": "task-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the task action/state (localization)."
         },
         {
           "name": "start-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the start action/state (localization)."
         },
         {
           "name": "end-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the end action/state (localization)."
         },
         {
           "name": "progress-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the progress action/state (localization)."
         },
         {
           "name": "depends-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the depends action/state (localization)."
         },
         {
           "name": "today-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the today action/state (localization)."
         },
         {
           "name": "bar-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the bar action/state (localization)."
         },
         {
           "name": "depends-on-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the depends on action/state (localization)."
         }
       ],
       "properties": [
@@ -2941,11 +3079,13 @@
         },
         {
           "name": "loading",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Loading state: shows progress and blocks interaction."
         },
         {
           "name": "pressed",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Pressed/on state (aria-pressed)."
         },
         {
           "name": "type",
@@ -2955,7 +3095,8 @@
             "submit",
             "reset"
           ],
-          "default": "button"
+          "default": "button",
+          "description": "Type/mode of the control or visualization."
         },
         {
           "name": "name",
@@ -3053,7 +3194,8 @@
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         },
         {
           "name": "required",
@@ -3067,59 +3209,73 @@
         },
         {
           "name": "src",
-          "type": "string"
+          "type": "string",
+          "description": "Source URL of the media/resource."
         },
         {
           "name": "aspect",
-          "type": "string"
+          "type": "string",
+          "description": "Aspect ratio for the media/frame."
         },
         {
           "name": "crossorigin",
-          "type": "string"
+          "type": "string",
+          "description": "CORS mode for the resource (anonymous/use-credentials)."
         },
         {
           "name": "crop-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the crop action/state (localization)."
         },
         {
           "name": "apply-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the apply action/state (localization)."
         },
         {
           "name": "reset-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the reset action/state (localization)."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "loading-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the loading action/state (localization)."
         },
         {
           "name": "load-error-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the load error action/state (localization)."
         },
         {
           "name": "export-error-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the export error action/state (localization)."
         },
         {
           "name": "applied-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the applied action/state (localization)."
         },
         {
           "name": "crop-size-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the crop size action/state (localization)."
         },
         {
           "name": "instructions",
-          "type": "string"
+          "type": "string",
+          "description": "Instructions text announced/shown for keyboard use."
         },
         {
           "name": "required-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the required action/state (localization)."
         }
       ],
       "properties": [
@@ -3171,31 +3327,38 @@
       "attributes": [
         {
           "name": "src",
-          "type": "string"
+          "type": "string",
+          "description": "Source URL of the media/resource."
         },
         {
           "name": "alt",
-          "type": "string"
+          "type": "string",
+          "description": "Alternative text for the image/media."
         },
         {
           "name": "srcset",
-          "type": "string"
+          "type": "string",
+          "description": "Responsive image candidates (srcset syntax)."
         },
         {
           "name": "sizes",
-          "type": "string"
+          "type": "string",
+          "description": "Responsive image sizes hint (sizes syntax)."
         },
         {
           "name": "width",
-          "type": "string"
+          "type": "string",
+          "description": "Width (CSS length or number, depending on the component)."
         },
         {
           "name": "height",
-          "type": "string"
+          "type": "string",
+          "description": "Height (CSS length or number, depending on the component)."
         },
         {
           "name": "ratio",
-          "type": "string"
+          "type": "string",
+          "description": "Aspect ratio (e.g. 16/9) for the media/frame."
         },
         {
           "name": "fit",
@@ -3206,11 +3369,13 @@
             "fill",
             "none",
             "scale-down"
-          ]
+          ],
+          "description": "Object-fit behavior for the media (cover/contain/…)."
         },
         {
           "name": "position",
-          "type": "string"
+          "type": "string",
+          "description": "Position of the element/overlay."
         },
         {
           "name": "radius",
@@ -3221,7 +3386,8 @@
             "lg",
             "pill",
             "none"
-          ]
+          ],
+          "description": "Corner radius / circle radius, depending on the component."
         },
         {
           "name": "loading",
@@ -3229,23 +3395,28 @@
           "values": [
             "lazy",
             "eager"
-          ]
+          ],
+          "description": "Loading state: shows progress and blocks interaction."
         },
         {
           "name": "decoding",
-          "type": "string"
+          "type": "string",
+          "description": "Image decoding hint (async/sync/auto)."
         },
         {
           "name": "fallback-src",
-          "type": "string"
+          "type": "string",
+          "description": "Fallback image URL used once if src fails."
         },
         {
           "name": "referrerpolicy",
-          "type": "string"
+          "type": "string",
+          "description": "Referrer policy for the resource request."
         },
         {
           "name": "crossorigin",
-          "type": "string"
+          "type": "string",
+          "description": "CORS mode for the resource (anonymous/use-credentials)."
         }
       ],
       "variants": {
@@ -3347,49 +3518,59 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "type",
           "type": "string",
-          "default": "text"
+          "default": "text",
+          "description": "Type/mode of the control or visualization."
         },
         {
           "name": "autocomplete",
-          "type": "string"
+          "type": "string",
+          "description": "Native autocomplete token for the field."
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         },
         {
           "name": "min",
-          "type": "number"
+          "type": "number",
+          "description": "Minimum allowed value."
         },
         {
           "name": "max",
-          "type": "number"
+          "type": "number",
+          "description": "Maximum allowed value."
         },
         {
           "name": "step",
-          "type": "number"
+          "type": "number",
+          "description": "Increment/decrement step for value changes."
         },
         {
           "name": "pattern",
-          "type": "string"
+          "type": "string",
+          "description": "Validation pattern (regular expression) for the value."
         },
         {
           "name": "maxlength",
-          "type": "number"
+          "type": "number",
+          "description": "Maximum number of characters allowed."
         },
         {
           "name": "minlength",
-          "type": "number"
+          "type": "number",
+          "description": "Minimum number of characters required."
         },
         {
           "name": "inputmode",
-          "type": "string"
+          "type": "string",
+          "description": "Virtual keyboard hint (numeric, email, search, …)."
         }
       ],
       "properties": [
@@ -3438,19 +3619,23 @@
         },
         {
           "name": "wip-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the wip action/state (localization)."
         },
         {
           "name": "over-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the over action/state (localization)."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "cards-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the cards action/state (localization)."
         },
         {
           "name": "hint",
@@ -3459,27 +3644,33 @@
         },
         {
           "name": "picked-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the picked action/state (localization)."
         },
         {
           "name": "moved-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the moved action/state (localization)."
         },
         {
           "name": "dropped-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the dropped action/state (localization)."
         },
         {
           "name": "cancelled-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the cancelled action/state (localization)."
         },
         {
           "name": "wip-blocked-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the wip blocked action/state (localization)."
         },
         {
           "name": "card-instructions",
-          "type": "string"
+          "type": "string",
+          "description": "Screen-reader instructions for moving cards by keyboard."
         }
       ],
       "properties": [
@@ -3573,15 +3764,18 @@
       "attributes": [
         {
           "name": "href",
-          "type": "string"
+          "type": "string",
+          "description": "Link destination URL."
         },
         {
           "name": "target",
-          "type": "string"
+          "type": "string",
+          "description": "Link target (e.g. _blank); pair with rel=\"noopener\" for new tabs."
         },
         {
           "name": "rel",
-          "type": "string"
+          "type": "string",
+          "description": "Link rel tokens (e.g. noopener noreferrer)."
         },
         {
           "name": "variant",
@@ -3595,11 +3789,13 @@
         },
         {
           "name": "external",
-          "type": "string"
+          "type": "boolean",
+          "description": "Marks the link as external (icon + safe rel/target defaults)."
         },
         {
           "name": "current",
-          "type": "number"
+          "type": "boolean",
+          "description": "Marks this as the current page/item (aria-current)."
         },
         {
           "name": "disabled",
@@ -3608,19 +3804,23 @@
         },
         {
           "name": "download",
-          "type": "string"
+          "type": "string",
+          "description": "Download filename/behavior for the link or media."
         },
         {
           "name": "hreflang",
-          "type": "string"
+          "type": "string",
+          "description": "Language of the linked resource (BCP-47)."
         },
         {
           "name": "new-tab-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the new tab action/state (localization)."
         },
         {
           "name": "aria-label",
-          "type": "string"
+          "type": "string",
+          "description": "Accessible name for the component/landmark."
         }
       ],
       "variants": {
@@ -3736,15 +3936,18 @@
       "attributes": [
         {
           "name": "lat",
-          "type": "string"
+          "type": "number",
+          "description": "Latitude of the map center/marker."
         },
         {
           "name": "lng",
-          "type": "string"
+          "type": "number",
+          "description": "Longitude of the map center/marker."
         },
         {
           "name": "zoom",
-          "type": "string"
+          "type": "number",
+          "description": "Map zoom level."
         },
         {
           "name": "label",
@@ -3753,19 +3956,23 @@
         },
         {
           "name": "marker-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the marker action/state (localization)."
         },
         {
           "name": "open-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the open action/state (localization)."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "ratio",
-          "type": "string"
+          "type": "string",
+          "description": "Aspect ratio (e.g. 16/9) for the media/frame."
         }
       ],
       "properties": [
@@ -3826,12 +4033,13 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         },
         {
           "name": "mode",
@@ -3841,79 +4049,98 @@
             "tabs",
             "edit",
             "preview"
-          ]
+          ],
+          "description": "Operating/presentation mode."
         },
         {
           "name": "rows",
-          "type": "number"
+          "type": "number",
+          "description": "Visible row count / page row count, depending on the component."
         },
         {
           "name": "maxlength",
-          "type": "number"
+          "type": "number",
+          "description": "Maximum number of characters allowed."
         },
         {
           "name": "show-counter",
-          "type": "string"
+          "type": "boolean",
+          "description": "Shows the character counter (with maxlength)."
         },
         {
           "name": "toolbar-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the toolbar action/state (localization)."
         },
         {
           "name": "bold-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the bold action/state (localization)."
         },
         {
           "name": "italic-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the italic action/state (localization)."
         },
         {
           "name": "heading-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the heading action/state (localization)."
         },
         {
           "name": "link-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the link action/state (localization)."
         },
         {
           "name": "link-text-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the link text action/state (localization)."
         },
         {
           "name": "bullet-list-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the bullet list action/state (localization)."
         },
         {
           "name": "ordered-list-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the ordered list action/state (localization)."
         },
         {
           "name": "quote-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the quote action/state (localization)."
         },
         {
           "name": "code-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the code action/state (localization)."
         },
         {
           "name": "divider-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the divider action/state (localization)."
         },
         {
           "name": "write-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the write action/state (localization)."
         },
         {
           "name": "preview-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the preview action/state (localization)."
         },
         {
           "name": "preview-empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the preview empty action/state (localization)."
         },
         {
           "name": "required-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the required action/state (localization)."
         }
       ],
       "variants": {
@@ -3994,7 +4221,7 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
@@ -4004,27 +4231,33 @@
         },
         {
           "name": "rows",
-          "type": "number"
+          "type": "number",
+          "description": "Visible row count / page row count, depending on the component."
         },
         {
           "name": "maxlength",
-          "type": "number"
+          "type": "number",
+          "description": "Maximum number of characters allowed."
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         },
         {
           "name": "users",
-          "type": "string"
+          "type": "string",
+          "description": "Users data (JSON) for mentions/assignment."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Open/visible state; reflected as a property where applicable."
         }
       ],
       "properties": [
@@ -4114,7 +4347,8 @@
             "sidebar",
             "topbar"
           ],
-          "default": "sidebar"
+          "default": "sidebar",
+          "description": "Layout arrangement of the content."
         },
         {
           "name": "label",
@@ -4180,21 +4414,24 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "min",
-          "type": "number"
+          "type": "number",
+          "description": "Minimum allowed value."
         },
         {
           "name": "max",
-          "type": "number"
+          "type": "number",
+          "description": "Maximum allowed value."
         },
         {
           "name": "step",
           "type": "number",
-          "default": 1
+          "default": 1,
+          "description": "Increment/decrement step for value changes."
         },
         {
           "name": "placeholder",
@@ -4203,15 +4440,18 @@
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         },
         {
           "name": "decrement-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the decrement action/state (localization)."
         },
         {
           "name": "increment-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the increment action/state (localization)."
         }
       ],
       "properties": [
@@ -4254,7 +4494,8 @@
       "attributes": [
         {
           "name": "data",
-          "type": "string"
+          "type": "string",
+          "description": "Data payload (JSON) for the visualization/list."
         },
         {
           "name": "label",
@@ -4263,23 +4504,28 @@
         },
         {
           "name": "locale",
-          "type": "string"
+          "type": "string",
+          "description": "BCP-47 locale for Intl formatting (dates, numbers, names)."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "invalid-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the invalid action/state (localization)."
         },
         {
           "name": "expand-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the expand action/state (localization)."
         },
         {
           "name": "collapse-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the collapse action/state (localization)."
         }
       ],
       "properties": [
@@ -4342,12 +4588,13 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "length",
-          "type": "string"
+          "type": "number",
+          "description": "Number of characters/segments expected."
         },
         {
           "name": "type",
@@ -4355,19 +4602,23 @@
           "values": [
             "numeric",
             "alphanumeric"
-          ]
+          ],
+          "description": "Type/mode of the control or visualization."
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         },
         {
           "name": "digit-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the digit action/state (localization)."
         },
         {
           "name": "incomplete-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the incomplete action/state (localization)."
         }
       ],
       "variants": {
@@ -4422,11 +4673,13 @@
       "attributes": [
         {
           "name": "total",
-          "type": "number"
+          "type": "number",
+          "description": "Total number of items/pages/steps."
         },
         {
           "name": "current",
-          "type": "number"
+          "type": "number",
+          "description": "Marks this as the current page/item (aria-current)."
         },
         {
           "name": "label",
@@ -4490,7 +4743,7 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
@@ -4504,43 +4757,53 @@
           "values": [
             "new-password",
             "current-password"
-          ]
+          ],
+          "description": "Native autocomplete token for the field."
         },
         {
           "name": "minlength",
-          "type": "number"
+          "type": "number",
+          "description": "Minimum number of characters required."
         },
         {
           "name": "maxlength",
-          "type": "number"
+          "type": "number",
+          "description": "Maximum number of characters allowed."
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         },
         {
           "name": "visible",
-          "type": "string"
+          "type": "boolean",
+          "description": "Visible state; reflected as a property where applicable."
         },
         {
           "name": "no-strength",
-          "type": "string"
+          "type": "boolean",
+          "description": "Hides the password strength meter."
         },
         {
           "name": "show-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the show action/state (localization)."
         },
         {
           "name": "hide-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the hide action/state (localization)."
         },
         {
           "name": "strength-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the strength action/state (localization)."
         },
         {
           "name": "strength-labels",
-          "type": "string"
+          "type": "string",
+          "description": "Labels for each strength level, in order."
         }
       ],
       "variants": {
@@ -4590,7 +4853,8 @@
       "attributes": [
         {
           "name": "src",
-          "type": "string"
+          "type": "string",
+          "description": "Source URL of the media/resource."
         },
         {
           "name": "label",
@@ -4599,35 +4863,43 @@
         },
         {
           "name": "file-name",
-          "type": "string"
+          "type": "string",
+          "description": "File name shown/downloaded for the resource."
         },
         {
           "name": "height",
-          "type": "string"
+          "type": "string",
+          "description": "Height (CSS length or number, depending on the component)."
         },
         {
           "name": "aspect",
-          "type": "string"
+          "type": "string",
+          "description": "Aspect ratio for the media/frame."
         },
         {
           "name": "locale",
-          "type": "string"
+          "type": "string",
+          "description": "BCP-47 locale for Intl formatting (dates, numbers, names)."
         },
         {
           "name": "open-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the open action/state (localization)."
         },
         {
           "name": "download-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the download action/state (localization)."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "fallback-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the fallback action/state (localization)."
         }
       ],
       "properties": [
@@ -4663,7 +4935,8 @@
             "left",
             "right"
           ],
-          "default": "bottom"
+          "default": "bottom",
+          "description": "Overlay placement relative to the trigger."
         },
         {
           "name": "trigger",
@@ -4673,11 +4946,13 @@
             "hover",
             "focus"
           ],
-          "default": "click"
+          "default": "click",
+          "description": "Trigger configuration/selector for the overlay."
         },
         {
           "name": "open",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Open/visible state; reflected as a property where applicable."
         }
       ],
       "variants": {
@@ -4739,13 +5014,14 @@
       "attributes": [
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "max",
           "type": "number",
-          "default": 100
+          "default": 100,
+          "description": "Maximum allowed value."
         },
         {
           "name": "label",
@@ -4754,7 +5030,8 @@
         },
         {
           "name": "indeterminate",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Indeterminate/mixed state (neither fully on nor off)."
         },
         {
           "name": "variant",
@@ -4770,7 +5047,8 @@
         },
         {
           "name": "hide-value",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Hides the numeric/text value readout."
         }
       ],
       "variants": {
@@ -4803,7 +5081,7 @@
       "attributes": [
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
@@ -4813,7 +5091,8 @@
         },
         {
           "name": "level",
-          "type": "string"
+          "type": "number",
+          "description": "Heading level or severity/zoom level, depending on the component."
         },
         {
           "name": "size",
@@ -4822,7 +5101,8 @@
         },
         {
           "name": "caption",
-          "type": "string"
+          "type": "string",
+          "description": "Caption text for the media/figure."
         }
       ],
       "properties": [
@@ -4855,7 +5135,7 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
@@ -4943,17 +5223,19 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "max",
           "type": "number",
-          "default": 5
+          "default": 5,
+          "description": "Maximum allowed value."
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         },
         {
           "name": "size",
@@ -4968,7 +5250,8 @@
         },
         {
           "name": "value-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the value action/state (localization)."
         }
       ],
       "variants": {
@@ -5057,20 +5340,23 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         },
         {
           "name": "show-counter",
-          "type": "string"
+          "type": "boolean",
+          "description": "Shows the character counter (with maxlength)."
         },
         {
           "name": "maxlength",
-          "type": "number"
+          "type": "number",
+          "description": "Maximum number of characters allowed."
         }
       ],
       "properties": [
@@ -5113,11 +5399,13 @@
             "vertical",
             "horizontal",
             "both"
-          ]
+          ],
+          "description": "Orientation: horizontal or vertical."
         },
         {
           "name": "fade",
-          "type": "string"
+          "type": "boolean",
+          "description": "Shows edge fade affordances when content scrolls."
         }
       ],
       "variants": {
@@ -5284,12 +5572,13 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "multiple",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Allows selecting or opening more than one item/value."
         }
       ],
       "properties": [
@@ -5351,7 +5640,8 @@
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         },
         {
           "name": "required",
@@ -5365,44 +5655,53 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "height",
-          "type": "string"
+          "type": "string",
+          "description": "Height (CSS length or number, depending on the component)."
         },
         {
           "name": "stroke-width",
-          "type": "string"
+          "type": "number",
+          "description": "Stroke width for the graphic."
         },
         {
           "name": "typed",
-          "type": "string"
+          "type": "boolean",
+          "description": "Allows typing the signature as text instead of drawing it."
         },
         {
           "name": "clear-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the clear action/state (localization)."
         },
         {
           "name": "undo-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the undo action/state (localization)."
         },
         {
           "name": "signed-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the signed action/state (localization)."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "typed-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the typed action/state (localization)."
         },
         {
           "name": "typed-placeholder",
-          "type": "string"
+          "type": "string",
+          "description": "Placeholder text for the typed input."
         },
         {
           "name": "placeholder",
@@ -5411,11 +5710,13 @@
         },
         {
           "name": "instructions",
-          "type": "string"
+          "type": "string",
+          "description": "Instructions text announced/shown for keyboard use."
         },
         {
           "name": "required-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the required action/state (localization)."
         }
       ],
       "properties": [
@@ -5470,15 +5771,18 @@
         {
           "name": "lines",
           "type": "number",
-          "default": 1
+          "default": 1,
+          "description": "Number of lines shown before truncation/expansion."
         },
         {
           "name": "width",
-          "type": "string"
+          "type": "string",
+          "description": "Width (CSS length or number, depending on the component)."
         },
         {
           "name": "height",
-          "type": "string"
+          "type": "string",
+          "description": "Height (CSS length or number, depending on the component)."
         }
       ],
       "variants": {
@@ -5534,31 +5838,36 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "min",
           "type": "number",
-          "default": 0
+          "default": 0,
+          "description": "Minimum allowed value."
         },
         {
           "name": "max",
           "type": "number",
-          "default": 100
+          "default": 100,
+          "description": "Maximum allowed value."
         },
         {
           "name": "step",
           "type": "number",
-          "default": 1
+          "default": 1,
+          "description": "Increment/decrement step for value changes."
         },
         {
           "name": "unit",
-          "type": "string"
+          "type": "string",
+          "description": "Unit suffix shown with values (e.g. %, kg, R$)."
         },
         {
           "name": "show-value",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Shows the current value readout."
         }
       ],
       "properties": [
@@ -5672,32 +5981,38 @@
           "values": [
             "horizontal",
             "vertical"
-          ]
+          ],
+          "description": "Orientation: horizontal or vertical."
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "default-value",
-          "type": "string"
+          "type": "string",
+          "description": "Initial value used before user interaction."
         },
         {
           "name": "min",
-          "type": "number"
+          "type": "number",
+          "description": "Minimum allowed value."
         },
         {
           "name": "max",
-          "type": "number"
+          "type": "number",
+          "description": "Maximum allowed value."
         },
         {
           "name": "step",
-          "type": "number"
+          "type": "number",
+          "description": "Increment/decrement step for value changes."
         },
         {
           "name": "collapsible",
-          "type": "string"
+          "type": "boolean",
+          "description": "Allows collapsing/expanding this panel."
         },
         {
           "name": "collapsed",
@@ -5705,11 +6020,13 @@
           "values": [
             "start",
             "end"
-          ]
+          ],
+          "description": "Collapsed side: start or end (absent = expanded)."
         },
         {
           "name": "persist",
-          "type": "string"
+          "type": "string",
+          "description": "localStorage key for persisting state across reloads (empty = default key)."
         },
         {
           "name": "disabled",
@@ -5791,7 +6108,8 @@
         },
         {
           "name": "delta",
-          "type": "string"
+          "type": "string",
+          "description": "Change/delta text shown next to the value."
         },
         {
           "name": "trend",
@@ -5800,7 +6118,8 @@
             "up",
             "down",
             "flat"
-          ]
+          ],
+          "description": "Trend direction for the delta (up/down/flat)."
         },
         {
           "name": "description",
@@ -5853,11 +6172,13 @@
             "horizontal",
             "vertical"
           ],
-          "default": "horizontal"
+          "default": "horizontal",
+          "description": "Orientation: horizontal or vertical."
         },
         {
           "name": "clickable",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Makes the item activatable and emits the select event."
         }
       ],
       "variants": {
@@ -5916,7 +6237,7 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
@@ -5973,11 +6294,13 @@
       "attributes": [
         {
           "name": "striped",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Alternating row/item striping for scanning."
         },
         {
           "name": "compact",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Compact density/presentation for this component."
         },
         {
           "name": "label",
@@ -6012,7 +6335,8 @@
         },
         {
           "name": "selected",
-          "type": "number"
+          "type": "number",
+          "description": "Selected state or selected index, depending on the component."
         }
       ],
       "properties": [
@@ -6071,7 +6395,8 @@
         },
         {
           "name": "removable",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Shows a remove control for this item."
         },
         {
           "name": "disabled",
@@ -6085,7 +6410,8 @@
         },
         {
           "name": "remove-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the remove action/state (localization)."
         }
       ],
       "variants": {
@@ -6152,7 +6478,8 @@
             "strong",
             "em",
             "small"
-          ]
+          ],
+          "description": "Semantic element/tag to render as."
         }
       ],
       "variants": {
@@ -6253,25 +6580,29 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "rows",
           "type": "number",
-          "default": 4
+          "default": 4,
+          "description": "Visible row count / page row count, depending on the component."
         },
         {
           "name": "maxlength",
-          "type": "number"
+          "type": "number",
+          "description": "Maximum number of characters allowed."
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         },
         {
           "name": "autocomplete",
-          "type": "string"
+          "type": "string",
+          "description": "Native autocomplete token for the field."
         }
       ],
       "properties": [
@@ -6348,19 +6679,23 @@
         },
         {
           "name": "min",
-          "type": "string"
+          "type": "string",
+          "description": "Minimum allowed value."
         },
         {
           "name": "max",
-          "type": "string"
+          "type": "string",
+          "description": "Maximum allowed value."
         },
         {
           "name": "step",
-          "type": "number"
+          "type": "number",
+          "description": "Increment/decrement step for value changes."
         },
         {
           "name": "readonly",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Read-only state: value is visible/selectable but not editable."
         }
       ],
       "properties": [
@@ -6458,7 +6793,8 @@
         {
           "name": "duration",
           "type": "number",
-          "default": 5000
+          "default": 5000,
+          "description": "Duration in milliseconds unless documented otherwise."
         }
       ],
       "variants": {
@@ -6511,7 +6847,8 @@
         },
         {
           "name": "multiple",
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Allows selecting or opening more than one item/value."
         },
         {
           "name": "size",
@@ -6584,7 +6921,8 @@
       "attributes": [
         {
           "name": "text",
-          "type": "string"
+          "type": "string",
+          "description": "Text content shown by the component."
         },
         {
           "name": "placement",
@@ -6593,7 +6931,8 @@
             "top",
             "bottom"
           ],
-          "default": "top"
+          "default": "top",
+          "description": "Overlay placement relative to the trigger."
         }
       ],
       "variants": {
@@ -6631,7 +6970,8 @@
       "attributes": [
         {
           "name": "steps",
-          "type": "string"
+          "type": "number",
+          "description": "Number of steps or steps data, depending on the component."
         },
         {
           "name": "label",
@@ -6640,23 +6980,28 @@
         },
         {
           "name": "next-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the next action/state (localization)."
         },
         {
           "name": "back-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the back action/state (localization)."
         },
         {
           "name": "done-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the done action/state (localization)."
         },
         {
           "name": "skip-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the skip action/state (localization)."
         },
         {
           "name": "progress-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the progress action/state (localization)."
         }
       ],
       "properties": [
@@ -6728,52 +7073,63 @@
         },
         {
           "name": "items",
-          "type": "string"
+          "type": "string",
+          "description": "Items data (JSON) for the component."
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "string",
           "description": "Current value; reflected as a property on form controls."
         },
         {
           "name": "searchable",
-          "type": "string"
+          "type": "boolean",
+          "description": "Enables search/filter input for the options."
         },
         {
           "name": "source-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the source action/state (localization)."
         },
         {
           "name": "target-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the target action/state (localization)."
         },
         {
           "name": "move-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the move action/state (localization)."
         },
         {
           "name": "move-all-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the move all action/state (localization)."
         },
         {
           "name": "move-back-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the move back action/state (localization)."
         },
         {
           "name": "move-all-back-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the move all back action/state (localization)."
         },
         {
           "name": "search-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the search action/state (localization)."
         },
         {
           "name": "empty-label",
-          "type": "string"
+          "type": "string",
+          "description": "Text shown when there is no content/items."
         },
         {
           "name": "selected-count-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the selected count action/state (localization)."
         }
       ],
       "properties": [
@@ -6872,11 +7228,13 @@
       "attributes": [
         {
           "name": "src",
-          "type": "string"
+          "type": "string",
+          "description": "Source URL of the media/resource."
         },
         {
           "name": "poster",
-          "type": "string"
+          "type": "string",
+          "description": "Poster image URL shown before playback."
         },
         {
           "name": "label",
@@ -6890,55 +7248,68 @@
         },
         {
           "name": "captions-src",
-          "type": "string"
+          "type": "string",
+          "description": "Captions/subtitles track URL (WebVTT)."
         },
         {
           "name": "captions-lang",
-          "type": "string"
+          "type": "string",
+          "description": "Language of the captions track (BCP-47)."
         },
         {
           "name": "captions-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the captions action/state (localization)."
         },
         {
           "name": "captions",
-          "type": "string"
+          "type": "boolean",
+          "description": "Starts with captions/subtitles enabled."
         },
         {
           "name": "play-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the play action/state (localization)."
         },
         {
           "name": "pause-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the pause action/state (localization)."
         },
         {
           "name": "seek-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the seek action/state (localization)."
         },
         {
           "name": "volume-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the volume action/state (localization)."
         },
         {
           "name": "mute-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the mute action/state (localization)."
         },
         {
           "name": "unmute-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the unmute action/state (localization)."
         },
         {
           "name": "fullscreen-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the fullscreen action/state (localization)."
         },
         {
           "name": "speed-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the speed action/state (localization)."
         },
         {
           "name": "captions-toggle-label",
-          "type": "string"
+          "type": "string",
+          "description": "Custom label for the captions toggle action/state (localization)."
         }
       ],
       "properties": [

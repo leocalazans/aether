@@ -113,3 +113,22 @@ test('landing e build apontam para /components/ sem esconder o Storybook', () =>
   assert.ok(buildSite.includes("site', 'components', 'index.html'"));
   assert.ok(buildSite.includes('/components/      public component catalog'));
 });
+
+test('API do manifesto não tem atributo sem descrição nem booleano como string', () => {
+  for (const component of components) {
+    for (const attribute of component.attributes) {
+      assert.ok(attribute.description?.trim(),
+        `${component.tag} ${attribute.name} sem descrição`);
+    }
+  }
+  const byTag = new Map(components.map((component) => [component.tag, component]));
+  const chart = Object.fromEntries(
+    byTag.get('aet-chart').attributes.map((attribute) => [attribute.name, attribute.type]));
+  assert.equal(chart['show-values'], 'boolean');
+  assert.equal(chart['no-legend'], 'boolean');
+  assert.equal(chart['show-table'], 'boolean');
+  const button = Object.fromEntries(
+    byTag.get('aet-button').attributes.map((attribute) => [attribute.name, attribute.type]));
+  assert.equal(button.value, 'string');
+  assert.equal(button.loading, 'boolean');
+});

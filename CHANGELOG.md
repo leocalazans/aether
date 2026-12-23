@@ -18,6 +18,13 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
 ### Fixed
 
+- **API do manifesto completa**: os 649 atributos dos 83 componentes agora têm
+  descrição (antes 371 apareciam como "—" no catálogo) e booleanos são
+  detectados da fonte (`hasAttribute`/`toggleAttribute`), corrigindo casos
+  como `show-values`/`no-legend` do chart tipados como string e `value` do
+  button tipado como number. Manifesto e `llms-full.txt` regenerados pelo
+  gerador, com teste que reprova atributo sem descrição.
+
 - **Kanban/Tree com filhos ainda não upgrade-ados**: o smoke dos 83 previews
   do catálogo expôs `column.cards is not a function` e
   `item._children is not a function` quando o pai conecta antes de os filhos

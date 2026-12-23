@@ -227,7 +227,7 @@ APG accordion: children are <aet-accordion-item label="…"> panels whose header
 
 Attributes:
 - `label` — string. Visible label / accessible name.
-- `multiple` — boolean
+- `multiple` — boolean. Allows selecting or opening more than one item/value.
 
 Child element: `<aet-accordion-item>` — One collapsible panel inside aet-accordion; its default slot is the panel content. Attributes: `label`, `expanded`, `disabled`.
 
@@ -265,7 +265,7 @@ Inline status message with icon + text. `danger` renders role="alert", other var
 Attributes:
 - `variant` — enum — one of info | success | warning | danger — default "info". Visual/semantic variant.
 - `title` — string. Title text.
-- `dismissible` — boolean
+- `dismissible` — boolean. Shows a dismiss control that emits the close event.
 
 Properties: `variant`.
 
@@ -298,19 +298,19 @@ Don't:
 Accessible audio player over native <audio>: artwork, title/artist, play, seek, volume, speed, keyboard shortcuts, no library.
 
 Attributes:
-- `src` — string
+- `src` — string. Source URL of the media/resource.
 - `label` — string. Visible label / accessible name.
-- `artist` — string
-- `artwork-src` — string
-- `artwork-alt` — string
+- `artist` — string. Artist/author name shown with the media.
+- `artwork-src` — string. Artwork/cover image URL.
+- `artwork-alt` — string. Alternative text for the artwork image.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
-- `play-label` — string
-- `pause-label` — string
-- `seek-label` — string
-- `volume-label` — string
-- `mute-label` — string
-- `unmute-label` — string
-- `speed-label` — string
+- `play-label` — string. Custom label for the play action/state (localization).
+- `pause-label` — string. Custom label for the pause action/state (localization).
+- `seek-label` — string. Custom label for the seek action/state (localization).
+- `volume-label` — string. Custom label for the volume action/state (localization).
+- `mute-label` — string. Custom label for the mute action/state (localization).
+- `unmute-label` — string. Custom label for the unmute action/state (localization).
+- `speed-label` — string. Custom label for the speed action/state (localization).
 
 Properties: `artist`, `currentTime`, `duration`, `label`, `muted`, `paused`, `playbackRate`, `src`, `volume`.
 
@@ -339,10 +339,10 @@ Don't:
 Overlapping stack of <aet-avatar> children (role="group" with `label`). Beyond `max`, extra avatars hide behind a "+N" overflow badge whose aria-label comes from `overflow-label` ("{count} more" by default). Group `size` applies to avatars that do not declare their own.
 
 Attributes:
-- `max` — number
+- `max` — number. Maximum allowed value.
 - `size` — enum — one of sm | md | lg. Size step on the closed scale.
 - `label` — string. Visible label / accessible name.
-- `overflow-label` — string
+- `overflow-label` — string. Accessible label template for the overflow count (e.g. "{count} more").
 
 Slots:
 - `default` — <aet-avatar> children.
@@ -372,9 +372,9 @@ User/entity avatar: image from `src` (alt = `name`), falling back to initials de
 
 Attributes:
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `src` — string
+- `src` — string. Source URL of the media/resource.
 - `size` — enum — one of sm | md | lg | xl — default "md". Size step on the closed scale.
-- `initials` — string
+- `initials` — string. Initials shown when there is no image.
 
 Example:
 
@@ -394,7 +394,7 @@ Small status label. Meaning lives in the text; color is reinforcement only. `dot
 
 Attributes:
 - `variant` — enum — one of neutral | accent | success | warning | danger | info — default "neutral". Visual/semantic variant.
-- `dot` — boolean
+- `dot` — boolean. Shows a status dot next to the text.
 
 Slots:
 - `default` — Badge text (the meaning).
@@ -418,8 +418,8 @@ Page/section-level notice strip above the content — wider and more persistent 
 Attributes:
 - `variant` — enum — one of info | success | warning | danger | neutral — default "info". Visual/semantic variant.
 - `title` — string. Title text.
-- `dismissible` — boolean
-- `close-label` — string
+- `dismissible` — boolean. Shows a dismiss control that emits the close event.
+- `close-label` — string. Custom label for the close action/state (localization).
 
 Properties: `variant`.
 
@@ -512,12 +512,12 @@ Action button. `loading` shows a spinner, sets aria-busy and blocks clicks/submi
 
 Attributes:
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
-- `loading` — boolean
-- `type` — enum — one of button | submit | reset — default "button"
+- `loading` — boolean. Loading state: shows progress and blocks interaction.
+- `type` — enum — one of button | submit | reset — default "button". Type/mode of the control or visualization.
 - `variant` — enum — one of primary | secondary | ghost | danger — default "primary". Visual/semantic variant.
 - `size` — enum — one of sm | md | lg — default "md". Size step on the closed scale.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
+- `value` — string. Current value; reflected as a property on form controls.
 
 Properties: `disabled`, `loading`, `type`, `value`.
 
@@ -552,14 +552,14 @@ Attributes:
 - `label` — string. Visible label / accessible name.
 - `name` — string. Form field name (submitted via FormData) or group name.
 - `value` — string. Current value; reflected as a property on form controls.
-- `min` — string
-- `max` — string
-- `locale` — string
-- `first-day` — number — default 0
+- `min` — string. Minimum allowed value.
+- `max` — string. Maximum allowed value.
+- `locale` — string. BCP-47 locale for Intl formatting (dates, numbers, names).
+- `first-day` — number — default 0. First day of the week (0 = Sunday … 6 = Saturday).
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
-- `previous-label` — string
-- `next-label` — string
+- `previous-label` — string. Custom label for the previous action/state (localization).
+- `next-label` — string. Custom label for the next action/state (localization).
 
 Properties: `disabled`, `firstDay`, `form`, `locale`, `name`, `required`, `value`.
 
@@ -589,8 +589,8 @@ Don't:
 Surface container with header/footer slots. `elevated` raises the shadow; `interactive` highlights on hover/focus-within for cards containing a link/button.
 
 Attributes:
-- `elevated` — boolean
-- `interactive` — boolean
+- `elevated` — boolean. Raises the surface elevation/shadow.
+- `interactive` — boolean. Interactive presentation (hover/focus emphasis); the real control stays inside.
 
 Slots:
 - `header` — Card title area.
@@ -619,12 +619,12 @@ APG carousel (role="region", aria-roledescription="carousel"): light-DOM childre
 
 Attributes:
 - `label` — string. Visible label / accessible name.
-- `index` — number — default 0
-- `loop` — boolean
-- `autoplay` — number
-- `previous-label` — string
-- `next-label` — string
-- `slide-label` — string
+- `index` — number — default 0. Zero-based index of the current/active item.
+- `loop` — boolean. Loops back to the start after the last item.
+- `autoplay` — number. Auto-advance interval in milliseconds; 0/absent disables autoplay.
+- `previous-label` — string. Custom label for the previous action/state (localization).
+- `next-label` — string. Custom label for the next action/state (localization).
+- `slide-label` — string. Accessible label template for slides (e.g. "{index} of {total}").
 
 Properties: `index`, `loop`.
 
@@ -664,14 +664,14 @@ Attributes:
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `options` — string
-- `value` — number. Current value; reflected as a property on form controls.
+- `options` — string. Options data (JSON) or option list configuration.
+- `value` — string. Current value; reflected as a property on form controls.
 - `placeholder` — string. Placeholder text (never a substitute for label).
-- `separator` — string
-- `change-on-select` — string
-- `submenu-label` — string
-- `empty-label` — string
-- `open` — boolean
+- `separator` — string. Separator text between values/segments.
+- `change-on-select` — boolean. Emits change on every intermediate selection, not only on confirm.
+- `submenu-label` — string. Custom label for the submenu action/state (localization).
+- `empty-label` — string. Text shown when there is no content/items.
+- `open` — boolean. Open/visible state; reflected as a property where applicable.
 
 Properties: `changeOnSelect`, `open`, `options`, `path`, `value`.
 
@@ -699,14 +699,14 @@ Don't:
 Accessible SVG chart without external libraries: type="bar|line|donut", data property ([{label,value}] or {labels,series}), role="img" summary, focusable points with tooltips, legend toggles and a real data-table alternative (show-table). Series colors come from --aet-chart-series-* tokens with semantic fallbacks.
 
 Attributes:
-- `type` — enum — one of bar | line | donut
+- `type` — enum — one of bar | line | donut. Type/mode of the control or visualization.
 - `label` — string. Visible label / accessible name.
-- `unit` — string
-- `locale` — string
-- `show-values` — string
-- `no-legend` — string
-- `show-table` — string
-- `empty-text` — string
+- `unit` — string. Unit suffix shown with values (e.g. %, kg, R$).
+- `locale` — string. BCP-47 locale for Intl formatting (dates, numbers, names).
+- `show-values` — boolean. Shows data values on the chart marks.
+- `no-legend` — boolean. Hides the legend.
+- `show-table` — boolean. Shows the data table alternative for the visual.
+- `empty-text` — string. Text shown when there is no data/content.
 
 Properties: `data`, `locale`, `type`.
 
@@ -732,11 +732,11 @@ Form-associated checkbox. Label via `label` attribute or slot content. Submits `
 Attributes:
 - `label` — string. Visible label / accessible name.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
+- `value` — string. Current value; reflected as a property on form controls.
 - `checked` — boolean. Checked/on state; reflected as a property.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
-- `indeterminate` — boolean
+- `indeterminate` — boolean. Indeterminate/mixed state (neither fully on nor off).
 
 Properties: `checked`, `disabled`, `form`, `indeterminate`, `name`, `required`, `value`.
 
@@ -767,11 +767,11 @@ Interactive filter/option chip: a toggle button — clicking flips `selected` (a
 
 Attributes:
 - `variant` — enum — one of neutral | accent | success | warning | danger | info — default "neutral". Visual/semantic variant.
-- `selected` — boolean
+- `selected` — boolean. Selected state or selected index, depending on the component.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
-- `removable` — boolean
+- `removable` — boolean. Shows a remove control for this item.
 - `value` — string. Current value; reflected as a property on form controls.
-- `remove-label` — string
+- `remove-label` — string. Custom label for the remove action/state (localization).
 
 Properties: `selected`, `value`.
 
@@ -805,12 +805,12 @@ Don't:
 Code snippet with light built-in highlighting (js/ts/html/css/bash/json), optional line numbers, wrap and copy button with aria-live feedback. Source from the code attribute or text content.
 
 Attributes:
-- `language` — string
+- `language` — string. Code/content language identifier (e.g. js, pt-BR).
 - `label` — string. Visible label / accessible name.
-- `code` — string
-- `line-numbers` — string
-- `wrap` — string
-- `no-copy` — string
+- `code` — string. Source code text to display.
+- `line-numbers` — boolean. Shows line numbers in the code block.
+- `wrap` — string. Wraps long lines instead of horizontal scrolling.
+- `no-copy` — boolean. Hides the copy button.
 
 Properties: `code`, `language`.
 
@@ -838,17 +838,17 @@ Attributes:
 - `hint` — string. Helper text shown under the field, linked via aria-describedby.
 - `error` — string. Error message; switches the field to the invalid state.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
-- `palette` — string
+- `value` — string. Current value; reflected as a property on form controls.
+- `palette` — string. Color palette/swatches configuration.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
-- `readonly` — boolean
-- `hex-label` — string
-- `hsl-label` — string
-- `swatches-label` — string
-- `contrast-light-label` — string
-- `contrast-dark-label` — string
-- `invalid-label` — string
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
+- `hex-label` — string. Custom label for the hex action/state (localization).
+- `hsl-label` — string. Custom label for the hsl action/state (localization).
+- `swatches-label` — string. Custom label for the swatches action/state (localization).
+- `contrast-light-label` — string. Custom label for the contrast light action/state (localization).
+- `contrast-dark-label` — string. Custom label for the contrast dark action/state (localization).
+- `invalid-label` — string. Custom label for the invalid action/state (localization).
 
 Properties: `contrast`, `hsl`, `palette`, `readonly`, `value`.
 
@@ -884,9 +884,9 @@ Attributes:
 - `name` — string. Form field name (submitted via FormData) or group name.
 - `value` — string. Current value; reflected as a property on form controls.
 - `placeholder` — string. Placeholder text (never a substitute for label).
-- `free` — boolean
-- `empty-label` — string
-- `open` — boolean
+- `free` — boolean. Sets the free option for this component.
+- `empty-label` — string. Text shown when there is no content/items.
+- `open` — boolean. Open/visible state; reflected as a property where applicable.
 
 Properties: `disabled`, `form`, `name`, `open`, `options`, `required`, `value`.
 
@@ -922,9 +922,9 @@ Modal command palette on the native <dialog>: filterable combobox + listbox over
 Attributes:
 - `label` — string. Visible label / accessible name.
 - `placeholder` — string. Placeholder text (never a substitute for label).
-- `shortcut` — string
-- `empty-label` — string
-- `open` — boolean
+- `shortcut` — string. Keyboard shortcut that toggles/opens the component (e.g. mod+k).
+- `empty-label` — string. Text shown when there is no content/items.
+- `open` — boolean. Open/visible state; reflected as a property where applicable.
 
 Properties: `open`.
 
@@ -964,7 +964,7 @@ Context menu over a slotted target: opens on right-click at the pointer and via 
 
 Attributes:
 - `label` — string. Visible label / accessible name.
-- `open` — boolean
+- `open` — boolean. Open/visible state; reflected as a property where applicable.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 
 Properties: `open`.
@@ -998,18 +998,18 @@ Full data grid: sortable columns (aria-sort), text filter, single/multiple selec
 
 Attributes:
 - `label` — string. Visible label / accessible name.
-- `selection` — enum — one of none | single | multiple
-- `filterable` — string
-- `page-size` — string
-- `page` — string
-- `key-field` — string
-- `loading` — boolean
-- `compact` — boolean
-- `striped` — boolean
-- `locale` — string
-- `empty-text` — string
-- `filter-label` — string
-- `filter-placeholder` — string
+- `selection` — enum — one of none | single | multiple. Selection mode (none/single/multiple).
+- `filterable` — boolean. Enables filtering of the items/rows.
+- `page-size` — number. Items shown per page.
+- `page` — number. Current page (1-based).
+- `key-field` — string. Field name used as the stable key for rows/items.
+- `loading` — boolean. Loading state: shows progress and blocks interaction.
+- `compact` — boolean. Compact density/presentation for this component.
+- `striped` — boolean. Alternating row/item striping for scanning.
+- `locale` — string. BCP-47 locale for Intl formatting (dates, numbers, names).
+- `empty-text` — string. Text shown when there is no data/content.
+- `filter-label` — string. Custom label for the filter action/state (localization).
+- `filter-placeholder` — string. Placeholder text for the filter input.
 
 Properties: `columns`, `data`, `filter`, `loading`, `locale`, `page`, `pageSize`, `selectedKeys`, `selectedRows`, `selection`, `sort`.
 
@@ -1044,12 +1044,12 @@ Attributes:
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
 - `value` — string. Current value; reflected as a property on form controls.
-- `min` — string
-- `max` — string
-- `locale` — string
+- `min` — string. Minimum allowed value.
+- `max` — string. Maximum allowed value.
+- `locale` — string. BCP-47 locale for Intl formatting (dates, numbers, names).
 - `placeholder` — string. Placeholder text (never a substitute for label).
-- `open-label` — string
-- `open` — boolean
+- `open-label` — string. Custom label for the open action/state (localization).
+- `open` — boolean. Open/visible state; reflected as a property where applicable.
 
 Properties: `disabled`, `form`, `locale`, `name`, `open`, `required`, `value`.
 
@@ -1079,9 +1079,9 @@ Don't:
 Modal dialog on the native <dialog>: show() opens modal (focus trap, Esc closes, focus returns to opener), close(returnValue) closes. Backdrop click closes unless `persistent`. Any child with data-close closes on click.
 
 Attributes:
-- `open` — boolean
+- `open` — boolean. Open/visible state; reflected as a property where applicable.
 - `label` — string. Visible label / accessible name.
-- `persistent` — boolean
+- `persistent` — boolean. Prevents dismissal by backdrop/Escape; an explicit action is required.
 
 Properties: `open`, `returnValue`.
 
@@ -1126,21 +1126,21 @@ Line diff viewer (built-in LCS, no library): unified/split modes, line numbers, 
 
 Attributes:
 - `label` — string. Visible label / accessible name.
-- `old-text` — string
-- `new-text` — string
-- `old-label` — string
-- `new-label` — string
-- `mode` — enum — one of unified | split
-- `context` — string
-- `wrap` — string
-- `added-label` — string
-- `removed-label` — string
-- `identical-label` — string
-- `empty-label` — string
-- `hidden-lines-label` — string
-- `show-label` — string
-- `hide-label` — string
-- `summary-label` — string
+- `old-text` — string. Text of the old/before version.
+- `new-text` — string. Text of the new/after version.
+- `old-label` — string. Custom label for the old action/state (localization).
+- `new-label` — string. Custom label for the new action/state (localization).
+- `mode` — enum — one of unified | split. Operating/presentation mode.
+- `context` — number. Number of context lines shown around changes.
+- `wrap` — string. Wraps long lines instead of horizontal scrolling.
+- `added-label` — string. Custom label for the added action/state (localization).
+- `removed-label` — string. Custom label for the removed action/state (localization).
+- `identical-label` — string. Custom label for the identical action/state (localization).
+- `empty-label` — string. Text shown when there is no content/items.
+- `hidden-lines-label` — string. Custom label for the hidden lines action/state (localization).
+- `show-label` — string. Custom label for the show action/state (localization).
+- `hide-label` — string. Custom label for the hide action/state (localization).
+- `summary-label` — string. Custom label for the summary action/state (localization).
 
 Properties: `mode`, `newText`, `oldText`, `stats`.
 
@@ -1162,7 +1162,7 @@ Visual separator, optionally with a centered label ("or") or vertical orientatio
 
 Attributes:
 - `label` — string. Visible label / accessible name.
-- `orientation` — enum — one of horizontal | vertical — default "horizontal"
+- `orientation` — enum — one of horizontal | vertical — default "horizontal". Orientation: horizontal or vertical.
 
 Example:
 
@@ -1181,10 +1181,10 @@ Don't:
 Sliding modal panel on the native <dialog> (same contract as aet-dialog): show()/close(returnValue), `open` attribute, Esc closes, backdrop click closes unless `persistent`, any child with data-close closes, focus returns to the opener. `side` chooses the edge it slides from.
 
 Attributes:
-- `open` — boolean
+- `open` — boolean. Open/visible state; reflected as a property where applicable.
 - `label` — string. Visible label / accessible name.
-- `side` — enum — one of left | right | bottom — default "right"
-- `persistent` — boolean
+- `side` — enum — one of left | right | bottom — default "right". Side the panel/overlay opens from.
+- `persistent` — boolean. Prevents dismissal by backdrop/Escape; an explicit action is required.
 
 Properties: `open`, `returnValue`.
 
@@ -1226,8 +1226,8 @@ APG dropdown menu: the trigger (slot="trigger") gets aria-haspopup="menu"/aria-e
 
 Attributes:
 - `label` — string. Visible label / accessible name.
-- `placement` — enum — one of bottom-start | bottom-end | top-start | top-end — default "bottom-start"
-- `open` — boolean
+- `placement` — enum — one of bottom-start | bottom-end | top-start | top-end — default "bottom-start". Overlay placement relative to the trigger.
+- `open` — boolean. Open/visible state; reflected as a property where applicable.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 
 Properties: `open`.
@@ -1301,13 +1301,13 @@ Attributes:
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `accept` — string
-- `multiple` — boolean
-- `max-size` — number
-- `drop-label` — string
-- `browse-label` — string
-- `remove-label` — string
-- `too-large-label` — string
+- `accept` — string. Accepted file types (accept syntax) for uploads.
+- `multiple` — boolean. Allows selecting or opening more than one item/value.
+- `max-size` — number. Maximum accepted size (bytes for files, unless documented otherwise).
+- `drop-label` — string. Custom label for the drop action/state (localization).
+- `browse-label` — string. Custom label for the browse action/state (localization).
+- `remove-label` — string. Custom label for the remove action/state (localization).
+- `too-large-label` — string. Custom label for the too large action/state (localization).
 
 Properties: `disabled`, `files`, `form`, `multiple`, `name`, `required`.
 
@@ -1342,7 +1342,7 @@ Attributes:
 - `error` — string. Error message; switches the field to the invalid state.
 - `required` — boolean. Marks the field as required for native form validation.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
-- `for` — string
+- `for` — string. Id of the control this label/field is associated with.
 
 Properties: `error`, `hint`, `label`, `required`.
 
@@ -1369,24 +1369,24 @@ Don't:
 Gantt chart: auto time scale (day/week/month ticks), progress bars, dependency elbows, today marker, focusable bars with full aria-labels, accessible data-table alternative.
 
 Attributes:
-- `tasks` — string
+- `tasks` — string. Tasks data (JSON) for the schedule/board.
 - `label` — string. Visible label / accessible name.
-- `locale` — string
-- `show-table` — string
-- `today` — string
-- `no-today` — string
-- `empty-label` — string
-- `invalid-label` — string
-- `show-table-label` — string
-- `hide-table-label` — string
-- `task-label` — string
-- `start-label` — string
-- `end-label` — string
-- `progress-label` — string
-- `depends-label` — string
-- `today-label` — string
-- `bar-label` — string
-- `depends-on-label` — string
+- `locale` — string. BCP-47 locale for Intl formatting (dates, numbers, names).
+- `show-table` — boolean. Shows the data table alternative for the visual.
+- `today` — string. ISO date considered "today" (defaults to the real today).
+- `no-today` — boolean. Hides the today shortcut/marker.
+- `empty-label` — string. Text shown when there is no content/items.
+- `invalid-label` — string. Custom label for the invalid action/state (localization).
+- `show-table-label` — string. Custom label for the show table action/state (localization).
+- `hide-table-label` — string. Custom label for the hide table action/state (localization).
+- `task-label` — string. Custom label for the task action/state (localization).
+- `start-label` — string. Custom label for the start action/state (localization).
+- `end-label` — string. Custom label for the end action/state (localization).
+- `progress-label` — string. Custom label for the progress action/state (localization).
+- `depends-label` — string. Custom label for the depends action/state (localization).
+- `today-label` — string. Custom label for the today action/state (localization).
+- `bar-label` — string. Custom label for the bar action/state (localization).
+- `depends-on-label` — string. Custom label for the depends on action/state (localization).
 
 Properties: `locale`, `tasks`.
 
@@ -1414,9 +1414,9 @@ Attributes:
 - `variant` — enum — one of primary | secondary | ghost | danger — default "primary". Visual/semantic variant.
 - `size` — enum — one of sm | md | lg — default "md". Size step on the closed scale.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
-- `loading` — boolean
-- `pressed` — boolean
-- `type` — enum — one of button | submit | reset — default "button"
+- `loading` — boolean. Loading state: shows progress and blocks interaction.
+- `pressed` — boolean. Pressed/on state (aria-pressed).
+- `type` — enum — one of button | submit | reset — default "button". Type/mode of the control or visualization.
 - `name` — string. Form field name (submitted via FormData) or group name.
 - `value` — string. Current value; reflected as a property on form controls.
 
@@ -1455,23 +1455,23 @@ Attributes:
 - `hint` — string. Helper text shown under the field, linked via aria-describedby.
 - `error` — string. Error message; switches the field to the invalid state.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
-- `readonly` — boolean
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `src` — string
-- `aspect` — string
-- `crossorigin` — string
-- `crop-label` — string
-- `apply-label` — string
-- `reset-label` — string
-- `empty-label` — string
-- `loading-label` — string
-- `load-error-label` — string
-- `export-error-label` — string
-- `applied-label` — string
-- `crop-size-label` — string
-- `instructions` — string
-- `required-label` — string
+- `src` — string. Source URL of the media/resource.
+- `aspect` — string. Aspect ratio for the media/frame.
+- `crossorigin` — string. CORS mode for the resource (anonymous/use-credentials).
+- `crop-label` — string. Custom label for the crop action/state (localization).
+- `apply-label` — string. Custom label for the apply action/state (localization).
+- `reset-label` — string. Custom label for the reset action/state (localization).
+- `empty-label` — string. Text shown when there is no content/items.
+- `loading-label` — string. Custom label for the loading action/state (localization).
+- `load-error-label` — string. Custom label for the load error action/state (localization).
+- `export-error-label` — string. Custom label for the export error action/state (localization).
+- `applied-label` — string. Custom label for the applied action/state (localization).
+- `crop-size-label` — string. Custom label for the crop size action/state (localization).
+- `instructions` — string. Instructions text announced/shown for keyboard use.
+- `required-label` — string. Custom label for the required action/state (localization).
 
 Properties: `aspect`, `readonly`, `rect`, `src`, `value`.
 
@@ -1501,21 +1501,21 @@ Don't:
 Image with native lazy loading, tokenized skeleton, aspect-ratio, object-fit and error fallback (fallback-src, then fallback slot/placeholder). alt is required; caption becomes figure/figcaption.
 
 Attributes:
-- `src` — string
-- `alt` — string
-- `srcset` — string
-- `sizes` — string
-- `width` — string
-- `height` — string
-- `ratio` — string
-- `fit` — enum — one of cover | contain | fill | none | scale-down
-- `position` — string
-- `radius` — enum — one of sm | md | lg | pill | none
-- `loading` — enum — one of lazy | eager
-- `decoding` — string
-- `fallback-src` — string
-- `referrerpolicy` — string
-- `crossorigin` — string
+- `src` — string. Source URL of the media/resource.
+- `alt` — string. Alternative text for the image/media.
+- `srcset` — string. Responsive image candidates (srcset syntax).
+- `sizes` — string. Responsive image sizes hint (sizes syntax).
+- `width` — string. Width (CSS length or number, depending on the component).
+- `height` — string. Height (CSS length or number, depending on the component).
+- `ratio` — string. Aspect ratio (e.g. 16/9) for the media/frame.
+- `fit` — enum — one of cover | contain | fill | none | scale-down. Object-fit behavior for the media (cover/contain/…).
+- `position` — string. Position of the element/overlay.
+- `radius` — enum — one of sm | md | lg | pill | none. Corner radius / circle radius, depending on the component.
+- `loading` — enum — one of lazy | eager. Loading state: shows progress and blocks interaction.
+- `decoding` — string. Image decoding hint (async/sync/auto).
+- `fallback-src` — string. Fallback image URL used once if src fails.
+- `referrerpolicy` — string. Referrer policy for the resource request.
+- `crossorigin` — string. CORS mode for the resource (anonymous/use-credentials).
 
 Properties: `alt`, `fit`, `loading`, `ratio`, `src`, `state`.
 
@@ -1551,17 +1551,17 @@ Attributes:
 - `required` — boolean. Marks the field as required for native form validation.
 - `placeholder` — string. Placeholder text (never a substitute for label).
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
-- `type` — string — default "text"
-- `autocomplete` — string
-- `readonly` — boolean
-- `min` — number
-- `max` — number
-- `step` — number
-- `pattern` — string
-- `maxlength` — number
-- `minlength` — number
-- `inputmode` — string
+- `value` — string. Current value; reflected as a property on form controls.
+- `type` — string — default "text". Type/mode of the control or visualization.
+- `autocomplete` — string. Native autocomplete token for the field.
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
+- `min` — number. Minimum allowed value.
+- `max` — number. Maximum allowed value.
+- `step` — number. Increment/decrement step for value changes.
+- `pattern` — string. Validation pattern (regular expression) for the value.
+- `maxlength` — number. Maximum number of characters allowed.
+- `minlength` — number. Minimum number of characters required.
+- `inputmode` — string. Virtual keyboard hint (numeric, email, search, …).
 
 Properties: `disabled`, `form`, `name`, `required`, `type`, `value`.
 
@@ -1591,17 +1591,17 @@ Kanban board of <aet-kanban-column> and <aet-kanban-card> children with HTML5 dr
 
 Attributes:
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
-- `wip-label` — string
-- `over-label` — string
-- `empty-label` — string
-- `cards-label` — string
+- `wip-label` — string. Custom label for the wip action/state (localization).
+- `over-label` — string. Custom label for the over action/state (localization).
+- `empty-label` — string. Text shown when there is no content/items.
+- `cards-label` — string. Custom label for the cards action/state (localization).
 - `hint` — string. Helper text shown under the field, linked via aria-describedby.
-- `picked-label` — string
-- `moved-label` — string
-- `dropped-label` — string
-- `cancelled-label` — string
-- `wip-blocked-label` — string
-- `card-instructions` — string
+- `picked-label` — string. Custom label for the picked action/state (localization).
+- `moved-label` — string. Custom label for the moved action/state (localization).
+- `dropped-label` — string. Custom label for the dropped action/state (localization).
+- `cancelled-label` — string. Custom label for the cancelled action/state (localization).
+- `wip-blocked-label` — string. Custom label for the wip blocked action/state (localization).
+- `card-instructions` — string. Screen-reader instructions for moving cards by keyboard.
 
 Child element: `<aet-kanban-column>` — One column; contains aet-kanban-card children. Attributes: `label`, `value`, `wip`, `description`.
 
@@ -1656,17 +1656,17 @@ Don't:
 Tokenized link with variants (default/subtle/standalone), automatic rel="noopener noreferrer" for target="_blank", unsafe schemes refused, aria-current via current, optional external icon and sr-only new-tab notice.
 
 Attributes:
-- `href` — string
-- `target` — string
-- `rel` — string
+- `href` — string. Link destination URL.
+- `target` — string. Link target (e.g. _blank); pair with rel="noopener" for new tabs.
+- `rel` — string. Link rel tokens (e.g. noopener noreferrer).
 - `variant` — enum — one of default | subtle | standalone. Visual/semantic variant.
-- `external` — string
-- `current` — number
+- `external` — boolean. Marks the link as external (icon + safe rel/target defaults).
+- `current` — boolean. Marks this as the current page/item (aria-current).
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
-- `download` — string
-- `hreflang` — string
-- `new-tab-label` — string
-- `aria-label` — string
+- `download` — string. Download filename/behavior for the link or media.
+- `hreflang` — string. Language of the linked resource (BCP-47).
+- `new-tab-label` — string. Custom label for the new tab action/state (localization).
+- `aria-label` — string. Accessible name for the component/landmark.
 
 Properties: `current`, `external`, `href`, `rel`, `target`, `variant`.
 
@@ -1729,14 +1729,14 @@ Don't:
 Tokenized OpenStreetMap embed (no API key): lazy iframe with marker, accessible title, external link, invalid-coordinates fallback. It is an embed, not a map engine.
 
 Attributes:
-- `lat` — string
-- `lng` — string
-- `zoom` — string
+- `lat` — number. Latitude of the map center/marker.
+- `lng` — number. Longitude of the map center/marker.
+- `zoom` — number. Map zoom level.
 - `label` — string. Visible label / accessible name.
-- `marker-label` — string
-- `open-label` — string
-- `empty-label` — string
-- `ratio` — string
+- `marker-label` — string. Custom label for the marker action/state (localization).
+- `open-label` — string. Custom label for the open action/state (localization).
+- `empty-label` — string. Text shown when there is no content/items.
+- `ratio` — string. Aspect ratio (e.g. 16/9) for the media/frame.
 
 Properties: `label`, `lat`, `lng`, `valid`, `zoom`.
 
@@ -1764,27 +1764,27 @@ Attributes:
 - `required` — boolean. Marks the field as required for native form validation.
 - `placeholder` — string. Placeholder text (never a substitute for label).
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
-- `readonly` — boolean
-- `mode` — enum — one of split | tabs | edit | preview
-- `rows` — number
-- `maxlength` — number
-- `show-counter` — string
-- `toolbar-label` — string
-- `bold-label` — string
-- `italic-label` — string
-- `heading-label` — string
-- `link-label` — string
-- `link-text-label` — string
-- `bullet-list-label` — string
-- `ordered-list-label` — string
-- `quote-label` — string
-- `code-label` — string
-- `divider-label` — string
-- `write-label` — string
-- `preview-label` — string
-- `preview-empty-label` — string
-- `required-label` — string
+- `value` — string. Current value; reflected as a property on form controls.
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
+- `mode` — enum — one of split | tabs | edit | preview. Operating/presentation mode.
+- `rows` — number. Visible row count / page row count, depending on the component.
+- `maxlength` — number. Maximum number of characters allowed.
+- `show-counter` — boolean. Shows the character counter (with maxlength).
+- `toolbar-label` — string. Custom label for the toolbar action/state (localization).
+- `bold-label` — string. Custom label for the bold action/state (localization).
+- `italic-label` — string. Custom label for the italic action/state (localization).
+- `heading-label` — string. Custom label for the heading action/state (localization).
+- `link-label` — string. Custom label for the link action/state (localization).
+- `link-text-label` — string. Custom label for the link text action/state (localization).
+- `bullet-list-label` — string. Custom label for the bullet list action/state (localization).
+- `ordered-list-label` — string. Custom label for the ordered list action/state (localization).
+- `quote-label` — string. Custom label for the quote action/state (localization).
+- `code-label` — string. Custom label for the code action/state (localization).
+- `divider-label` — string. Custom label for the divider action/state (localization).
+- `write-label` — string. Custom label for the write action/state (localization).
+- `preview-label` — string. Custom label for the preview action/state (localization).
+- `preview-empty-label` — string. Custom label for the preview empty action/state (localization).
+- `required-label` — string. Custom label for the required action/state (localization).
 
 Properties: `mode`, `readonly`, `value`.
 
@@ -1818,14 +1818,14 @@ Attributes:
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
+- `value` — string. Current value; reflected as a property on form controls.
 - `placeholder` — string. Placeholder text (never a substitute for label).
-- `rows` — number
-- `maxlength` — number
-- `readonly` — boolean
-- `users` — string
-- `empty-label` — string
-- `open` — boolean
+- `rows` — number. Visible row count / page row count, depending on the component.
+- `maxlength` — number. Maximum number of characters allowed.
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
+- `users` — string. Users data (JSON) for mentions/assignment.
+- `empty-label` — string. Text shown when there is no content/items.
+- `open` — boolean. Open/visible state; reflected as a property where applicable.
 
 Properties: `open`, `users`, `value`.
 
@@ -1888,7 +1888,7 @@ Don't:
 Navigation landmark (sidebar or topbar layout). Links are real light-DOM <a> children; mark the current page with aria-current="page" — the component never guesses routes.
 
 Attributes:
-- `layout` — enum — one of sidebar | topbar — default "sidebar"
+- `layout` — enum — one of sidebar | topbar — default "sidebar". Layout arrangement of the content.
 - `label` — string. Visible label / accessible name.
 
 Slots:
@@ -1921,14 +1921,14 @@ Attributes:
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
-- `min` — number
-- `max` — number
-- `step` — number — default 1
+- `value` — string. Current value; reflected as a property on form controls.
+- `min` — number. Minimum allowed value.
+- `max` — number. Maximum allowed value.
+- `step` — number — default 1. Increment/decrement step for value changes.
 - `placeholder` — string. Placeholder text (never a substitute for label).
-- `readonly` — boolean
-- `decrement-label` — string
-- `increment-label` — string
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
+- `decrement-label` — string. Custom label for the decrement action/state (localization).
+- `increment-label` — string. Custom label for the increment action/state (localization).
 
 Properties: `disabled`, `form`, `name`, `required`, `value`, `valueAsNumber`.
 
@@ -1957,13 +1957,13 @@ Don't:
 Org chart: nested-list semantics with CSS connectors, focusable nodes, collapse/expand by button and keyboard, no duplicated accessible copy.
 
 Attributes:
-- `data` — string
+- `data` — string. Data payload (JSON) for the visualization/list.
 - `label` — string. Visible label / accessible name.
-- `locale` — string
-- `empty-label` — string
-- `invalid-label` — string
-- `expand-label` — string
-- `collapse-label` — string
+- `locale` — string. BCP-47 locale for Intl formatting (dates, numbers, names).
+- `empty-label` — string. Text shown when there is no content/items.
+- `invalid-label` — string. Custom label for the invalid action/state (localization).
+- `expand-label` — string. Custom label for the expand action/state (localization).
+- `collapse-label` — string. Custom label for the collapse action/state (localization).
 
 Properties: `data`, `locale`.
 
@@ -1994,12 +1994,12 @@ Attributes:
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
-- `length` — string
-- `type` — enum — one of numeric | alphanumeric
-- `readonly` — boolean
-- `digit-label` — string
-- `incomplete-label` — string
+- `value` — string. Current value; reflected as a property on form controls.
+- `length` — number. Number of characters/segments expected.
+- `type` — enum — one of numeric | alphanumeric. Type/mode of the control or visualization.
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
+- `digit-label` — string. Custom label for the digit action/state (localization).
+- `incomplete-label` — string. Custom label for the incomplete action/state (localization).
 
 Properties: `complete`, `length`, `readonly`, `type`, `value`.
 
@@ -2028,8 +2028,8 @@ Don't:
 Page selector: `total` pages, `current` page (1-based). Clicking emits `aet-page-change` and updates `current`; fetching data is the caller's job. Long ranges collapse with ellipses.
 
 Attributes:
-- `total` — number
-- `current` — number
+- `total` — number. Total number of items/pages/steps.
+- `current` — number. Marks this as the current page/item (aria-current).
 - `label` — string. Visible label / accessible name.
 
 Properties: `current`, `total`.
@@ -2060,18 +2060,18 @@ Attributes:
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
+- `value` — string. Current value; reflected as a property on form controls.
 - `placeholder` — string. Placeholder text (never a substitute for label).
-- `autocomplete` — enum — one of new-password | current-password
-- `minlength` — number
-- `maxlength` — number
-- `readonly` — boolean
-- `visible` — string
-- `no-strength` — string
-- `show-label` — string
-- `hide-label` — string
-- `strength-label` — string
-- `strength-labels` — string
+- `autocomplete` — enum — one of new-password | current-password. Native autocomplete token for the field.
+- `minlength` — number. Minimum number of characters required.
+- `maxlength` — number. Maximum number of characters allowed.
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
+- `visible` — boolean. Visible state; reflected as a property where applicable.
+- `no-strength` — boolean. Hides the password strength meter.
+- `show-label` — string. Custom label for the show action/state (localization).
+- `hide-label` — string. Custom label for the hide action/state (localization).
+- `strength-label` — string. Custom label for the strength action/state (localization).
+- `strength-labels` — string. Labels for each strength level, in order.
 
 Properties: `autocomplete`, `score`, `value`, `visible`.
 
@@ -2099,16 +2099,16 @@ Don't:
 PDF viewer using the browser native renderer (<object>) with tokenized toolbar, open/download actions and accessible fallback. No page/zoom API — rendering belongs to the browser.
 
 Attributes:
-- `src` — string
+- `src` — string. Source URL of the media/resource.
 - `label` — string. Visible label / accessible name.
-- `file-name` — string
-- `height` — string
-- `aspect` — string
-- `locale` — string
-- `open-label` — string
-- `download-label` — string
-- `empty-label` — string
-- `fallback-label` — string
+- `file-name` — string. File name shown/downloaded for the resource.
+- `height` — string. Height (CSS length or number, depending on the component).
+- `aspect` — string. Aspect ratio for the media/frame.
+- `locale` — string. BCP-47 locale for Intl formatting (dates, numbers, names).
+- `open-label` — string. Custom label for the open action/state (localization).
+- `download-label` — string. Custom label for the download action/state (localization).
+- `empty-label` — string. Text shown when there is no content/items.
+- `fallback-label` — string. Custom label for the fallback action/state (localization).
 
 Properties: `label`, `locale`, `src`.
 
@@ -2130,9 +2130,9 @@ Non-modal floating panel: trigger (slot="trigger") gets aria-haspopup/aria-expan
 
 Attributes:
 - `label` — string. Visible label / accessible name.
-- `placement` — enum — one of top | bottom | left | right — default "bottom"
-- `trigger` — enum — one of click | hover | focus — default "click"
-- `open` — boolean
+- `placement` — enum — one of top | bottom | left | right — default "bottom". Overlay placement relative to the trigger.
+- `trigger` — enum — one of click | hover | focus — default "click". Trigger configuration/selector for the overlay.
+- `open` — boolean. Open/visible state; reflected as a property where applicable.
 
 Properties: `open`.
 
@@ -2168,12 +2168,12 @@ Don't:
 Progress bar with role="progressbar" and aria-valuenow/min/max. `indeterminate` omits the value. Percentage label shown unless `hide-value`.
 
 Attributes:
-- `value` — number. Current value; reflected as a property on form controls.
-- `max` — number — default 100
+- `value` — string. Current value; reflected as a property on form controls.
+- `max` — number — default 100. Maximum allowed value.
 - `label` — string. Visible label / accessible name.
-- `indeterminate` — boolean
+- `indeterminate` — boolean. Indeterminate/mixed state (neither fully on nor off).
 - `variant` — enum — one of accent | success | warning | danger — default "accent". Visual/semantic variant.
-- `hide-value` — boolean
+- `hide-value` — boolean. Hides the numeric/text value readout.
 
 Properties: `indeterminate`, `max`, `value`.
 
@@ -2196,11 +2196,11 @@ Don't:
 QR code rendered as accessible SVG by a built-in encoder (byte UTF-8, versions 1-10, error correction L/M/Q/H, ISO mask penalty evaluation) — no external library. Overflow shows role="alert" instead of a broken code.
 
 Attributes:
-- `value` — number. Current value; reflected as a property on form controls.
+- `value` — string. Current value; reflected as a property on form controls.
 - `label` — string. Visible label / accessible name.
-- `level` — string
+- `level` — number. Heading level or severity/zoom level, depending on the component.
 - `size` — string. Size step on the closed scale.
-- `caption` — string
+- `caption` — string. Caption text for the media/figure.
 
 Properties: `level`, `value`.
 
@@ -2223,7 +2223,7 @@ Radio option; group by shared `name` (same form/document). Checking one unchecks
 Attributes:
 - `label` — string. Visible label / accessible name.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
+- `value` — string. Current value; reflected as a property on form controls.
 - `checked` — boolean. Checked/on state; reflected as a property.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
@@ -2264,11 +2264,11 @@ Attributes:
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
-- `max` — number — default 5
-- `readonly` — boolean
+- `value` — string. Current value; reflected as a property on form controls.
+- `max` — number — default 5. Maximum allowed value.
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
 - `size` — enum — one of sm | md | lg — default "md". Size step on the closed scale.
-- `value-label` — string
+- `value-label` — string. Custom label for the value action/state (localization).
 
 Properties: `disabled`, `form`, `max`, `name`, `readonly`, `required`, `value`.
 
@@ -2306,10 +2306,10 @@ Attributes:
 - `required` — boolean. Marks the field as required for native form validation.
 - `placeholder` — string. Placeholder text (never a substitute for label).
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
-- `readonly` — boolean
-- `show-counter` — string
-- `maxlength` — number
+- `value` — string. Current value; reflected as a property on form controls.
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
+- `show-counter` — boolean. Shows the character counter (with maxlength).
+- `maxlength` — number. Maximum number of characters allowed.
 
 Properties: `value`.
 
@@ -2336,8 +2336,8 @@ Scroll region with language-tokenized native scrollbar and optional edge fade ve
 
 Attributes:
 - `label` — string. Visible label / accessible name.
-- `orientation` — enum — one of vertical | horizontal | both
-- `fade` — string
+- `orientation` — enum — one of vertical | horizontal | both. Orientation: horizontal or vertical.
+- `fade` — boolean. Shows edge fade affordances when content scrolls.
 
 Properties: `scrollLeft`, `scrollTop`, `viewport`.
 
@@ -2414,8 +2414,8 @@ Attributes:
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
-- `multiple` — boolean
+- `value` — string. Current value; reflected as a property on form controls.
+- `multiple` — boolean. Allows selecting or opening more than one item/value.
 
 Properties: `disabled`, `form`, `name`, `required`, `value`.
 
@@ -2450,22 +2450,22 @@ Attributes:
 - `hint` — string. Helper text shown under the field, linked via aria-describedby.
 - `error` — string. Error message; switches the field to the invalid state.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
-- `readonly` — boolean
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
-- `height` — string
-- `stroke-width` — string
-- `typed` — string
-- `clear-label` — string
-- `undo-label` — string
-- `signed-label` — string
-- `empty-label` — string
-- `typed-label` — string
-- `typed-placeholder` — string
+- `value` — string. Current value; reflected as a property on form controls.
+- `height` — string. Height (CSS length or number, depending on the component).
+- `stroke-width` — number. Stroke width for the graphic.
+- `typed` — boolean. Allows typing the signature as text instead of drawing it.
+- `clear-label` — string. Custom label for the clear action/state (localization).
+- `undo-label` — string. Custom label for the undo action/state (localization).
+- `signed-label` — string. Custom label for the signed action/state (localization).
+- `empty-label` — string. Text shown when there is no content/items.
+- `typed-label` — string. Custom label for the typed action/state (localization).
+- `typed-placeholder` — string. Placeholder text for the typed input.
 - `placeholder` — string. Placeholder text (never a substitute for label).
-- `instructions` — string
-- `required-label` — string
+- `instructions` — string. Instructions text announced/shown for keyboard use.
+- `required-label` — string. Custom label for the required action/state (localization).
 
 Properties: `isEmpty`, `mode`, `readonly`, `typedValue`, `value`.
 
@@ -2494,9 +2494,9 @@ Loading placeholder (text lines, circle, rect). aria-hidden decoration: the PARE
 
 Attributes:
 - `variant` — enum — one of text | circle | rect — default "text". Visual/semantic variant.
-- `lines` — number — default 1
-- `width` — string
-- `height` — string
+- `lines` — number — default 1. Number of lines shown before truncation/expansion.
+- `width` — string. Width (CSS length or number, depending on the component).
+- `height` — string. Height (CSS length or number, depending on the component).
 
 Example:
 
@@ -2524,12 +2524,12 @@ Attributes:
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
-- `min` — number — default 0
-- `max` — number — default 100
-- `step` — number — default 1
-- `unit` — string
-- `show-value` — boolean
+- `value` — string. Current value; reflected as a property on form controls.
+- `min` — number — default 0. Minimum allowed value.
+- `max` — number — default 100. Maximum allowed value.
+- `step` — number — default 1. Increment/decrement step for value changes.
+- `unit` — string. Unit suffix shown with values (e.g. %, kg, R$).
+- `show-value` — boolean. Shows the current value readout.
 
 Properties: `disabled`, `form`, `name`, `required`, `value`.
 
@@ -2584,15 +2584,15 @@ Resizable split panes: draggable separator with complete keyboard control (arrow
 
 Attributes:
 - `label` — string. Visible label / accessible name.
-- `orientation` — enum — one of horizontal | vertical
-- `value` — number. Current value; reflected as a property on form controls.
-- `default-value` — string
-- `min` — number
-- `max` — number
-- `step` — number
-- `collapsible` — string
-- `collapsed` — enum — one of start | end
-- `persist` — string
+- `orientation` — enum — one of horizontal | vertical. Orientation: horizontal or vertical.
+- `value` — string. Current value; reflected as a property on form controls.
+- `default-value` — string. Initial value used before user interaction.
+- `min` — number. Minimum allowed value.
+- `max` — number. Maximum allowed value.
+- `step` — number. Increment/decrement step for value changes.
+- `collapsible` — boolean. Allows collapsing/expanding this panel.
+- `collapsed` — enum — one of start | end. Collapsed side: start or end (absent = expanded).
+- `persist` — string. localStorage key for persisting state across reloads (empty = default key).
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 
 Properties: `collapsed`, `value`.
@@ -2628,8 +2628,8 @@ Headline number (KPI): `label` + `value`, optional `delta` with `trend` (up|down
 Attributes:
 - `label` — string. Visible label / accessible name.
 - `value` — string. Current value; reflected as a property on form controls.
-- `delta` — string
-- `trend` — enum — one of up | down | flat
+- `delta` — string. Change/delta text shown next to the value.
+- `trend` — enum — one of up | down | flat. Trend direction for the delta (up/down/flat).
 - `description` — string. Supporting description text.
 
 Slots:
@@ -2656,8 +2656,8 @@ Step indicator (role="list"/"listitem", aria-current="step" on the current step)
 
 Attributes:
 - `label` — string. Visible label / accessible name.
-- `orientation` — enum — one of horizontal | vertical — default "horizontal"
-- `clickable` — boolean
+- `orientation` — enum — one of horizontal | vertical — default "horizontal". Orientation: horizontal or vertical.
+- `clickable` — boolean. Makes the item activatable and emits the select event.
 
 Child element: `<aet-step>` — One step inside aet-stepper; state is complete|current|upcoming|error (default upcoming). Attributes: `label`, `description`, `state`, `disabled`.
 
@@ -2692,7 +2692,7 @@ On/off toggle (internal checkbox with role="switch"). Form-associated like check
 Attributes:
 - `label` — string. Visible label / accessible name.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
+- `value` — string. Current value; reflected as a property on form controls.
 - `checked` — boolean. Checked/on state; reflected as a property.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
@@ -2722,8 +2722,8 @@ Don't:
 Frame for a real semantic <table> (caption/scope/headers authored in light DOM) with horizontal scroll. `striped` zebra rows, `compact` denser cells. Deliberately not a data API — accessibility comes from real table markup.
 
 Attributes:
-- `striped` — boolean
-- `compact` — boolean
+- `striped` — boolean. Alternating row/item striping for scanning.
+- `compact` — boolean. Compact density/presentation for this component.
 - `label` — string. Visible label / accessible name.
 
 Slots:
@@ -2753,7 +2753,7 @@ Tab set: children are <aet-tab label="…"> panels (registered together). Host b
 
 Attributes:
 - `label` — string. Visible label / accessible name.
-- `selected` — number
+- `selected` — number. Selected state or selected index, depending on the component.
 
 Child element: `<aet-tab>` — One tab panel inside aet-tabs. Attributes: `label`, `disabled`.
 
@@ -2789,10 +2789,10 @@ Classification label (category/applied filter). `removable` shows a remove butto
 
 Attributes:
 - `variant` — enum — one of neutral | accent | success | warning | danger | info — default "neutral". Visual/semantic variant.
-- `removable` — boolean
+- `removable` — boolean. Shows a remove control for this item.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `value` — string. Current value; reflected as a property on form controls.
-- `remove-label` — string
+- `remove-label` — string. Custom label for the remove action/state (localization).
 
 Properties: `value`.
 
@@ -2823,7 +2823,7 @@ Tokenized typography primitives: aet-text (variant body/lead/caption/label/overl
 
 Attributes:
 - `variant` — enum — one of body | lead | caption | label | overline. Visual/semantic variant.
-- `as` — enum — one of p | span | div | li | strong | em | small
+- `as` — enum — one of p | span | div | li | strong | em | small. Semantic element/tag to render as.
 
 Child element: `<aet-heading>` — Semantic heading with tokenized scale. Attributes: `level`, `size`, `weight`, `tone`, `align`, `truncate`, `lines`.
 
@@ -2856,11 +2856,11 @@ Attributes:
 - `required` — boolean. Marks the field as required for native form validation.
 - `placeholder` — string. Placeholder text (never a substitute for label).
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `value` — number. Current value; reflected as a property on form controls.
-- `rows` — number — default 4
-- `maxlength` — number
-- `readonly` — boolean
-- `autocomplete` — string
+- `value` — string. Current value; reflected as a property on form controls.
+- `rows` — number — default 4. Visible row count / page row count, depending on the component.
+- `maxlength` — number. Maximum number of characters allowed.
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
+- `autocomplete` — string. Native autocomplete token for the field.
 
 Properties: `disabled`, `form`, `name`, `required`, `value`.
 
@@ -2894,10 +2894,10 @@ Attributes:
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
 - `value` — string. Current value; reflected as a property on form controls.
-- `min` — string
-- `max` — string
-- `step` — number
-- `readonly` — boolean
+- `min` — string. Minimum allowed value.
+- `max` — string. Maximum allowed value.
+- `step` — number. Increment/decrement step for value changes.
+- `readonly` — boolean. Read-only state: value is visible/selectable but not editable.
 
 Properties: `disabled`, `form`, `name`, `required`, `value`.
 
@@ -2957,7 +2957,7 @@ Toast region (aria-live="polite"; danger items use role="alert"). Preferred API 
 
 Attributes:
 - `variant` — enum — one of info | success | warning | danger — default "info". Visual/semantic variant.
-- `duration` — number — default 5000
+- `duration` — number — default 5000. Duration in milliseconds unless documented otherwise.
 
 Methods: `clear()`, `show()`.
 
@@ -2988,7 +2988,7 @@ Attributes:
 - `label` — string. Visible label / accessible name.
 - `name` — string. Form field name (submitted via FormData) or group name.
 - `value` — string. Current value; reflected as a property on form controls.
-- `multiple` — boolean
+- `multiple` — boolean. Allows selecting or opening more than one item/value.
 - `size` — enum — one of sm | md — default "md". Size step on the closed scale.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 
@@ -3027,8 +3027,8 @@ Don't:
 Text tooltip around a trigger element. Shows on hover AND focus, hides on mouseleave/focusout/Esc; role="tooltip" wired via aria-describedby (preserving any existing one).
 
 Attributes:
-- `text` — string
-- `placement` — enum — one of top | bottom — default "top"
+- `text` — string. Text content shown by the component.
+- `placement` — enum — one of top | bottom — default "top". Overlay placement relative to the trigger.
 
 Properties: `open`.
 
@@ -3056,13 +3056,13 @@ Don't:
 Onboarding tour: spotlight overlay, positioned card (dialog), focus trap, Esc/arrows, progress, centered fallback when target is missing.
 
 Attributes:
-- `steps` — string
+- `steps` — number. Number of steps or steps data, depending on the component.
 - `label` — string. Visible label / accessible name.
-- `next-label` — string
-- `back-label` — string
-- `done-label` — string
-- `skip-label` — string
-- `progress-label` — string
+- `next-label` — string. Custom label for the next action/state (localization).
+- `back-label` — string. Custom label for the back action/state (localization).
+- `done-label` — string. Custom label for the done action/state (localization).
+- `skip-label` — string. Custom label for the skip action/state (localization).
+- `progress-label` — string. Custom label for the progress action/state (localization).
 
 Properties: `active`, `currentIndex`, `steps`, `total`.
 
@@ -3095,18 +3095,18 @@ Attributes:
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
 - `required` — boolean. Marks the field as required for native form validation.
 - `name` — string. Form field name (submitted via FormData) or group name.
-- `items` — string
-- `value` — number. Current value; reflected as a property on form controls.
-- `searchable` — string
-- `source-label` — string
-- `target-label` — string
-- `move-label` — string
-- `move-all-label` — string
-- `move-back-label` — string
-- `move-all-back-label` — string
-- `search-label` — string
-- `empty-label` — string
-- `selected-count-label` — string
+- `items` — string. Items data (JSON) for the component.
+- `value` — string. Current value; reflected as a property on form controls.
+- `searchable` — boolean. Enables search/filter input for the options.
+- `source-label` — string. Custom label for the source action/state (localization).
+- `target-label` — string. Custom label for the target action/state (localization).
+- `move-label` — string. Custom label for the move action/state (localization).
+- `move-all-label` — string. Custom label for the move all action/state (localization).
+- `move-back-label` — string. Custom label for the move back action/state (localization).
+- `move-all-back-label` — string. Custom label for the move all back action/state (localization).
+- `search-label` — string. Custom label for the search action/state (localization).
+- `empty-label` — string. Text shown when there is no content/items.
+- `selected-count-label` — string. Custom label for the selected count action/state (localization).
 
 Properties: `items`, `searchable`, `value`.
 
@@ -3174,23 +3174,23 @@ Don't:
 Accessible video player over native <video>: custom glass controls (play, seek with aria-valuetext, volume, speed, captions track, fullscreen), keyboard shortcuts, no library.
 
 Attributes:
-- `src` — string
-- `poster` — string
+- `src` — string. Source URL of the media/resource.
+- `poster` — string. Poster image URL shown before playback.
 - `label` — string. Visible label / accessible name.
 - `disabled` — boolean. Disables the control; blocks interaction and form submission.
-- `captions-src` — string
-- `captions-lang` — string
-- `captions-label` — string
-- `captions` — string
-- `play-label` — string
-- `pause-label` — string
-- `seek-label` — string
-- `volume-label` — string
-- `mute-label` — string
-- `unmute-label` — string
-- `fullscreen-label` — string
-- `speed-label` — string
-- `captions-toggle-label` — string
+- `captions-src` — string. Captions/subtitles track URL (WebVTT).
+- `captions-lang` — string. Language of the captions track (BCP-47).
+- `captions-label` — string. Custom label for the captions action/state (localization).
+- `captions` — boolean. Starts with captions/subtitles enabled.
+- `play-label` — string. Custom label for the play action/state (localization).
+- `pause-label` — string. Custom label for the pause action/state (localization).
+- `seek-label` — string. Custom label for the seek action/state (localization).
+- `volume-label` — string. Custom label for the volume action/state (localization).
+- `mute-label` — string. Custom label for the mute action/state (localization).
+- `unmute-label` — string. Custom label for the unmute action/state (localization).
+- `fullscreen-label` — string. Custom label for the fullscreen action/state (localization).
+- `speed-label` — string. Custom label for the speed action/state (localization).
+- `captions-toggle-label` — string. Custom label for the captions toggle action/state (localization).
 
 Properties: `currentTime`, `duration`, `label`, `muted`, `paused`, `playbackRate`, `poster`, `src`, `volume`.
 
