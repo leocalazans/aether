@@ -1,11 +1,11 @@
 {
   "name": "@aether/design-system",
-  "version": "1.0.0",
-  "description": "AETHER \u2014 um Core, quatro linguagens de design (Glass, Fun, MDL, Minimal). Tokens DTCG + Web Components aet-* para criar \u00e0 m\u00e3o ou com IA e sair bonito, consistente, padronizado e f\u00e1cil.",
+  "version": "1.1.0",
+  "description": "AETHER — one Core, four design languages (Glass, Fun, MDL, Minimal). DTCG tokens + aet-* Web Components to build by hand or with AI and get beautiful, consistent, standardized, easy results.",
   "type": "module",
   "license": "MIT",
   "author": "Leonardo Calazans",
-  "homepage": "https://leocalazans.github.io/aether/",
+  "homepage": "https://aether-ten-hazel.vercel.app/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/leocalazans/aether.git"
