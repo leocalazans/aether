@@ -118,6 +118,15 @@
   max-width: 14ch;
 }
 .aet-intro-hero h1 .aet-intro-h1-accent {
+  /* A palavra de destaque é parte do título, não um elemento menor:
+     herda tamanho/peso/linha explicitamente para a tipografia do
+     Storybook Docs (.sbdocs span) não encolher nem desalinhar o
+     acento após a primeira troca de linguagem. */
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  vertical-align: baseline;
   box-shadow: inset 0 calc(var(--aet-border-focus-width) * -2) 0 var(--aet-color-accent);
 }
 .aet-intro-hero-row {

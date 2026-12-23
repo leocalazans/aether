@@ -50,3 +50,28 @@ export function readGlobals(win = typeof window !== 'undefined' ? window : undef
   }
   return out;
 }
+
+/**
+ * Sincronização página -> toolbar (bidirecional).
+ *
+ * Cliques nas abas/chips da Introduction mudavam só o estado local: a
+ * toolbar continuava mostrando "Glass / ★ Liquid" com a página em
+ * Fun/Aero. O mecanismo limpo existe: o mesmo canal que o
+ * `useGlobals()` do preview-api usa por baixo —
+ * `channel.emit('updateGlobals', { globals })` — e o manager atualiza
+ * estado, URL e rótulos da toolbar. Hooks do preview-api não rodam em
+ * MDX, mas o canal fica exposto em
+ * `globalThis.__STORYBOOK_ADDONS_CHANNEL__` no iframe do preview.
+ * Sem canal (página fora do Storybook), é no-op: a página segue como
+ * fonte local, sem prometer sync.
+ */
+export function pushGlobals(patch, win = typeof window !== 'undefined' ? window : undefined) {
+  try {
+    const channel = win?.__STORYBOOK_ADDONS_CHANNEL__;
+    if (!channel || typeof channel.emit !== 'function') return false;
+    channel.emit('updateGlobals', { globals: patch });
+    return true;
+  } catch {
+    return false;
+  }
+}

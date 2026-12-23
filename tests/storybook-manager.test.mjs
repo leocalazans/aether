@@ -260,3 +260,22 @@ test('docs leem globals da URL do manager (pai), não do iframe congelado', asyn
   assert.equal(s.glassMode, 'aero');
   assert.equal(s.theme, 'light');
 });
+
+test('pushGlobals empurra página -> toolbar pelo canal updateGlobals', async () => {
+  const { pushGlobals } = await import('../stories/docs/globals.js');
+  const emitted = [];
+  const win = { __STORYBOOK_ADDONS_CHANNEL__: { emit: (type, payload) => emitted.push([type, payload]) } };
+  assert.equal(pushGlobals({ language: 'fun', mode: 'pop' }, win), true);
+  assert.deepEqual(emitted, [['updateGlobals', { globals: { language: 'fun', mode: 'pop' } }]]);
+  // Sem canal (fora do Storybook): no-op honesto, sem exceção.
+  assert.equal(pushGlobals({ language: 'fun' }, {}), false);
+  assert.equal(pushGlobals({ language: 'fun' }, undefined), false);
+});
+
+test('hero da Introduction: acento herda tamanho/alinhamento do título', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const css = await readFile(new URL('../stories/docs/intro/intro.css', import.meta.url), 'utf8');
+  const accent = css.match(/\.aet-intro-h1-accent \{([^}]*)\}/)?.[1] ?? '';
+  assert.match(accent, /font-size:\s*inherit/, 'acento não pode encolher vs. o título');
+  assert.match(accent, /vertical-align:\s*baseline/, 'acento não pode desalinhar da linha do título');
+});

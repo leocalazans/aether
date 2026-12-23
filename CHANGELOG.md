@@ -6,6 +6,13 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
 ### Fixed
 
+- **Storybook Introduction**: sincronização bidirecional página ↔
+  toolbar — cliques nas abas/chips empurram os globals de volta pelo
+  canal do Storybook (`updateGlobals`, o mesmo do `useGlobals`), então
+  os rótulos da toolbar acompanham a página; e a palavra de destaque
+  do hero ("languages.") herda tamanho/alinhamento do título em vez
+  de encolher/desalinhar após a primeira troca de linguagem.
+
 - **Storybook Introduction**: `LANGUAGES`, `MODES` e `GLASS_MODES` eram
   usados sem declarar em `stories/docs/intro/Intro.jsx` —
   ReferenceError derrubava a página e os chips de modo do Glass/Fun

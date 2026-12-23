@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './intro.css';
-import { readGlobals } from '../globals.js';
+import { readGlobals, pushGlobals } from '../globals.js';
 
 const LANGUAGES = ['glass', 'fun', 'mdl', 'minimal'];
 const MODES = ['cartoon', 'editorial', 'geometric', 'pop'];
@@ -17,9 +17,11 @@ const GLASS_MODES = ['liquid', 'aero'];
  * para o Glass ter o que refratar.
  *
  * Locale/toolbar: hooks do preview-api não rodam em MDX (foi o bug
- * anterior), então lemos o parâmetro `globals` da URL — o mesmo mecanismo
- * de ../Locale.jsx. O estado inicial vem da toolbar; se a toolbar mudar,
- * a demo acompanha; clicar nas abas não briga com a URL.
+ * anterior), então lemos o parâmetro `globals` da URL do manager — o
+ * mesmo mecanismo de ../Locale.jsx. Sincronização bidirecional: a
+ * toolbar manda via URL (polling abaixo) e cliques nas abas/chips
+ * empurram de volta pelo canal do Storybook (`pushGlobals`), então os
+ * rótulos da toolbar acompanham a página.
  */
 
 
@@ -375,6 +377,12 @@ export default function Intro() {
   const [locale, setLocale] = useState(initial.current.locale);
   const [copied, setCopied] = useState(false);
   const lastRaw = useRef(initial.current.raw);
+
+  /* Clique local: estado imediato + push para a toolbar (bidirecional). */
+  const pickLanguage = (lang) => { setLanguage(lang); pushGlobals({ language: lang }); };
+  const pickMode = (m) => { setMode(m); pushGlobals({ mode: m }); };
+  const pickGlassMode = (m) => { setGlassMode(m); pushGlobals({ glassMode: m }); };
+  const pickTheme = (t) => { setTheme(t); pushGlobals({ theme: t }); };
   const stageRef = useRef(null);
 
   /* A toolbar manda quando muda; cliques locais não tocam na URL. */
@@ -407,6 +415,7 @@ export default function Intro() {
   const tryLanguage = (lang, nextMode) => {
     setLanguage(lang);
     if (nextMode) setMode(nextMode);
+    pushGlobals(nextMode ? { language: lang, mode: nextMode } : { language: lang });
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     stageRef.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   };
@@ -487,7 +496,7 @@ export default function Intro() {
               data-aether-mode={lang === 'fun' ? mode : lang === 'glass' ? glassMode : undefined}
               data-aether-theme={theme}
               aria-pressed={language === lang}
-              onClick={() => setLanguage(lang)}
+              onClick={() => pickLanguage(lang)}
             >
               <span className="aet-intro-tab-check" aria-hidden="true">✓</span>
               <span className="aet-intro-tab-name">{c.languages[lang].name}</span>
@@ -496,10 +505,10 @@ export default function Intro() {
           ))}
         </div>
         <div className="aet-intro-theme" role="group" aria-label={c.themeLabel}>
-          <button type="button" aria-pressed={theme === 'dark'} onClick={() => setTheme('dark')}>
+          <button type="button" aria-pressed={theme === 'dark'} onClick={() => pickTheme('dark')}>
             {c.dark}
           </button>
-          <button type="button" aria-pressed={theme === 'light'} onClick={() => setTheme('light')}>
+          <button type="button" aria-pressed={theme === 'light'} onClick={() => pickTheme('light')}>
             {c.light}
           </button>
         </div>
@@ -517,7 +526,7 @@ export default function Intro() {
               data-aether-mode={m}
               data-aether-theme={theme}
               aria-pressed={mode === m}
-              onClick={() => setMode(m)}
+              onClick={() => pickMode(m)}
             >
               <span className="aet-intro-mode-dot" aria-hidden="true" />
               {m[0].toUpperCase() + m.slice(1)}
@@ -538,7 +547,7 @@ export default function Intro() {
               data-aether-mode={m}
               data-aether-theme={theme}
               aria-pressed={glassMode === m}
-              onClick={() => setGlassMode(m)}
+              onClick={() => pickGlassMode(m)}
             >
               <span className="aet-intro-mode-dot" aria-hidden="true" />
               {m[0].toUpperCase() + m.slice(1)}
