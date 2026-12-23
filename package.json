@@ -1,7 +1,7 @@
 {
   "name": "@aether/design-system",
   "version": "1.0.0",
-  "description": "AETHER — um Core, quatro linguagens de design (Glass, Fun, MDL, Minimal). Tokens DTCG + Web Components aet-* para criar à mão ou com IA e sair bonito, consistente, padronizado e fácil.",
+  "description": "AETHER \u2014 um Core, quatro linguagens de design (Glass, Fun, MDL, Minimal). Tokens DTCG + Web Components aet-* para criar \u00e0 m\u00e3o ou com IA e sair bonito, consistente, padronizado e f\u00e1cil.",
   "type": "module",
   "license": "MIT",
   "author": "Leonardo Calazans",
@@ -54,6 +54,8 @@
     "@storybook/html-vite": "^11.1.0",
     "happy-dom": "^21.0.4",
     "storybook": "^11.1.0",
+    "turbo": "^2.11.17",
     "vite": "^8.4.5"
-  }
+  },
+  "packageManager": "npm@10.9.4"
 }
