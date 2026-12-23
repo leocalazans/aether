@@ -25,25 +25,28 @@ function svg(paths, size = 20) {
 const styles = /* css */ `
   :host { display: block; }
   .alert {
-    ${glassSurface}
+    ${glassSurface('--aet-color-info-soft')}
     display: flex; gap: var(--aet-space-3); align-items: flex-start;
     padding: var(--aet-space-4);
     border: var(--aet-border-width) solid var(--aet-color-info);
     border-radius: var(--aet-radius-md);
-    background: var(--aet-color-info-soft);
+    box-shadow: var(--aet-shadow-sm);
     color: var(--aet-color-text);
   }
   .icon { flex: none; display: inline-flex; color: var(--aet-color-info); }
   :host([variant="success"]) .alert {
-    border-color: var(--aet-color-success); background: var(--aet-color-success-soft);
+    border-color: var(--aet-color-success);
+    ${glassSurface('--aet-color-success-soft')}
   }
   :host([variant="success"]) .icon { color: var(--aet-color-success); }
   :host([variant="warning"]) .alert {
-    border-color: var(--aet-color-warning); background: var(--aet-color-warning-soft);
+    border-color: var(--aet-color-warning);
+    ${glassSurface('--aet-color-warning-soft')}
   }
   :host([variant="warning"]) .icon { color: var(--aet-color-warning); }
   :host([variant="danger"]) .alert {
-    border-color: var(--aet-color-danger); background: var(--aet-color-danger-soft);
+    border-color: var(--aet-color-danger);
+    ${glassSurface('--aet-color-danger-soft')}
   }
   :host([variant="danger"]) .icon { color: var(--aet-color-danger); }
   .content { flex: 1; min-width: 0; }
