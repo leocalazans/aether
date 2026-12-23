@@ -43,7 +43,7 @@ invent them. Style layout with semantic tokens (`var(--aet-color-surface)`,
 
 ## Docs
 
-- [Storybook](https://aether-ten-hazel.vercel.app/): live examples of every component, variant and state, in all four languages.
+- [Storybook](https://aether-ten-hazel.vercel.app/storybook/): live examples of every component, variant and state, in all four languages.
 - [README](https://raw.githubusercontent.com/leocalazans/aether/main/README.md): installation, usage, axis attributes, token rules.
 - [Design tokens (DTCG JSON)](https://raw.githubusercontent.com/leocalazans/aether/main/tokens/aether.tokens.json): source of truth for every token ($value/$type/$description).
 - [npm package](https://www.npmjs.com/package/aether-ds): `aether-ds`.

@@ -916,7 +916,7 @@ https://raw.githubusercontent.com/leocalazans/aether/main/mcp/README.md
 
 ## Links
 
-- Storybook: https://aether-ten-hazel.vercel.app/
+- Storybook: https://aether-ten-hazel.vercel.app/storybook/
 - Repository: https://github.com/leocalazans/aether
 - npm: https://www.npmjs.com/package/aether-ds
 - Manifest: https://raw.githubusercontent.com/leocalazans/aether/main/src/manifest.json

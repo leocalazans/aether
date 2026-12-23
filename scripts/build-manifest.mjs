@@ -608,7 +608,7 @@ ${LANGUAGES.map((l) => `- **${l.name}** (\`data-aether-language="${l.id}"\`): ${
 
 ## Docs
 
-- [Storybook](${pkg.homepage}): live examples of every component, variant and state, in all four languages.
+- [Storybook](${pkg.homepage}storybook/): live examples of every component, variant and state, in all four languages.
 - [README](${RAW}/README.md): installation, usage, axis attributes, token rules.
 - [Design tokens (DTCG JSON)](${RAW}/tokens/aether.tokens.json): source of truth for every token ($value/$type/$description).
 - [npm package](https://www.npmjs.com/package/aether-ds): \`aether-ds\`.
@@ -740,7 +740,7 @@ ${RAW}/mcp/README.md
 
 ## Links
 
-- Storybook: ${pkg.homepage}
+- Storybook: ${pkg.homepage}storybook/
 - Repository: https://github.com/leocalazans/aether
 - npm: https://www.npmjs.com/package/aether-ds
 - Manifest: ${RAW}/src/manifest.json
