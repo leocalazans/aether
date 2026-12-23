@@ -12,7 +12,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { buildCss, resolveTokenValue } from '../scripts/build-tokens.mjs';
@@ -37,7 +37,7 @@ const SEMANTIC_TOKENS = {
   radius: ['sm', 'md', 'lg', 'pill'],
   shadow: ['sm', 'md', 'card'],
   border: ['width'],
-  effect: ['blur', 'surface-opacity'],
+  effect: ['blur', 'saturate', 'surface-opacity', 'surface-raised-opacity', 'input-opacity'],
   font: ['display'],
 };
 
@@ -162,14 +162,27 @@ test('aliases legados --aether-* (43) presentes e apontando para --aet-*', () =>
   }
 });
 
-test('.aether-glass com fallback sólido, -webkit-backdrop-filter e media queries', () => {
+test('.aether-glass vidro líquido: fallback sólido, blur+saturate e media queries', () => {
   const glass = /\.aether-glass \{([^}]*)\}/.exec(css)?.[1] ?? '';
   const solid = glass.indexOf('background: var(--aet-color-surface);');
   const mixed = glass.indexOf('background: color-mix(');
   assert.ok(solid !== -1 && mixed !== -1 && solid < mixed,
     '.aether-glass precisa de background sólido antes do color-mix');
-  assert.ok(glass.includes('-webkit-backdrop-filter: blur(var(--aet-effect-blur));'));
-  assert.ok(glass.includes('backdrop-filter: blur(var(--aet-effect-blur));'));
+  assert.ok(glass.includes(
+    '-webkit-backdrop-filter: blur(var(--aet-effect-blur)) saturate(var(--aet-effect-saturate));'));
+  assert.ok(glass.includes(
+    'backdrop-filter: blur(var(--aet-effect-blur)) saturate(var(--aet-effect-saturate));'));
+  assert.ok(glass.includes('box-shadow: var(--aet-shadow-card);'),
+    '.aether-glass precisa da sombra especular do vidro (shadow-card)');
+  // Fallback sólido no nível dos tokens: sem backdrop-filter, com
+  // transparência reduzida e em forced-colors as opacidades voltam a 1.
+  assert.ok(css.includes(
+    '@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))'));
+  assert.ok(css.includes('@media (prefers-reduced-transparency: reduce)'));
+  for (const name of ['surface-opacity', 'surface-raised-opacity', 'input-opacity']) {
+    assert.ok(css.includes(`--aet-effect-${name}: 1;`),
+      `fallback sólido não restaura --aet-effect-${name}`);
+  }
 
   assert.ok(css.includes('@media (prefers-reduced-motion: reduce)'));
   for (const duration of ['fast', 'normal', 'slow']) {
@@ -215,22 +228,81 @@ test('tokens semânticos obrigatórios em toda linguagem x tema; base e densidad
     < px(['density', 'comfortable', 'control', 'height-md']));
 });
 
-test('blur só no Glass (>= 12px); demais linguagens sem blur e superfície sólida', () => {
+test('vidro líquido só no Glass: blur+saturate e superfícies translúcidas; demais sólidos', () => {
+  const effect = (language, theme, name) => parseFloat(
+    resolveTokenValue(tokens, ['language', language, theme, 'effect', name]));
+  const opacities = ['surface-opacity', 'surface-raised-opacity', 'input-opacity'];
   for (const theme of THEMES) {
-    const glassBlur = parseFloat(
-      resolveTokenValue(tokens, ['language', 'glass', theme, 'effect', 'blur']));
-    assert.ok(glassBlur >= 12, `glass/${theme} blur ${glassBlur}px < 12px`);
-    assert.ok(parseFloat(resolveTokenValue(
-      tokens, ['language', 'glass', theme, 'effect', 'surface-opacity'])) < 1);
+    assert.ok(effect('glass', theme, 'blur') >= 16,
+      `glass/${theme} blur ${effect('glass', theme, 'blur')}px < 16px`);
+    assert.ok(effect('glass', theme, 'saturate') > 1,
+      `glass/${theme} saturate deveria ser > 1 (vidro líquido)`);
+    for (const name of opacities) {
+      assert.ok(effect('glass', theme, name) < 1,
+        `glass/${theme} ${name} deveria ser translúcida (< 1)`);
+    }
+    // Borda especular + sombra com highlight inset no topo e sombra inset
+    // embaixo (duas camadas inset) e externa profunda.
+    const card = resolveTokenValue(tokens, ['language', 'glass', theme, 'shadow', 'card']);
+    assert.equal(card.match(/inset/g)?.length, 2,
+      `glass/${theme} shadow-card deveria ter highlight+sombra inset: ${card}`);
+    assert.ok(card.includes('rgba(255, 255, 255'),
+      `glass/${theme} shadow-card sem highlight especular claro: ${card}`);
     for (const language of ['fun', 'mdl', 'minimal']) {
-      assert.equal(parseFloat(resolveTokenValue(
-        tokens, ['language', language, theme, 'effect', 'blur'])), 0,
-      `${language}/${theme} deveria ter blur 0`);
-      assert.equal(parseFloat(resolveTokenValue(
-        tokens, ['language', language, theme, 'effect', 'surface-opacity'])), 1,
-      `${language}/${theme} deveria ter superfície sólida`);
+      assert.equal(effect(language, theme, 'blur'), 0,
+        `${language}/${theme} deveria ter blur 0`);
+      assert.equal(effect(language, theme, 'saturate'), 1,
+        `${language}/${theme} deveria ter saturate neutro (1)`);
+      for (const name of opacities) {
+        assert.equal(effect(language, theme, name), 1,
+          `${language}/${theme} ${name} deveria ser sólida (1)`);
+      }
     }
   }
+  // Hairline clara translúcida no dark.
+  assert.equal(resolveTokenValue(tokens, ['language', 'glass', 'dark', 'color', 'border']),
+    'rgba(255, 255, 255, 0.16)');
+});
+
+test('Fun quadrado: raios sm/md/lg pequenos em fun e modos; pill 999 só p/ badge/switch/avatar', () => {
+  const radius = (scope, theme, name) => parseFloat(resolveTokenValue(
+    tokens,
+    MODES.includes(scope)
+      ? ['mode', scope, theme, 'radius', name]
+      : ['language', scope, theme, 'radius', name],
+  ));
+  const expected = {
+    fun: [2, 4, 6], cartoon: [4, 6, 8], pop: [2, 4, 6],
+    editorial: [0, 2, 4], geometric: [0, 0, 2],
+  };
+  for (const [scope, [sm, md, lg]] of Object.entries(expected)) {
+    for (const theme of THEMES) {
+      assert.deepEqual(
+        [radius(scope, theme, 'sm'), radius(scope, theme, 'md'), radius(scope, theme, 'lg')],
+        [sm, md, lg],
+        `${scope}/${theme} deveria ser quadrado (${sm}/${md}/${lg})`);
+      assert.equal(radius(scope, theme, 'pill'), 999,
+        `${scope}/${theme} pill deveria ser 999 (badge/switch/avatar)`);
+    }
+  }
+  // Nenhum radius-pill em botão/input/card/alert/dialog/nav/table/toast:
+  // só badge, switch, avatar e círculos naturais (radio, progress,
+  // skeleton circular, spinner do botão).
+  const allowed = new Set([
+    'aet-avatar.js', 'aet-badge.js', 'aet-switch.js', 'aet-radio.js',
+    'aet-progress.js', 'aet-skeleton.js', 'aet-button.js',
+  ]);
+  const dir = new URL('../src/components/', import.meta.url);
+  for (const file of readdirSync(dir)) {
+    const source = readFileSync(new URL(file, dir), 'utf8');
+    if (source.includes('--aet-radius-pill')) {
+      assert.ok(allowed.has(file),
+        `${file} usa radius-pill fora de badge/switch/avatar/círculos naturais`);
+    }
+  }
+  const componentsCss = readFileSync(new URL('../src/components.css', import.meta.url), 'utf8');
+  assert.ok(!componentsCss.includes('--aet-radius-pill'),
+    'components.css não deveria usar radius-pill');
 });
 
 test('modos do Fun sobrescrevem as mesmas chaves em dark e light', () => {

@@ -284,6 +284,9 @@
       "violet-950": {"$value": {"colorSpace": "srgb", "components": [0.1412, 0.0627, 0.2784], "hex": "#241047"}, "$type": "color", "$description": "Primitivo violet-950 (#241047)."},
       "violet-975": {"$value": {"colorSpace": "srgb", "components": [0.1412, 0.0863, 0.2275], "hex": "#24163a"}, "$type": "color", "$description": "Primitivo violet-975 (#24163a)."},
       "white-alpha-6": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "alpha": 0.06, "hex": "#ffffff"}, "$type": "color", "$description": "Primitivo white-alpha-6 (#ffffff, alpha 0.06)."},
+      "white-alpha-16": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "alpha": 0.16, "hex": "#ffffff"}, "$type": "color", "$description": "Primitivo white-alpha-16 (#ffffff, alpha 0.16)."},
+      "white-alpha-28": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "alpha": 0.28, "hex": "#ffffff"}, "$type": "color", "$description": "Primitivo white-alpha-28 (#ffffff, alpha 0.28)."},
+      "white-alpha-32": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "alpha": 0.32, "hex": "#ffffff"}, "$type": "color", "$description": "Primitivo white-alpha-32 (#ffffff, alpha 0.32)."},
       "white-alpha-70": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "alpha": 0.7, "hex": "#ffffff"}, "$type": "color", "$description": "Primitivo white-alpha-70 (#ffffff, alpha 0.7)."}
     }
   },
@@ -369,17 +372,17 @@
   "language": {
     "$description": "Semânticos por linguagem × tema. 1 Core, 4 linguagens: Glass, Fun, MDL, Minimal. Tema dark/light é eixo ortogonal.",
     "glass": {
-      "$description": "Glass — translúcido, espacial, premium.",
+      "$description": "Glass — vidro líquido translúcido (blur+saturate, borda especular, sombra profunda suave), espacial, premium.",
       "dark": {
-        "$description": "Glass — translúcido, espacial, premium · tema dark.",
+        "$description": "Glass — vidro líquido translúcido (blur+saturate, borda especular, sombra profunda suave), espacial, premium · tema dark.",
         "color": {
           "$description": "Cores semânticas (papel, não valor).",
           "bg": {"$value": "{global.color.slate-500}", "$type": "color", "$description": "fundo da aplicação."},
-          "surface": {"$value": "{global.color.slate-725}", "$type": "color", "$description": "superfície de card/painel."},
-          "surface-raised": {"$value": "{global.color.slate-900}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
-          "input-bg": {"$value": "{global.color.slate-550}", "$type": "color", "$description": "fundo de campo de entrada."},
-          "border": {"$value": "{global.color.slate-825}", "$type": "color", "$description": "borda padrão."},
-          "border-strong": {"$value": "{global.color.slate-700}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
+          "surface": {"$value": "{global.color.slate-725}", "$type": "color", "$description": "superfície de card/painel — translúcida no Glass (ver effect.surface-opacity)."},
+          "surface-raised": {"$value": "{global.color.slate-900}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado) — translúcida no Glass (ver effect.surface-raised-opacity)."},
+          "input-bg": {"$value": "{global.color.slate-550}", "$type": "color", "$description": "fundo de campo de entrada — translúcido no Glass (ver effect.input-opacity)."},
+          "border": {"$value": "{global.color.white-alpha-16}", "$type": "color", "$description": "borda padrão — hairline especular translúcida do vidro."},
+          "border-strong": {"$value": "{global.color.white-alpha-32}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo — hairline especular mais forte do vidro."},
           "text": {"$value": "{global.color.slate-75}", "$type": "color", "$description": "texto primário."},
           "text-muted": {"$value": "{global.color.sky-325}", "$type": "color", "$description": "texto secundário."},
           "accent": {"$value": "{global.color.mint-325}", "$type": "color", "$description": "ação primária e destaque."},
@@ -410,22 +413,25 @@
           "sm": {"$value": {"value": 8, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
           "md": {"$value": {"value": 12, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
           "lg": {"$value": {"value": 14, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
-          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill (999px) — só badge, switch e avatar (e círculos naturais: radio, progress, spinner). Nunca botão, input, card, alert ou dialog."}
         },
         "shadow": {
           "$description": "Sombras da linguagem.",
-          "sm": {"$value": [{"color": "{global.color.black-alpha-35}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 2, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
-          "md": {"$value": [{"color": "{global.color.black-alpha-35}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 8, "unit": "px"}, "blur": {"value": 24, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
-          "card": {"$value": [{"color": "{global.color.black-alpha-42}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 12, "unit": "px"}, "blur": {"value": 32, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}, {"color": "{global.color.white-alpha-6}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}], "$type": "shadow", "$description": "Sombra card."}
+          "sm": {"$value": [{"color": "{global.color.black-alpha-35}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 2, "unit": "px"}, "blur": {"value": 8, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}, {"color": "{global.color.white-alpha-6}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}], "$type": "shadow", "$description": "Sombra sm do vidro: externa suave + highlight especular inset no topo."},
+          "md": {"$value": [{"color": "{global.color.black-alpha-45}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 16, "unit": "px"}, "blur": {"value": 40, "unit": "px"}, "spread": {"value": -8, "unit": "px"}}, {"color": "{global.color.black-alpha-35}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 4, "unit": "px"}, "blur": {"value": 12, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}, {"color": "{global.color.white-alpha-28}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}, {"color": "{global.color.black-alpha-35}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": -1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}], "$type": "shadow", "$description": "Sombra md do vidro: externa profunda e suave + highlight especular inset no topo + sombra inset sutil embaixo."},
+          "card": {"$value": [{"color": "{global.color.black-alpha-50}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 24, "unit": "px"}, "blur": {"value": 48, "unit": "px"}, "spread": {"value": -12, "unit": "px"}}, {"color": "{global.color.black-alpha-35}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 8, "unit": "px"}, "blur": {"value": 20, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}, {"color": "{global.color.white-alpha-28}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}, {"color": "{global.color.black-alpha-35}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": -1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}], "$type": "shadow", "$description": "Sombra card do vidro líquido: externa profunda e suave + highlight especular inset no topo + sombra inset sutil embaixo."}
         },
         "border": {
           "$description": "Borda da linguagem.",
           "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
         },
         "effect": {
-          "$description": "Efeito de superfície (blur só no Glass).",
-          "blur": {"$value": {"value": 12, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
-          "surface-opacity": {"$value": 0.88, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+          "$description": "Efeito de superfície: vidro líquido só no Glass (blur+saturate, opacidades < 1); nas demais linguagens, superfície sólida.",
+          "blur": {"$value": {"value": 20, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície de vidro (0 fora do Glass)."},
+          "saturate": {"$value": 1.8, "$type": "number", "$description": "Saturação do backdrop — saturate() do vidro líquido (1 = sem efeito, fora do Glass)."},
+          "surface-opacity": {"$value": 0.55, "$type": "number", "$description": "Opacidade da superfície translúcida sobre o fundo (1 = sólida, fora do Glass)."},
+          "surface-raised-opacity": {"$value": 0.68, "$type": "number", "$description": "Opacidade da superfície elevada translúcida (1 = sólida, fora do Glass)."},
+          "input-opacity": {"$value": 0.45, "$type": "number", "$description": "Opacidade do fundo de campo translúcido (1 = sólido, fora do Glass)."}
         },
         "font": {
           "$description": "Tipografia display da linguagem.",
@@ -433,14 +439,14 @@
         }
       },
       "light": {
-        "$description": "Glass — translúcido, espacial, premium · tema light.",
+        "$description": "Glass — vidro líquido translúcido (blur+saturate, borda especular, sombra profunda suave), espacial, premium · tema light.",
         "color": {
           "$description": "Cores semânticas (papel, não valor).",
           "bg": {"$value": "{global.color.slate-50}", "$type": "color", "$description": "fundo da aplicação."},
-          "surface": {"$value": "{global.color.sky-50}", "$type": "color", "$description": "superfície de card/painel."},
-          "surface-raised": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado)."},
-          "input-bg": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "fundo de campo de entrada."},
-          "border": {"$value": "{global.color.slate-200}", "$type": "color", "$description": "borda padrão."},
+          "surface": {"$value": "{global.color.sky-50}", "$type": "color", "$description": "superfície de card/painel — translúcida no Glass (ver effect.surface-opacity)."},
+          "surface-raised": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "superfície sobre superfície (popover, menu, card elevado) — translúcida no Glass (ver effect.surface-raised-opacity)."},
+          "input-bg": {"$value": "{global.color.neutral-50}", "$type": "color", "$description": "fundo de campo de entrada — translúcido no Glass (ver effect.input-opacity)."},
+          "border": {"$value": "{global.color.sky-925-alpha-14}", "$type": "color", "$description": "borda padrão — hairline especular translúcida do vidro."},
           "border-strong": {"$value": "{global.color.sky-450}", "$type": "color", "$description": "borda de ênfase, hover e contorno de campo."},
           "text": {"$value": "{global.color.slate-750}", "$type": "color", "$description": "texto primário."},
           "text-muted": {"$value": "{global.color.slate-675}", "$type": "color", "$description": "texto secundário."},
@@ -472,22 +478,25 @@
           "sm": {"$value": {"value": 8, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
           "md": {"$value": {"value": 12, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
           "lg": {"$value": {"value": 14, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
-          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill (999px) — só badge, switch e avatar (e círculos naturais: radio, progress, spinner). Nunca botão, input, card, alert ou dialog."}
         },
         "shadow": {
           "$description": "Sombras da linguagem.",
-          "sm": {"$value": [{"color": "{global.color.sky-925-alpha-8}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 2, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra sm."},
-          "md": {"$value": [{"color": "{global.color.sky-925-alpha-12}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 8, "unit": "px"}, "blur": {"value": 24, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}], "$type": "shadow", "$description": "Sombra md."},
-          "card": {"$value": [{"color": "{global.color.sky-925-alpha-14}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 12, "unit": "px"}, "blur": {"value": 32, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}, {"color": "{global.color.white-alpha-70}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}], "$type": "shadow", "$description": "Sombra card."}
+          "sm": {"$value": [{"color": "{global.color.sky-925-alpha-12}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 2, "unit": "px"}, "blur": {"value": 8, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}, {"color": "{global.color.white-alpha-70}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}], "$type": "shadow", "$description": "Sombra sm do vidro: externa suave + highlight especular inset no topo."},
+          "md": {"$value": [{"color": "{global.color.sky-900-alpha-18}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 16, "unit": "px"}, "blur": {"value": 40, "unit": "px"}, "spread": {"value": -8, "unit": "px"}}, {"color": "{global.color.sky-925-alpha-12}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 4, "unit": "px"}, "blur": {"value": 12, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}, {"color": "{global.color.white-alpha-70}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}, {"color": "{global.color.sky-925-alpha-8}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": -1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}], "$type": "shadow", "$description": "Sombra md do vidro: externa profunda e suave + highlight especular inset no topo + sombra inset sutil embaixo."},
+          "card": {"$value": [{"color": "{global.color.sky-900-alpha-18}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 24, "unit": "px"}, "blur": {"value": 48, "unit": "px"}, "spread": {"value": -12, "unit": "px"}}, {"color": "{global.color.sky-925-alpha-12}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 8, "unit": "px"}, "blur": {"value": 20, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}, {"color": "{global.color.white-alpha-70}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}, {"color": "{global.color.sky-925-alpha-8}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": -1, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 0, "unit": "px"}, "inset": true}], "$type": "shadow", "$description": "Sombra card do vidro líquido: externa profunda e suave + highlight especular inset no topo + sombra inset sutil embaixo."}
         },
         "border": {
           "$description": "Borda da linguagem.",
           "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
         },
         "effect": {
-          "$description": "Efeito de superfície (blur só no Glass).",
-          "blur": {"$value": {"value": 16, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
-          "surface-opacity": {"$value": 0.72, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+          "$description": "Efeito de superfície: vidro líquido só no Glass (blur+saturate, opacidades < 1); nas demais linguagens, superfície sólida.",
+          "blur": {"$value": {"value": 20, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície de vidro (0 fora do Glass)."},
+          "saturate": {"$value": 1.8, "$type": "number", "$description": "Saturação do backdrop — saturate() do vidro líquido (1 = sem efeito, fora do Glass)."},
+          "surface-opacity": {"$value": 0.55, "$type": "number", "$description": "Opacidade da superfície translúcida sobre o fundo (1 = sólida, fora do Glass)."},
+          "surface-raised-opacity": {"$value": 0.72, "$type": "number", "$description": "Opacidade da superfície elevada translúcida (1 = sólida, fora do Glass)."},
+          "input-opacity": {"$value": 0.5, "$type": "number", "$description": "Opacidade do fundo de campo translúcido (1 = sólido, fora do Glass)."}
         },
         "font": {
           "$description": "Tipografia display da linguagem.",
@@ -496,9 +505,9 @@
       }
     },
     "fun": {
-      "$description": "Fun — expressivo sem ser infantil.",
+      "$description": "Fun — expressivo sem ser infantil: cantos quadrados, expressividade por cor, borda grossa e sombra dura (não por arredondamento).",
       "dark": {
-        "$description": "Fun — expressivo sem ser infantil · tema dark.",
+        "$description": "Fun — expressivo sem ser infantil: cantos quadrados, expressividade por cor, borda grossa e sombra dura (não por arredondamento) · tema dark.",
         "color": {
           "$description": "Cores semânticas (papel, não valor).",
           "bg": {"$value": "{global.color.violet-550}", "$type": "color", "$description": "fundo da aplicação."},
@@ -533,11 +542,11 @@
           "disabled-text": {"$value": "{global.color.blue-400}", "$type": "color", "$description": "texto de controle desabilitado."}
         },
         "radius": {
-          "$description": "Raios de canto da linguagem.",
-          "sm": {"$value": {"value": 10, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
-          "md": {"$value": {"value": 16, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
-          "lg": {"$value": {"value": 24, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
-          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+          "$description": "Raios quase quadrados do Fun (2/4/6px); pill só badge/switch/avatar.",
+          "sm": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio sm (2px)."},
+          "md": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio md (4px)."},
+          "lg": {"$value": {"value": 6, "unit": "px"}, "$type": "dimension", "$description": "Raio lg (6px)."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill (999px) — só badge, switch e avatar (e círculos naturais: radio, progress, spinner). Nunca botão, input, card, alert ou dialog."}
         },
         "shadow": {
           "$description": "Sombras da linguagem.",
@@ -550,9 +559,12 @@
           "width": {"$value": {"value": 1.5, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
         },
         "effect": {
-          "$description": "Efeito de superfície (blur só no Glass).",
-          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
-          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+          "$description": "Efeito de superfície: vidro líquido só no Glass (blur+saturate, opacidades < 1); nas demais linguagens, superfície sólida.",
+          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície de vidro (0 fora do Glass)."},
+          "saturate": {"$value": 1, "$type": "number", "$description": "Saturação do backdrop — saturate() do vidro líquido (1 = sem efeito, fora do Glass)."},
+          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície translúcida sobre o fundo (1 = sólida, fora do Glass)."},
+          "surface-raised-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície elevada translúcida (1 = sólida, fora do Glass)."},
+          "input-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade do fundo de campo translúcido (1 = sólido, fora do Glass)."}
         },
         "font": {
           "$description": "Tipografia display da linguagem.",
@@ -560,7 +572,7 @@
         }
       },
       "light": {
-        "$description": "Fun — expressivo sem ser infantil · tema light.",
+        "$description": "Fun — expressivo sem ser infantil: cantos quadrados, expressividade por cor, borda grossa e sombra dura (não por arredondamento) · tema light.",
         "color": {
           "$description": "Cores semânticas (papel, não valor).",
           "bg": {"$value": "{global.color.violet-50}", "$type": "color", "$description": "fundo da aplicação."},
@@ -595,11 +607,11 @@
           "disabled-text": {"$value": "{global.color.violet-375}", "$type": "color", "$description": "texto de controle desabilitado."}
         },
         "radius": {
-          "$description": "Raios de canto da linguagem.",
-          "sm": {"$value": {"value": 10, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
-          "md": {"$value": {"value": 16, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
-          "lg": {"$value": {"value": 24, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
-          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+          "$description": "Raios quase quadrados do Fun (2/4/6px); pill só badge/switch/avatar.",
+          "sm": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio sm (2px)."},
+          "md": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio md (4px)."},
+          "lg": {"$value": {"value": 6, "unit": "px"}, "$type": "dimension", "$description": "Raio lg (6px)."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill (999px) — só badge, switch e avatar (e círculos naturais: radio, progress, spinner). Nunca botão, input, card, alert ou dialog."}
         },
         "shadow": {
           "$description": "Sombras da linguagem.",
@@ -612,9 +624,12 @@
           "width": {"$value": {"value": 1.5, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
         },
         "effect": {
-          "$description": "Efeito de superfície (blur só no Glass).",
-          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
-          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+          "$description": "Efeito de superfície: vidro líquido só no Glass (blur+saturate, opacidades < 1); nas demais linguagens, superfície sólida.",
+          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície de vidro (0 fora do Glass)."},
+          "saturate": {"$value": 1, "$type": "number", "$description": "Saturação do backdrop — saturate() do vidro líquido (1 = sem efeito, fora do Glass)."},
+          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície translúcida sobre o fundo (1 = sólida, fora do Glass)."},
+          "surface-raised-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície elevada translúcida (1 = sólida, fora do Glass)."},
+          "input-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade do fundo de campo translúcido (1 = sólido, fora do Glass)."}
         },
         "font": {
           "$description": "Tipografia display da linguagem.",
@@ -677,9 +692,12 @@
           "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
         },
         "effect": {
-          "$description": "Efeito de superfície (blur só no Glass).",
-          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
-          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+          "$description": "Efeito de superfície: vidro líquido só no Glass (blur+saturate, opacidades < 1); nas demais linguagens, superfície sólida.",
+          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície de vidro (0 fora do Glass)."},
+          "saturate": {"$value": 1, "$type": "number", "$description": "Saturação do backdrop — saturate() do vidro líquido (1 = sem efeito, fora do Glass)."},
+          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície translúcida sobre o fundo (1 = sólida, fora do Glass)."},
+          "surface-raised-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície elevada translúcida (1 = sólida, fora do Glass)."},
+          "input-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade do fundo de campo translúcido (1 = sólido, fora do Glass)."}
         },
         "font": {
           "$description": "Tipografia display da linguagem.",
@@ -739,9 +757,12 @@
           "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
         },
         "effect": {
-          "$description": "Efeito de superfície (blur só no Glass).",
-          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
-          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+          "$description": "Efeito de superfície: vidro líquido só no Glass (blur+saturate, opacidades < 1); nas demais linguagens, superfície sólida.",
+          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície de vidro (0 fora do Glass)."},
+          "saturate": {"$value": 1, "$type": "number", "$description": "Saturação do backdrop — saturate() do vidro líquido (1 = sem efeito, fora do Glass)."},
+          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície translúcida sobre o fundo (1 = sólida, fora do Glass)."},
+          "surface-raised-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície elevada translúcida (1 = sólida, fora do Glass)."},
+          "input-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade do fundo de campo translúcido (1 = sólido, fora do Glass)."}
         },
         "font": {
           "$description": "Tipografia display da linguagem.",
@@ -804,9 +825,12 @@
           "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
         },
         "effect": {
-          "$description": "Efeito de superfície (blur só no Glass).",
-          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
-          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+          "$description": "Efeito de superfície: vidro líquido só no Glass (blur+saturate, opacidades < 1); nas demais linguagens, superfície sólida.",
+          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície de vidro (0 fora do Glass)."},
+          "saturate": {"$value": 1, "$type": "number", "$description": "Saturação do backdrop — saturate() do vidro líquido (1 = sem efeito, fora do Glass)."},
+          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície translúcida sobre o fundo (1 = sólida, fora do Glass)."},
+          "surface-raised-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície elevada translúcida (1 = sólida, fora do Glass)."},
+          "input-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade do fundo de campo translúcido (1 = sólido, fora do Glass)."}
         },
         "font": {
           "$description": "Tipografia display da linguagem.",
@@ -866,9 +890,12 @@
           "width": {"$value": {"value": 1, "unit": "px"}, "$type": "dimension", "$description": "Espessura padrão de borda."}
         },
         "effect": {
-          "$description": "Efeito de superfície (blur só no Glass).",
-          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície (0 fora do Glass)."},
-          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície sobre o fundo (1 = sólida)."}
+          "$description": "Efeito de superfície: vidro líquido só no Glass (blur+saturate, opacidades < 1); nas demais linguagens, superfície sólida.",
+          "blur": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Blur de backdrop da superfície de vidro (0 fora do Glass)."},
+          "saturate": {"$value": 1, "$type": "number", "$description": "Saturação do backdrop — saturate() do vidro líquido (1 = sem efeito, fora do Glass)."},
+          "surface-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície translúcida sobre o fundo (1 = sólida, fora do Glass)."},
+          "surface-raised-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade da superfície elevada translúcida (1 = sólida, fora do Glass)."},
+          "input-opacity": {"$value": 1, "$type": "number", "$description": "Opacidade do fundo de campo translúcido (1 = sólido, fora do Glass)."}
         },
         "font": {
           "$description": "Tipografia display da linguagem.",
@@ -880,9 +907,9 @@
   "mode": {
     "$description": "Overrides dos modos do Fun (cartoon/editorial/geometric/pop) por tema. Aplicam sobre language.fun do mesmo tema; o que não está aqui é herdado do Fun.",
     "cartoon": {
-      "$description": "Fun/cartoon — raio grande, borda grossa, sombra dura offset, accent quente.",
+      "$description": "Fun/cartoon — cantos quase quadrados (raio 4/6/8), borda grossa, sombra dura offset, accent quente.",
       "dark": {
-        "$description": "Fun/cartoon — raio grande, borda grossa, sombra dura offset, accent quente · tema dark.",
+        "$description": "Fun/cartoon — cantos quase quadrados (raio 4/6/8), borda grossa, sombra dura offset, accent quente · tema dark.",
         "color": {
           "$description": "Cores semânticas (papel, não valor).",
           "bg": {"$value": "{global.color.violet-625}", "$type": "color", "$description": "fundo da aplicação."},
@@ -900,11 +927,11 @@
           "focus": {"$value": "{global.color.orange-350}", "$type": "color", "$description": "anel de foco (focus-visible)."}
         },
         "radius": {
-          "$description": "Raios de canto da linguagem.",
-          "sm": {"$value": {"value": 14, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
-          "md": {"$value": {"value": 20, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
-          "lg": {"$value": {"value": 28, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
-          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+          "$description": "Raios quadrados do modo cartoon (4/6/8px); pill só badge/switch/avatar.",
+          "sm": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio sm (4px)."},
+          "md": {"$value": {"value": 6, "unit": "px"}, "$type": "dimension", "$description": "Raio md (6px)."},
+          "lg": {"$value": {"value": 8, "unit": "px"}, "$type": "dimension", "$description": "Raio lg (8px)."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill (999px) — só badge, switch e avatar (e círculos naturais: radio, progress, spinner). Nunca botão, input, card, alert ou dialog."}
         },
         "shadow": {
           "$description": "Sombras da linguagem.",
@@ -922,7 +949,7 @@
         }
       },
       "light": {
-        "$description": "Fun/cartoon — raio grande, borda grossa, sombra dura offset, accent quente · tema light.",
+        "$description": "Fun/cartoon — cantos quase quadrados (raio 4/6/8), borda grossa, sombra dura offset, accent quente · tema light.",
         "color": {
           "$description": "Cores semânticas (papel, não valor).",
           "bg": {"$value": "{global.color.orange-100}", "$type": "color", "$description": "fundo da aplicação."},
@@ -940,11 +967,11 @@
           "focus": {"$value": "{global.color.orange-600}", "$type": "color", "$description": "anel de foco (focus-visible)."}
         },
         "radius": {
-          "$description": "Raios de canto da linguagem.",
-          "sm": {"$value": {"value": 14, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
-          "md": {"$value": {"value": 20, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
-          "lg": {"$value": {"value": 28, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
-          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+          "$description": "Raios quadrados do modo cartoon (4/6/8px); pill só badge/switch/avatar.",
+          "sm": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio sm (4px)."},
+          "md": {"$value": {"value": 6, "unit": "px"}, "$type": "dimension", "$description": "Raio md (6px)."},
+          "lg": {"$value": {"value": 8, "unit": "px"}, "$type": "dimension", "$description": "Raio lg (8px)."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill (999px) — só badge, switch e avatar (e círculos naturais: radio, progress, spinner). Nunca botão, input, card, alert ou dialog."}
         },
         "shadow": {
           "$description": "Sombras da linguagem.",
@@ -963,9 +990,9 @@
       }
     },
     "editorial": {
-      "$description": "Fun/editorial — serifa display, raio pequeno, accent sóbrio.",
+      "$description": "Fun/editorial — serifa display, cantos quadrados (raio 0/2/4), accent sóbrio.",
       "dark": {
-        "$description": "Fun/editorial — serifa display, raio pequeno, accent sóbrio · tema dark.",
+        "$description": "Fun/editorial — serifa display, cantos quadrados (raio 0/2/4), accent sóbrio · tema dark.",
         "color": {
           "$description": "Cores semânticas (papel, não valor).",
           "bg": {"$value": "{global.color.stone-975}", "$type": "color", "$description": "fundo da aplicação."},
@@ -983,11 +1010,11 @@
           "focus": {"$value": "{global.color.red-250}", "$type": "color", "$description": "anel de foco (focus-visible)."}
         },
         "radius": {
-          "$description": "Raios de canto da linguagem.",
-          "sm": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
-          "md": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
-          "lg": {"$value": {"value": 6, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
-          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+          "$description": "Raios quadrados do modo editorial (0/2/4px); pill só badge/switch/avatar.",
+          "sm": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Raio sm (0px)."},
+          "md": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio md (2px)."},
+          "lg": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio lg (4px)."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill (999px) — só badge, switch e avatar (e círculos naturais: radio, progress, spinner). Nunca botão, input, card, alert ou dialog."}
         },
         "shadow": {
           "$description": "Sombras da linguagem.",
@@ -1005,7 +1032,7 @@
         }
       },
       "light": {
-        "$description": "Fun/editorial — serifa display, raio pequeno, accent sóbrio · tema light.",
+        "$description": "Fun/editorial — serifa display, cantos quadrados (raio 0/2/4), accent sóbrio · tema light.",
         "color": {
           "$description": "Cores semânticas (papel, não valor).",
           "bg": {"$value": "{global.color.amber-75}", "$type": "color", "$description": "fundo da aplicação."},
@@ -1023,11 +1050,11 @@
           "focus": {"$value": "{global.color.rose-700}", "$type": "color", "$description": "anel de foco (focus-visible)."}
         },
         "radius": {
-          "$description": "Raios de canto da linguagem.",
-          "sm": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
-          "md": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
-          "lg": {"$value": {"value": 6, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
-          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+          "$description": "Raios quadrados do modo editorial (0/2/4px); pill só badge/switch/avatar.",
+          "sm": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Raio sm (0px)."},
+          "md": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio md (2px)."},
+          "lg": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio lg (4px)."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill (999px) — só badge, switch e avatar (e círculos naturais: radio, progress, spinner). Nunca botão, input, card, alert ou dialog."}
         },
         "shadow": {
           "$description": "Sombras da linguagem.",
@@ -1046,9 +1073,9 @@
       }
     },
     "geometric": {
-      "$description": "Fun/geometric — raio 0/pequeno, accent geométrico frio.",
+      "$description": "Fun/geometric — cantos retos (raio 0/0/2), accent geométrico frio.",
       "dark": {
-        "$description": "Fun/geometric — raio 0/pequeno, accent geométrico frio · tema dark.",
+        "$description": "Fun/geometric — cantos retos (raio 0/0/2), accent geométrico frio · tema dark.",
         "color": {
           "$description": "Cores semânticas (papel, não valor).",
           "bg": {"$value": "{global.color.sky-975}", "$type": "color", "$description": "fundo da aplicação."},
@@ -1066,11 +1093,11 @@
           "focus": {"$value": "{global.color.teal-475}", "$type": "color", "$description": "anel de foco (focus-visible)."}
         },
         "radius": {
-          "$description": "Raios de canto da linguagem.",
-          "sm": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
-          "md": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
-          "lg": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
-          "pill": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+          "$description": "Raios quadrados do modo geometric (0/0/2px); pill só badge/switch/avatar.",
+          "sm": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Raio sm (0px)."},
+          "md": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Raio md (0px)."},
+          "lg": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio lg (2px)."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill (999px) — só badge, switch e avatar (e círculos naturais: radio, progress, spinner). Nunca botão, input, card, alert ou dialog."}
         },
         "shadow": {
           "$description": "Sombras da linguagem.",
@@ -1088,7 +1115,7 @@
         }
       },
       "light": {
-        "$description": "Fun/geometric — raio 0/pequeno, accent geométrico frio · tema light.",
+        "$description": "Fun/geometric — cantos retos (raio 0/0/2), accent geométrico frio · tema light.",
         "color": {
           "$description": "Cores semânticas (papel, não valor).",
           "bg": {"$value": "{global.color.cyan-50}", "$type": "color", "$description": "fundo da aplicação."},
@@ -1106,11 +1133,11 @@
           "focus": {"$value": "{global.color.cyan-725}", "$type": "color", "$description": "anel de foco (focus-visible)."}
         },
         "radius": {
-          "$description": "Raios de canto da linguagem.",
-          "sm": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
-          "md": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
-          "lg": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
-          "pill": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+          "$description": "Raios quadrados do modo geometric (0/0/2px); pill só badge/switch/avatar.",
+          "sm": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Raio sm (0px)."},
+          "md": {"$value": {"value": 0, "unit": "px"}, "$type": "dimension", "$description": "Raio md (0px)."},
+          "lg": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio lg (2px)."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill (999px) — só badge, switch e avatar (e círculos naturais: radio, progress, spinner). Nunca botão, input, card, alert ou dialog."}
         },
         "shadow": {
           "$description": "Sombras da linguagem.",
@@ -1129,9 +1156,9 @@
       }
     },
     "pop": {
-      "$description": "Fun/pop — accent vibrante, raio pill, sombra offset colorida.",
+      "$description": "Fun/pop — accent vibrante, cantos quadrados (raio 2/4/6, sem pill em superfície), sombra offset colorida.",
       "dark": {
-        "$description": "Fun/pop — accent vibrante, raio pill, sombra offset colorida · tema dark.",
+        "$description": "Fun/pop — accent vibrante, cantos quadrados (raio 2/4/6, sem pill em superfície), sombra offset colorida · tema dark.",
         "color": {
           "$description": "Cores semânticas (papel, não valor).",
           "bg": {"$value": "{global.color.violet-450}", "$type": "color", "$description": "fundo da aplicação."},
@@ -1149,11 +1176,11 @@
           "focus": {"$value": "{global.color.magenta-300}", "$type": "color", "$description": "anel de foco (focus-visible)."}
         },
         "radius": {
-          "$description": "Raios de canto da linguagem.",
-          "sm": {"$value": {"value": 16, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
-          "md": {"$value": {"value": 24, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
-          "lg": {"$value": {"value": 32, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
-          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+          "$description": "Raios quadrados do modo pop (2/4/6px); pill só badge/switch/avatar.",
+          "sm": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio sm (2px)."},
+          "md": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio md (4px)."},
+          "lg": {"$value": {"value": 6, "unit": "px"}, "$type": "dimension", "$description": "Raio lg (6px)."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill (999px) — só badge, switch e avatar (e círculos naturais: radio, progress, spinner). Nunca botão, input, card, alert ou dialog."}
         },
         "shadow": {
           "$description": "Sombras da linguagem.",
@@ -1171,7 +1198,7 @@
         }
       },
       "light": {
-        "$description": "Fun/pop — accent vibrante, raio pill, sombra offset colorida · tema light.",
+        "$description": "Fun/pop — accent vibrante, cantos quadrados (raio 2/4/6, sem pill em superfície), sombra offset colorida · tema light.",
         "color": {
           "$description": "Cores semânticas (papel, não valor).",
           "bg": {"$value": "{global.color.magenta-75}", "$type": "color", "$description": "fundo da aplicação."},
@@ -1189,11 +1216,11 @@
           "focus": {"$value": "{global.color.rose-575}", "$type": "color", "$description": "anel de foco (focus-visible)."}
         },
         "radius": {
-          "$description": "Raios de canto da linguagem.",
-          "sm": {"$value": {"value": 16, "unit": "px"}, "$type": "dimension", "$description": "Raio sm."},
-          "md": {"$value": {"value": 24, "unit": "px"}, "$type": "dimension", "$description": "Raio md."},
-          "lg": {"$value": {"value": 32, "unit": "px"}, "$type": "dimension", "$description": "Raio lg."},
-          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill."}
+          "$description": "Raios quadrados do modo pop (2/4/6px); pill só badge/switch/avatar.",
+          "sm": {"$value": {"value": 2, "unit": "px"}, "$type": "dimension", "$description": "Raio sm (2px)."},
+          "md": {"$value": {"value": 4, "unit": "px"}, "$type": "dimension", "$description": "Raio md (4px)."},
+          "lg": {"$value": {"value": 6, "unit": "px"}, "$type": "dimension", "$description": "Raio lg (6px)."},
+          "pill": {"$value": {"value": 999, "unit": "px"}, "$type": "dimension", "$description": "Raio pill (999px) — só badge, switch e avatar (e círculos naturais: radio, progress, spinner). Nunca botão, input, card, alert ou dialog."}
         },
         "shadow": {
           "$description": "Sombras da linguagem.",
