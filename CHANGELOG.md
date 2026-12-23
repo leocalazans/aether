@@ -4,6 +4,43 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · SemVer.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-23
+
+Refino visual e profissionalização do Storybook: as linguagens ganham a forma
+que a origem desenhava (Fun de bloco, Glass líquido) e a documentação passa a
+falar inglês por padrão, com pt-BR completo.
+
+### Added
+
+- Tokens de efeito `effect.saturate`, `effect.surface-raised-opacity` e
+  `effect.input-opacity` (neutros/sólidos fora do Glass).
+
+### Changed
+
+- **Fun com cantos quadrados (square corners)**: a geometria do Fun deixa de ser
+  arredondada e passa a ser de bloco — formas retas, com assinatura, em todos os
+  modos (Cartoon, Editorial, Geometric, Pop). Expressivo sem ser infantil, e
+  nunca mais "pill" genérico.
+- **Glass com superfícies Liquid Glass**: materiais translúcidos em camadas com
+  profundidade percebida e adaptação ao fundo, sob a regra de contenção
+  (Glass Restraint) — sofisticado e contido, sem exagero estilo Aero/Vista e
+  sem negociar o contraste AA.
+- **Toolbar contextual do modo Fun**: o seletor de modo expressivo
+  (`data-aether-mode`) só aparece quando a linguagem ativa é o Fun — nos demais
+  idiomas ele some em vez de ficar morto na toolbar.
+- **Tema e landing customizados do Storybook**: identidade própria do AETHER na
+  interface e página inicial de apresentação, no lugar do visual padrão.
+- **i18n com inglês padrão + pt-BR**: Storybook, stories e README em inglês por
+  padrão, com português brasileiro completo via seletor de locale na toolbar
+  (global `locale`, fallback para inglês). Títulos das stories normalizados em
+  inglês profissional (`Components/<Categoria>/<Nome>`, experimento em
+  `Experiments/Same Screen, Four Languages`) e descrições de `argTypes` em
+  inglês.
+- **README bilíngue e vendável**: inglês completo primeiro (instalação via
+  npm/CDN/HTML puro, uso com `data-aether-*`, Storybook e CI na Vercel), com
+  resumo em pt-BR no final. `homepage` do pacote corrigida para o Storybook na
+  Vercel (antes apontava para o GitHub Pages).
+
 ## [1.0.0] - 2026-12-23
 
 A versão que restaura o desenho original de 26/11/2026: um Core, **quatro linguagens**
