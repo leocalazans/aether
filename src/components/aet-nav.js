@@ -14,7 +14,7 @@ import { AetElement, define, glassSurface } from '../base.js';
 const styles = /* css */ `
   :host { display: block; }
   nav {
-    ${glassSurface}
+    ${glassSurface()}
     border: var(--aet-border-width) solid var(--aet-color-border);
     border-radius: var(--aet-radius-lg);
     box-shadow: var(--aet-shadow-card);
