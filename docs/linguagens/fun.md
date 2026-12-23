@@ -3,9 +3,9 @@
 > _Creativity. Identity. Expression._
 
 Expressivo, identitário e emocional — **sem ser infantil**. Cor protagonista, geometria
-com assinatura, tipografia expressiva, microinteração como linguagem. Conquista pela
-**emoção**; junto do Minimal, ganhou o coração do Leo. Superfície é palco de identidade,
-não neutralidade.
+quadrada e de bloco, tipografia expressiva, microinteração como linguagem. Conquista
+pela **emoção**; junto do Minimal, ganhou o coração do Leo. Superfície é palco de
+identidade, não neutralidade.
 
 ## Temperamento
 
@@ -13,6 +13,16 @@ não neutralidade.
 - Cor é protagonista, não acento; forma tem assinatura.
 - Movimento carrega personalidade — dentro do orçamento do Core (curto, funcional,
   `prefers-reduced-motion` zera).
+
+## Forma: quadrada, de bloco
+
+A assinatura formal do Fun é o **canto quadrado**: componentes e superfícies são
+blocos de cantos retos (radius zerado/mínimo), não formas arredondadas nem "pill".
+É o que separa o Fun do Glass (superfícies líquidas, raios generosos) e do MDL
+(tons e cantos do Material) à primeira vista, sem mudar nenhum contrato do Core:
+mesmo componente, mesma API, outra geometria. Arredondar o Fun "para ficar
+amigável" apaga a identidade — amigável aqui vem de cor, tipografia e movimento,
+não de canto redondo.
 
 ## Os 4 modos expressivos
 
@@ -44,6 +54,7 @@ Regras dos modos:
 ## Recusas
 
 - Ser infantil; ser genérico; neutralidade corporativa.
+- Canto arredondado/pill como padrão: a forma do Fun é quadrada, de bloco.
 - Diversão em fluxo crítico: dinheiro, segurança e erro pedem tom direto, em qualquer
   modo. Nada de emoji no botão de pagamento.
 - Expressão que custa acessibilidade: contraste, foco e label são do Core.
