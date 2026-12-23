@@ -18,7 +18,7 @@ feedback e identidade conforme a linguagem, sem mudar a API.
 Tema (`dark`/`light`) e densidade (`comfortable`/`compact`) são eixos ortogonais:
 combinam com qualquer linguagem. Trocar de linguagem não é trocar de tema.
 
-📖 **Storybook:** https://aether-storybook.vercel.app/ — inclui o experimento
+📖 **Storybook:** https://aether-ten-hazel.vercel.app/ — inclui o experimento
 "Mesma tela, 4 linguagens": o mesmo dashboard nas quatro linguagens (+ Fun cartoon),
 provando o Core único.
 
@@ -111,7 +111,7 @@ Regra de ouro: **nenhum hex literal onde existe token.**
 | Layout | `aet-card`, `aet-dialog` (`show()`/`close()`), `aet-divider` |
 
 Exemplos vivos de todos, com variantes e estados, no
-[Storybook](https://aether-storybook.vercel.app/).
+[Storybook](https://aether-ten-hazel.vercel.app/).
 
 ## Documentação
 
