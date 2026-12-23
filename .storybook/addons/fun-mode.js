@@ -1,0 +1,58 @@
+/**
+ * AETHER — contextual Fun-mode toolbar tool.
+ * The Cartoon/Editorial/Geometric/Pop selector only exists while
+ * language=fun; in Glass/MDL/Minimal it is not rendered at all.
+ */
+import React, { useState } from 'react';
+import { addons, types, useGlobals } from 'storybook/manager-api';
+
+const MODES = [
+  { value: 'cartoon', title: 'Cartoon', hint: 'Bold blocks, hard shadows' },
+  { value: 'editorial', title: 'Editorial', hint: 'Serif, rules, restraint' },
+  { value: 'geometric', title: 'Geometric', hint: 'Grid, angles, zero radius' },
+  { value: 'pop', title: 'Pop', hint: 'Saturated color, offset shadows' },
+];
+
+function FunModeTool() {
+  const [globals, updateGlobals] = useGlobals();
+  const [open, setOpen] = useState(false);
+  if (globals.language !== 'fun') return null;
+  const current = MODES.find((m) => m.value === globals.mode) || MODES[0];
+  const btn = {
+    display: 'inline-flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px',
+    borderRadius: 6, border: '1px solid rgba(148,197,183,0.25)', background: open ? 'rgba(110,231,183,0.14)' : 'transparent',
+    color: '#a7f3d0', font: '600 12px Inter,system-ui,sans-serif', cursor: 'pointer',
+  };
+  return React.createElement('div', { style: { position: 'relative', display: 'inline-flex', alignItems: 'center' } },
+    React.createElement('button', {
+      type: 'button', style: btn, title: 'Fun mode', 'aria-haspopup': 'menu', 'aria-expanded': open,
+      onClick: () => setOpen(!open),
+    }, '★ ', current.title, ' ▾'),
+    open && React.createElement('div', {
+      role: 'menu',
+      style: {
+        position: 'absolute', top: 34, left: 0, zIndex: 9999, minWidth: 220, padding: 6,
+        background: '#0d151b', border: '1px solid rgba(148,197,183,0.25)', borderRadius: 10,
+        boxShadow: '0 18px 44px rgba(0,0,0,0.55)',
+      },
+    }, MODES.map((m) => React.createElement('button', {
+      key: m.value, type: 'button', role: 'menuitemradio', 'aria-checked': m.value === current.value,
+      onClick: () => { updateGlobals({ mode: m.value }); setOpen(false); },
+      style: {
+        display: 'block', width: '100%', textAlign: 'left', padding: '8px 10px', border: 0, borderRadius: 7,
+        background: m.value === current.value ? 'rgba(110,231,183,0.14)' : 'transparent',
+        color: '#e7f0ec', font: '600 13px Inter,system-ui,sans-serif', cursor: 'pointer',
+      },
+    }, m.title, React.createElement('span', {
+      style: { display: 'block', fontWeight: 400, fontSize: 11, color: '#8fa8a0', marginTop: 2 },
+    }, m.hint)))));
+}
+
+addons.register('aether/fun-mode', () => {
+  addons.add('aether/fun-mode/tool', {
+    type: types.TOOL,
+    title: 'Fun mode',
+    match: ({ viewMode }) => viewMode === 'story' || viewMode === 'docs',
+    render: FunModeTool,
+  });
+});
