@@ -7,7 +7,7 @@
  * Eventos `input`/`change` nativos atravessam o shadow (composed) e chegam
  * ao host já com `host.value` sincronizado.
  */
-import { AetFormElement, define, esc, nextId } from '../base.js';
+import { AetFormElement, define, esc, glassSurface, nextId } from '../base.js';
 
 export const fieldStyles = /* css */ `
   :host { display: block; }
@@ -21,7 +21,7 @@ export const fieldStyles = /* css */ `
     width: 100%;
     min-height: var(--aet-control-height-md);
     padding: var(--aet-control-padding-y) var(--aet-control-padding-x);
-    background: var(--aet-color-input-bg);
+    ${glassSurface('--aet-color-input-bg', '--aet-effect-input-opacity')}
     color: var(--aet-color-text);
     border: var(--aet-border-width) solid var(--aet-color-border-strong);
     border-radius: var(--aet-radius-md);
@@ -36,6 +36,8 @@ export const fieldStyles = /* css */ `
   }
   .control:disabled {
     background: var(--aet-color-disabled-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     color: var(--aet-color-disabled-text);
     cursor: not-allowed; opacity: var(--aet-opacity-disabled);
   }
